@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connect a message source | hi harness docs</title>
+    <script src="controls.js"></script>
+    <link rel="alternate" hreflang="en" href="sources.html" />
+    <link rel="alternate" hreflang="zh-CN" href="zh/sources.html" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="docs.css" />
+    <link rel="stylesheet" href="controls.css" />
+    <script src="docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="Menu"
+          data-open-label="Menu"
+          data-close-label="Close"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>Menu</span></button
+        ><a class="brand" href="/" aria-label="hi harness home"
+          ><img src="brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">Documentation</a
+        ><button class="search-btn" aria-label="Find a page">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>Find a page</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="Select language" title="Select language">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>EN</span></summary>
+      <div><a lang="en" hreflang="en" href="sources.html" aria-current="true">English</a><a lang="zh-CN" hreflang="zh-CN" href="zh/sources.html">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="Documentation"><div class="side-inner"><a href="index.html">Overview</a><details open><summary>Get started</summary><a href="install.html">Install on macOS</a><a href="runtime-model.html">Choose a runtime and model</a><a href="first-goal.html">Track your first goal</a></details><details open><summary>User guides</summary><a href="goals.html">Manage goals and tasks</a><a href="schedules.html">Schedule a check-in</a><a href="sources.html" aria-current="page">Connect a message source</a><a href="approvals.html">Approvals and permissions</a><a href="memory.html">Memory and history</a></details><details open><summary>Developers</summary><a href="source-dev.html">Run from source</a><a href="request.html">Follow a request</a><a href="plugin.html">Build your first plugin</a><a href="adapter.html">Use the Harness Adapter</a><a href="file-layout.html">Project file layout</a><a href="contribute.html">Contribute a change</a></details><details><summary>Reference</summary><a href="runtimes.html">Runtime support</a><a href="config.html">Configuration and data</a><a href="sdk.html">SDKs and protocols</a></details><details><summary>Troubleshooting</summary><a href="no-reply.html">My assistant does not reply</a><a href="no-event.html">A goal did not react</a><a href="startup.html">The service will not start</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">User guides</p><h1>Connect a message source</h1><div class="prose"><p>Follow one Feishu document and trace a change from the document to a goal. Use a document you own for the first trial.</p>
+<h2 id="connect-the-account">Connect the account</h2>
+<ol>
+<li>Open the connector settings and choose Feishu. On first connection the desktop prepares the required CLI.</li>
+<li>Follow the instructions to create the Feishu app, return to the connector and complete authorization. Select the account that can read your test document. A workspace administrator may need to approve a permission.</li>
+<li>Open the document-following section and choose <strong>Follow a document</strong>. Paste a Docx, Wiki or folder link. For a first test, use one Docx file.</li>
+</ol>
+<p><img src="assets/sources/example.png" alt="The Following list contains Friday release checklist and the Follow a document action."></p>
+<p><em>A document in Following is in the collection scope. The initial read establishes its baseline.</em></p>
+<h2 id="make-a-change-you-can-recognize">Make a change you can recognize</h2>
+<p>After the first sync, add a distinct line to the document, for example “Installer checksum verified for Friday.” Wait for a later collection and inspect the incoming event in activity. Check both its source and the changed content. Following the document before making the edit makes the two states distinguishable.</p>
+<h2 id="check-whether-the-change-advances-a-goal">Check whether the change advances a goal</h2>
+<p>Receiving a source event and deciding to act on it are separate steps. Public desktop defaults start with event decisions disabled. To try automatic follow-up, configure and enable the decision service, keep <strong>Friday release</strong> active, then make a new relevant edit. Check the goal conversation and published updates. An unrelated change can be received without a goal update. See <a href="no-event.html">A goal did not react</a>.</p>
+<h2 id="stop-following">Stop following</h2>
+<p>Remove a single document to narrow collection. Disconnect the connector to stop collection for this assistant. To remove the account authorization as well, use the separate revoke action. Other assistants sharing that authorization may need to reconnect.</p>
+<h2 id="find-information-and-follow-up-in-feishu">Find information and follow up in Feishu</h2>
+<p>After connecting, ask your assistant to find the project chat, check the latest release date and read a linked document. You can give it a Docx or Wiki document link without following the document first.</p>
+<p>Open <strong>Tool permissions</strong> in the Feishu connection details. Enable document search, message sending, mail reading and sync, or email sending separately. If prompted, authorize the same work account in Feishu. Mail requires an active Feishu mailbox. New arrivals appear in Events from the time you enable sync. Search by keyword for older mail.</p>
+<p>Specify the recipient and content when asking the assistant to send a message or email. If delivery is uncertain, check the conversation or Sent folder before trying again. Turning off a switch affects only the current assistant.</p>
+</div><nav class="pager" aria-label="Adjacent pages"><a href="schedules.html"><small>Previous</small>Schedule a check-in</a><a href="approvals.html"><small>Next</small>Approvals and permissions</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#connect-the-account">Connect the account</a><a href="#make-a-change-you-can-recognize">Make a change you can recognize</a><a href="#check-whether-the-change-advances-a-goal">Check whether the change advances a goal</a><a href="#stop-following">Stop following</a><a href="#find-information-and-follow-up-in-feishu">Find information and follow up in Feishu</a></nav></aside></main></div>
+    <dialog aria-label="Find a documentation page">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="Find a page by title" aria-label="Find a page by title" /><button>
+          Close
+        </button>
+      </div>
+      <div class="results" data-empty="No pages found. Try a shorter title."></div>
+    </dialog>
+  </body>
+</html>

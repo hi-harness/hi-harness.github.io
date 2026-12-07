@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>从源码运行 | hi harness 文档</title>
+    <script src="../controls.js"></script>
+    <link rel="alternate" hreflang="en" href="../source-dev.html" />
+    <link rel="alternate" hreflang="zh-CN" href="../zh/source-dev.html" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="stylesheet" href="../docs.css" />
+    <link rel="stylesheet" href="../controls.css" />
+    <script src="../docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳至正文</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="目录"
+          data-open-label="目录"
+          data-close-label="关闭"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>目录</span></button
+        ><a class="brand" href="/zh/" aria-label="hi harness 首页"
+          ><img src="../brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">文档</a
+        ><button class="search-btn" aria-label="查找文档">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>查找文档</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="切换到深色模式" title="切换到深色模式">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="选择语言" title="选择语言">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>中文</span></summary>
+      <div><a lang="en" hreflang="en" href="../source-dev.html">English</a><a lang="zh-CN" hreflang="zh-CN" href="../zh/source-dev.html" aria-current="true">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">在 macOS 上安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html" aria-current="page">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">开发者指南</p><h1>从源码运行</h1><div class="prose"><p>在 macOS 上启动桌面开发环境，或单独运行本地服务。</p>
+<h2 id="install-dependencies">安装依赖</h2>
+<p>准备 Node.js 22.19 或更高版本和 pnpm 10.32.1。macOS 还需要安装 Xcode Command Line Tools。在仓库根目录安装依赖。</p>
+<pre><code class="language-sh">pnpm install --frozen-lockfile
+</code></pre>
+<h2 id="start-a-development-process">启动开发进程</h2>
+<p>在 macOS 上一起启动运行时和桌面应用：</p>
+<pre><code class="language-sh">pnpm dev
+</code></pre>
+<p>只开发服务端时运行：</p>
+<pre><code class="language-sh">pnpm runtime:dev
+</code></pre>
+<h2 id="verify-a-change">验证改动</h2>
+<p>运行 <code>pnpm check</code> 和覆盖这次改动的测试。<code>pnpm check:full</code> 会构建工作区并执行更全面的检查。原生部分的覆盖范围取决于宿主平台。</p>
+<h2 id="pick-a-verification-path">根据改动选择验证方式</h2>
+<table>
+<thead>
+<tr>
+<th>改动</th>
+<th>先验证</th>
+<th>可观察结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>公开文档</td>
+<td><code>pnpm docs:build</code></td>
+<td>用静态服务器提供 <code>dist/docs/</code>，打开改动的文章。</td>
+</tr>
+<tr>
+<td>目标行为</td>
+<td>对应的目标测试，再运行包级检查</td>
+<td>目标、任务和进展记录与用户看到的结果一致。</td>
+</tr>
+<tr>
+<td>本地插件</td>
+<td>启用示例插件并读取状态</td>
+<td>宿主返回注册处理函数给出的 JSON。</td>
+</tr>
+</tbody></table>
+<p>桌面开发脚本会检查本地运行时是否可用。若端口被占用，先辨认已有进程。</p>
+<p>验证桌面外观时，在「设置 → 通用 → 暗黑模式」下方选择蓝色，切换明暗模式并重新打开应用，确认色块和主按钮均显示蓝色。在中英文目标页检查标题上方与最后一张示例卡片下方的留白，缩短窗口后滚动到最后一张卡片。进入伙伴面板，检查图标页签，以及执行记录和定时任务筛选项与文字等宽的选中线。选择支持视线动作的宠物，移出后在 250 毫秒内移回，检查悬停姿态是否连贯。切换注视和待机动作时，检查宠物周围是否露出相邻帧。在「输出规则」修改起止时间并恢复默认时段，在「模型设置」检查对话、事件处理、图像生成各组的选择器和配置入口。打开「创建目标」，确认初始焦点位于标题，按 Tab 可进入关闭按钮和表单。</p>
+<h2 id="build-the-standalone-desktop-client">构建独立桌面端</h2>
+<p>在目标平台运行 <code>pnpm build:desktop</code>。macOS 产物是 <code>.runtime/products/hi harness Desktop.app</code>，独立客户端无需安装系统 Node.js。Windows x64 需要 .NET 10 SDK 构建 WPF 客户端，产物位于 <code>.runtime/products/windows-desktop/</code>，内含供 WebView 通信和桌宠使用的 Node.js。启动 <code>HH.Desktop.Windows.exe</code> 后选择连接文件，也可以用 <code>--connection &lt;file&gt;</code> 指定。文件字段见<a href="config.html">配置与数据</a>。</p>
+<p>公开版 Windows 安装包启动本机 Runtime Service。首次启动时，填写称呼即可使用本地账号继续。桌面账号登录是可选的。</p>
+<h2 id="build-and-start-the-runtime-service">构建并启动运行服务</h2>
+<p>运行 <code>pnpm build:runtime</code>，将整个 <code>.runtime/products/runtime/</code> 目录复制到操作系统和架构相同的机器上，保留符号链接。目录中包含 Node.js、选定的 Harness 插件和发行资源。</p>
+<p>在服务主机配置账号凭据和 Harness 配置档。macOS 上进入产物目录，运行 <code>HH_CONFIG=/absolute/path/hh.json ./hh-runtime</code>。Windows 上将 <code>HH_CONFIG</code> 设置为配置文件的绝对路径，再启动 <code>hh-runtime.cmd</code>。直接提供 HTTPS 时，参见<a href="config.html">配置与数据</a>。</p>
+<h2 id="use-the-command-line-client">使用命令行客户端</h2>
+<p>启动 Runtime Service 后，将 <code>HH_URL</code> 设为服务的 HTTP(S) 地址，将 <code>HH_API_TOKEN</code> 设为账号令牌。可通过 <code>HH_AGENT_ID</code> 选择 Agent。在 Runtime 产物目录中运行 macOS 的 <code>./hh</code> 或 Windows 的 <code>hh.cmd</code>。从源码运行时，在仓库根目录先执行一次 <code>pnpm exec tsc --build packages/client-sdk</code>，再用 <code>pnpm hh</code> 代替 <code>./hh</code>。</p>
+<pre><code class="language-sh">./hh memory generate --profile codex --text &quot;Cedarviolet 项目每次发布使用 R17 检查清单。&quot;
+./hh memory recall --query &quot;Cedarviolet 检查清单&quot; --mode keyword
+./hh chat send --profile codex --text &quot;Cedarviolet 项目使用哪份检查清单？&quot;
+</code></pre>
+<p>生成命令打开旁聊，等待后台提炼出引用该消息的记忆。服务可能判断一条消息没有长期记忆价值。请配置可用的生成模型并启用 Memory Store。Chat 使用所选 Runtime 的记忆设置，包括已配置的相关性评估或本地召回回退。</p>
+<p>命令以 JSON 输出结果。召回保留服务端的部分结果状态。生成默认最多等待 20 分钟，Chat 默认最多等待 2 分钟。使用 <code>--wait-seconds 0</code> 可在提交后立即返回，重试时可通过 <code>--request-id</code> 复用同一提交标识。客户端超时后，服务端继续执行。</p>
+<h2 id="package-a-macos-disk-image">制作 macOS 安装包</h2>
+<p>在 Apple 芯片的 Mac 上准备官方独立版 Node.js 22.x（22.22.3 或更高版本）、Xcode Command Line Tools，以及 PATH 中的 Swift 6.2 或更高版本。运行 <code>pnpm package:mac:unsigned</code> 构建本地验证包。DMG 和 SHA-256 校验文件位于 <code>.runtime/macos-dist/unsigned/</code>。安装包包含桌面端、运行服务、本地启动器和 Node.js。</p>
+<p>正式分发时，配置 Developer ID 签名身份，运行 <code>pnpm package:mac:signed</code> 并完成公证。公版默认手动更新，发行配置位于 <code>distributions/public/config/desktop-release.json</code>。</p>
+</div><nav class="pager" aria-label="相邻文章"><a href="memory.html"><small>上一篇</small>查找记忆和历史记录</a><a href="request.html"><small>下一篇</small>跟踪一次请求</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#install-dependencies">安装依赖</a><a href="#start-a-development-process">启动开发进程</a><a href="#verify-a-change">验证改动</a><a href="#pick-a-verification-path">根据改动选择验证方式</a><a href="#build-the-standalone-desktop-client">构建独立桌面端</a><a href="#build-and-start-the-runtime-service">构建并启动运行服务</a><a href="#use-the-command-line-client">使用命令行客户端</a><a href="#package-a-macos-disk-image">制作 macOS 安装包</a></nav></aside></main></div>
+    <dialog aria-label="查找文档页面">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="按标题查找文档" aria-label="按标题查找文档" /><button>
+          关闭
+        </button>
+      </div>
+      <div class="results" data-empty="没有找到页面，请尝试更短的标题。"></div>
+    </dialog>
+  </body>
+</html>

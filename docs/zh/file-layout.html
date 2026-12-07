@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>工程文件结构 | hi harness 文档</title>
+    <script src="../controls.js"></script>
+    <link rel="alternate" hreflang="en" href="../file-layout.html" />
+    <link rel="alternate" hreflang="zh-CN" href="../zh/file-layout.html" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="stylesheet" href="../docs.css" />
+    <link rel="stylesheet" href="../controls.css" />
+    <script src="../docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳至正文</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="目录"
+          data-open-label="目录"
+          data-close-label="关闭"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>目录</span></button
+        ><a class="brand" href="/zh/" aria-label="hi harness 首页"
+          ><img src="../brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">文档</a
+        ><button class="search-btn" aria-label="查找文档">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>查找文档</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="切换到深色模式" title="切换到深色模式">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="选择语言" title="选择语言">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>中文</span></summary>
+      <div><a lang="en" hreflang="en" href="../file-layout.html">English</a><a lang="zh-CN" hreflang="zh-CN" href="../zh/file-layout.html" aria-current="true">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">在 macOS 上安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html" aria-current="page">工程文件结构</a><a href="contribute.html">提交改动</a></details><details><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">开发者指南</p><h1>工程文件结构</h1><div class="prose"><p>先选负责这个行为的应用或包，再把会一起修改的实现、样式和测试放在同一个功能目录。例如，改聊天时间线时，应能从聊天视图直接找到时间线实现和单测。下面列出主仓的一级目录，以及桌面 renderer、Runtime 和测试的实际位置。</p>
+<h2 id="choose-a-top-level-directory">选择一级目录</h2>
+<table>
+<thead>
+<tr>
+<th>修改内容</th>
+<th>位置</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>启动、装配、交互入口</td>
+<td><code>apps/</code></td>
+<td>桌面 UI 在 <code>desktop</code>，服务装配在 <code>runtime-service</code>，本地协议调试页在 <code>apps/website</code>。</td>
+</tr>
+<tr>
+<td>产品规则和可复用接口</td>
+<td><code>packages/</code></td>
+<td>Goal 状态归 <code>goals</code>，产品文件操作归 <code>fs</code>，产品提示词归 <code>prompts</code>。跨包通过 <code>package.json#exports</code> 访问。</td>
+</tr>
+<tr>
+<td>可替换集成</td>
+<td><code>plugins/</code></td>
+<td>按插件类型和实现名组织，例如 <code>channels/feishu</code>。Harness 执行器沿用现有 <code>packages/harness-driver-*</code> 和独立 Adapter 契约。</td>
+</tr>
+<tr>
+<td>发行选择和本机启动</td>
+<td><code>distributions/</code></td>
+<td><code>public</code> 选择插件和发行资源，<code>local-host</code> 管理本机进程，根 <code>distribution.json</code> 选择发行。</td>
+</tr>
+<tr>
+<td>跨模块行为测试</td>
+<td><code>tests/</code></td>
+<td>按验证的用户流程或系统边界归档，跨模块的通用测试辅助代码在 <code>tests/support/</code>。</td>
+</tr>
+<tr>
+<td>贡献者与用户文档、公开站点</td>
+<td><code>docs/</code>、<code>website/</code></td>
+<td>指南在 <code>docs/</code>，简中镜像在 <code>docs/zh/</code>，根 <code>website/</code> 构建公开站点。</td>
+</tr>
+<tr>
+<td>构建、开发和发布工具</td>
+<td><code>scripts/</code>、<code>.github/workflows/</code></td>
+<td>构建脚本归 <code>scripts/build/</code>，CI 调用项目命令。根 <code>config/</code> 放工程共用配置，例如桌面 embedding 运行时清单。</td>
+</tr>
+</tbody></table>
+<p>在包内先读 README 和 exports，再看 <code>src/api.ts</code>（如有）、实现与测试。一次重排沿用原有公开入口、子路径导出和依赖方向。只有出现需要独立消费的接口，才考虑新增 workspace 包。</p>
+<h2 id="desktop-renderer-layout">桌面 renderer 的文件结构</h2>
+<p>下图列出代表文件。在 <code>pages/</code> 下按产品页面命名子目录。页面专用的组件、状态、worker、样式和单测放在对应页面目录。</p>
+<pre><code class="language-text">apps/desktop/src/renderer/
+├── main.tsx                         # index.html 加载的入口
+├── assets.d.ts
+├── app/                             # 窗口装配、顶层导航和跨页面布局
+│   ├── App.tsx
+│   └── styles.css
+├── pages/
+│   ├── chat/
+│   │   ├── chat.tsx
+│   │   ├── chat-timeline.ts
+│   │   ├── chat-timeline.unit.test.ts
+│   │   └── chat-messages.css
+│   ├── goals/                       # goal-page.tsx、goal-task-editor.tsx
+│   ├── memory/                      # memory-page.tsx、memory-graph-layout.ts
+│   ├── pets/                        # pets.tsx、pet-preview.tsx、pets.css
+│   ├── onboarding/                  # onboarding.tsx、onboarding-state.ts
+│   └── settings/                    # settings.tsx、settings-navigation.css
+├── host/                            # desktop-bridge.ts、native-sync.ts
+├── i18n/                            # locale.ts、locale-messages.ts、语言测试
+└── ui/                              # 多个功能共用的 ui-select.tsx、hover-popover.tsx
+</code></pre>
+<p><code>app/</code> 负责装配页面。设置导航负责打开记忆设置，面板和记忆专属逻辑放在 <code>pages/memory/</code>。同理，出现在多个页面的宠物头像仍由 pets 维护。跨功能调用直接引用所有者已有的入口；同一无业务语义的控件被多个功能使用时才移入 <code>ui/</code>。<code>host/</code> 封装浏览器与原生宿主通信，<code>native/</code> 和 <code>native-windows/</code> 继续承载各自的平台实现。</p>
+<h2 id="runtime-packages-and-tests">Runtime、包和测试</h2>
+<ul>
+<li><strong>Runtime 装配。</strong> 保留 <code>apps/runtime-service/src/main.ts</code> 的进程入口和 <code>bootstrap/application.ts</code> 的装配入口。记忆读取和上下文装配在 <code>bootstrap/memory/</code>，目标工作区和工具绑定在 <code>bootstrap/goals/</code>；事件、判断、会话和调度的装配分别在 <code>events/</code>、<code>decisions/</code>、<code>conversations/</code> 和 <code>schedules/</code> 子目录。记忆召回算法和目标规则分别由 <code>packages/memory</code>、<code>packages/goals</code> 维护。</li>
+<li><strong>包内分组。</strong> 小包直接在 <code>src/</code> 下放文件。一个职责已有独立入口和一组相关实现时再建子目录，如 <code>packages/storage/src/sqlite/migrations/</code>。迁移、模板等本身有序且同质的集合可以保持扁平。目录文件数用于发现问题，拆分依据是职责和调用关系。</li>
+<li><strong>测试位置。</strong> renderer 的单测跟随被测文件；包级测试沿用该包的 <code>tests/</code>。跨包用例按行为归组，例如 <code>tests/scheduler/schedule-delivery-recovery.integration.test.mjs</code>。保留测试层级后缀；平台测试引用的 Swift、C# 文件及 fixture 路径随迁移一并核对。</li>
+</ul>
+<h2 id="verify-directory-changes">目录变更的验收</h2>
+<ol>
+<li>一次迁移覆盖同一职责的实现、样式和单测，更新实际调用方。例如桌宠的预览、播放、样式和对应测试在 <code>pages/pets/</code>。</li>
+<li>移动跨功能入口时同步核对 Vite 对 <code>locale.ts</code>、<code>desktop-presentation.tsx</code> 的发行替换，以及 <code>check-workspace.mjs</code> 对 <code>plugin-ui.tsx</code> 的精确路径。核对 dev 验收页、动态 import、worker URL 和 CSS 加载顺序，保留原有界面语义 key。</li>
+<li>Runtime 和根测试按职责独立迁移。修改路径的同一批改动应包含相应的 CI 命令和测试资源引用，例如 Windows 检查直接指定了 <code>tests/desktop/windows-runtime.platform.test.mjs</code>。</li>
+<li>每批对照迁移前后的测试文件清单及实际运行结果，防止漏收用例。运行 <code>pnpm check</code>、所属测试和受影响的构建；桌面改动用 <code>pnpm --filter @hh/desktop build:web</code> 验证打包，在隔离账号的原生桌面以中英文打开受影响入口，检查操作和样式。合并前在同一提交上通过 <code>pnpm check:full</code>，涉及 Windows 宿主时核对 Windows CI。</li>
+</ol>
+</div><nav class="pager" aria-label="相邻文章"><a href="adapter.html"><small>上一篇</small>使用 Harness Adapter</a><a href="contribute.html"><small>下一篇</small>提交改动</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#choose-a-top-level-directory">选择一级目录</a><a href="#desktop-renderer-layout">桌面 renderer 的文件结构</a><a href="#runtime-packages-and-tests">Runtime、包和测试</a><a href="#verify-directory-changes">目录变更的验收</a></nav></aside></main></div>
+    <dialog aria-label="查找文档页面">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="按标题查找文档" aria-label="按标题查找文档" /><button>
+          关闭
+        </button>
+      </div>
+      <div class="results" data-empty="没有找到页面，请尝试更短的标题。"></div>
+    </dialog>
+  </body>
+</html>

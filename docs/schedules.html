@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Schedule a check-in | hi harness docs</title>
+    <script src="controls.js"></script>
+    <link rel="alternate" hreflang="en" href="schedules.html" />
+    <link rel="alternate" hreflang="zh-CN" href="zh/schedules.html" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="docs.css" />
+    <link rel="stylesheet" href="controls.css" />
+    <script src="docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="Menu"
+          data-open-label="Menu"
+          data-close-label="Close"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>Menu</span></button
+        ><a class="brand" href="/" aria-label="hi harness home"
+          ><img src="brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">Documentation</a
+        ><button class="search-btn" aria-label="Find a page">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>Find a page</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="Select language" title="Select language">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>EN</span></summary>
+      <div><a lang="en" hreflang="en" href="schedules.html" aria-current="true">English</a><a lang="zh-CN" hreflang="zh-CN" href="zh/schedules.html">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="Documentation"><div class="side-inner"><a href="index.html">Overview</a><details open><summary>Get started</summary><a href="install.html">Install on macOS</a><a href="runtime-model.html">Choose a runtime and model</a><a href="first-goal.html">Track your first goal</a></details><details open><summary>User guides</summary><a href="goals.html">Manage goals and tasks</a><a href="schedules.html" aria-current="page">Schedule a check-in</a><a href="sources.html">Connect a message source</a><a href="approvals.html">Approvals and permissions</a><a href="memory.html">Memory and history</a></details><details open><summary>Developers</summary><a href="source-dev.html">Run from source</a><a href="request.html">Follow a request</a><a href="plugin.html">Build your first plugin</a><a href="adapter.html">Use the Harness Adapter</a><a href="file-layout.html">Project file layout</a><a href="contribute.html">Contribute a change</a></details><details><summary>Reference</summary><a href="runtimes.html">Runtime support</a><a href="config.html">Configuration and data</a><a href="sdk.html">SDKs and protocols</a></details><details><summary>Troubleshooting</summary><a href="no-reply.html">My assistant does not reply</a><a href="no-event.html">A goal did not react</a><a href="startup.html">The service will not start</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">User guides</p><h1>Schedule a check-in</h1><div class="prose"><p>Ask the assistant to return to a particular goal at a particular time. Use the goal conversation so the check-in has the right destination.</p>
+<h2 id="describe-the-work-and-the-time">Describe the work and the time</h2>
+<p>For example, in <strong>Friday release</strong>, ask: “This Friday at 4 pm London time, review this goal’s open tasks and publish what still blocks the release.” Use an explicit date if “Friday” could mean two dates. Name the timezone and the result you want.</p>
+<h2 id="inspect-the-saved-schedule">Inspect the saved schedule</h2>
+<p>Open the goal details and choose <strong>View rules, tasks, and schedules</strong>. The list shows active one-time schedules first, then recurring schedules, then paused schedules. Each group shows the most recently created schedule first. Expand <strong>History</strong> to see completed and canceled schedules in the same order. Open an entry to check its frequency, next run, timezone, and delivery destination.</p>
+<p>The built-in <strong>Goal check-in</strong> runs at 11:30 and 19:30 each day in the schedule’s time zone. Existing check-ins on the original five-times-a-day schedule adopt these times on upgrade. Custom times and instructions are preserved.</p>
+<p>Built-in titles and instructions follow the app display language. For example, <strong>Daily chat review</strong> appears as <strong>【每日沟通复盘】</strong> in Simplified Chinese. A display-language change preserves instructions you have edited, the schedule time, and its paused state. When you ask the assistant to create a schedule, it follows your conversation language or a language you specify.</p>
+<p><img src="assets/schedules/example.png" alt="A one-time schedule named Review open tasks for Friday release, with the next run at 16:00."></p>
+<p><em>The example is a single check-in. Confirm the next run and timezone before relying on it.</em></p>
+<h2 id="check-the-outcome">Check the outcome</h2>
+<p>Keep the local service available. After the scheduled time, open the goal conversation and its activity to see what happened. A scheduled run and a task deadline are separate: setting a deadline records when work is due. A scheduled instruction tells the assistant what to do. If no update appeared, check the goal’s state, the schedule and the selected runtime.</p>
+</div><nav class="pager" aria-label="Adjacent pages"><a href="goals.html"><small>Previous</small>Manage goals and tasks</a><a href="sources.html"><small>Next</small>Connect a message source</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#describe-the-work-and-the-time">Describe the work and the time</a><a href="#inspect-the-saved-schedule">Inspect the saved schedule</a><a href="#check-the-outcome">Check the outcome</a></nav></aside></main></div>
+    <dialog aria-label="Find a documentation page">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="Find a page by title" aria-label="Find a page by title" /><button>
+          Close
+        </button>
+      </div>
+      <div class="results" data-empty="No pages found. Try a shorter title."></div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>选择运行时和模型 | hi harness 文档</title>
+    <script src="../controls.js"></script>
+    <link rel="alternate" hreflang="en" href="../runtime-model.html" />
+    <link rel="alternate" hreflang="zh-CN" href="../zh/runtime-model.html" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="stylesheet" href="../docs.css" />
+    <link rel="stylesheet" href="../controls.css" />
+    <script src="../docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳至正文</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="目录"
+          data-open-label="目录"
+          data-close-label="关闭"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>目录</span></button
+        ><a class="brand" href="/zh/" aria-label="hi harness 首页"
+          ><img src="../brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">文档</a
+        ><button class="search-btn" aria-label="查找文档">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>查找文档</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="切换到深色模式" title="切换到深色模式">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="选择语言" title="选择语言">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>中文</span></summary>
+      <div><a lang="en" hreflang="en" href="../runtime-model.html">English</a><a lang="zh-CN" hreflang="zh-CN" href="../zh/runtime-model.html" aria-current="true">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">在 macOS 上安装</a><a href="runtime-model.html" aria-current="page">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">入门</p><h1>选择运行时和模型</h1><div class="prose"><p>运行时负责执行助手及其工具，模型负责生成回复。要完成一次对话，两者都需要可用。</p>
+<h2 id="pick-a-starting-point">根据现有环境选择</h2>
+<table>
+<thead>
+<tr>
+<th>你已有的环境</th>
+<th>先做什么</th>
+<th>如何确认</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>这台 Mac 已在使用 Codex</td>
+<td>在运行时设置中选 Codex，确认本机安装和登录状态。</td>
+<td>对话中有可选模型。</td>
+</tr>
+<tr>
+<td>希望使用 Pi</td>
+<td>在服务主机选择可用的 Pi CLI，再添加可访问的模型服务。</td>
+<td>已配置的模型出现在选项中。</td>
+</tr>
+<tr>
+<td>已部署 OpenClaw 或 OpenCode</td>
+<td>先配置对应运行时的连接，再在对话中选择。</td>
+<td>目标运行时显示可用。</td>
+</tr>
+</tbody></table>
+<h2 id="add-a-custom-model">添加自定义模型</h2>
+<p>打开模型设置，选择 <strong>Add model</strong>。填写服务的基础 URL、协议和准确的模型标识符，按提供方要求填写凭据，再取一个容易辨认的显示名称。示例的显示名称为 <strong>Release assistant</strong>，模型标识符为 <strong>release-assistant</strong>。图中服务地址仅供示意。</p>
+<p><img src="../assets/model/example.png" alt="自定义模型列表显示 Release assistant、模型标识符、Chat Completions 协议和服务地址。"></p>
+<p><em>保存后先核对这一行的标识符与协议。实际连通性要通过对话验证。</em></p>
+<h2 id="verify-the-selection">验证选择</h2>
+<p>如果模型设置提示助手暂不可用，可以在设置中检查连接或选择其他助手。关闭设置后，这条提示会从聊天界面消失。</p>
+<p>为当前对话选好模型，在主聊天中发送「请只回复：就绪」。收到回复后，可以<a href="first-goal.html">跟进第一个目标</a>。如果一直没有回复，先看<a href="no-reply.html">助手没有回复</a>。</p>
+</div><nav class="pager" aria-label="相邻文章"><a href="install.html"><small>上一篇</small>在 macOS 上安装</a><a href="first-goal.html"><small>下一篇</small>跟进第一个目标</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#pick-a-starting-point">根据现有环境选择</a><a href="#add-a-custom-model">添加自定义模型</a><a href="#verify-the-selection">验证选择</a></nav></aside></main></div>
+    <dialog aria-label="查找文档页面">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="按标题查找文档" aria-label="按标题查找文档" /><button>
+          关闭
+        </button>
+      </div>
+      <div class="results" data-empty="没有找到页面，请尝试更短的标题。"></div>
+    </dialog>
+  </body>
+</html>

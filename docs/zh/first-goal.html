@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>跟进第一个目标 | hi harness 文档</title>
+    <script src="../controls.js"></script>
+    <link rel="alternate" hreflang="en" href="../first-goal.html" />
+    <link rel="alternate" hreflang="zh-CN" href="../zh/first-goal.html" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="stylesheet" href="../docs.css" />
+    <link rel="stylesheet" href="../controls.css" />
+    <script src="../docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳至正文</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="目录"
+          data-open-label="目录"
+          data-close-label="关闭"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>目录</span></button
+        ><a class="brand" href="/zh/" aria-label="hi harness 首页"
+          ><img src="../brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">文档</a
+        ><button class="search-btn" aria-label="查找文档">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>查找文档</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="切换到深色模式" title="切换到深色模式">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="选择语言" title="选择语言">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>中文</span></summary>
+      <div><a lang="en" hreflang="en" href="../first-goal.html">English</a><a lang="zh-CN" hreflang="zh-CN" href="../zh/first-goal.html" aria-current="true">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">在 macOS 上安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html" aria-current="page">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">入门</p><h1>跟进第一个目标</h1><div class="prose"><p>用周五发布做一次练习：创建目标，留下一项待办，再回来找到助手发布的进展。</p>
+<h2 id="before-you-start">开始之前</h2>
+<p>先在主聊天发一条简短消息，确认助手能回复。需要配置时，先<a href="runtime-model.html">选择运行时和模型</a>。这个例子只用到你自己输入的信息，可以暂时不连接消息来源。</p>
+<h2 id="create-a-goal">创建目标</h2>
+<p>在主聊天对助手说：</p>
+<blockquote>
+<p>帮我跟进周五发布。创建一个名为 Friday release 的目标，添加一项任务：核对安装包校验值。</p>
+</blockquote>
+<p>助手执行时，消息下方会依次显示创建目标、添加待办等实际步骤。连续快速变化时，聊天里合并显示最近一步。点击这条状态即可打开本轮过程弹框，查看逐步记录。选择某一步可查看详情，后续步骤也会出现在同一个弹框里。如果同一轮分几段回复，进度气泡会保留到本轮结束。点击回复上方的「查看过程」仍可打开记录。</p>
+<p>打开 <strong>Goals</strong>，选择 <strong>Friday release</strong>。在详情菜单 <strong>…</strong> 中选 <strong>View rules, tasks, and schedules</strong>。展开 <strong>Tasks</strong>，找到刚创建的任务，确认它仍待完成。</p>
+<h2 id="ask-for-a-progress-update">请助手发布进展</h2>
+<p>回到 <strong>Goals</strong>，在 <strong>Friday release</strong> 所在行打开 <strong>…</strong>，选择 <strong>Open goal conversation</strong>。后续关于这次发布的新信息都可以发到这个会话。</p>
+<p><img src="../assets/first-goal/open-goal-conversation.png" alt="Friday release 目标的菜单已展开，第一项是打开目标会话。"></p>
+<p><em>每个目标所在行的右侧菜单都能打开它自己的会话。</em></p>
+<p>在会话里明确要求助手发布进展：</p>
+<blockquote>
+<p>看看这个目标还有哪些待办。发布一条进展，写明发布前还差哪项检查。</p>
+</blockquote>
+<h2 id="find-the-update">找到进展记录</h2>
+<p>打开 <strong>Tasks</strong>，找到 <strong>Updates</strong> 面板。窗口以标签展示时，选择 <strong>Progress</strong>。找到关联 <strong>Friday release</strong> 的记录，检查正文是否提到尚待核对的校验值。助手生成的标题可能与示例不同。</p>
+<p><img src="../assets/first-goal/published-update.png" alt="进展记录写明仍需核对安装包校验值，下方关联了 Friday release。"></p>
+<p><em>点击进展下方的目标名称，可以回到 Friday release。</em></p>
+<p>也可以从 <strong>Goals</strong> 打开目标，在 <strong>Activity</strong> 查看记录。如果只看到聊天回复，核对当前是否为该目标的会话，并明确要求发布进展。</p>
+<h2 id="continue-later">下一次继续</h2>
+<p>完成校验后，重新打开同一个目标会话，告诉助手核对结果并请它更新任务。如果希望它到时主动查看，参阅<a href="schedules.html">安排定时跟进</a>。</p>
+<p><em>图例使用公版桌面组件和虚构的示例数据。</em></p>
+</div><nav class="pager" aria-label="相邻文章"><a href="runtime-model.html"><small>上一篇</small>选择运行时和模型</a><a href="goals.html"><small>下一篇</small>管理目标和任务</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#before-you-start">开始之前</a><a href="#create-a-goal">创建目标</a><a href="#ask-for-a-progress-update">请助手发布进展</a><a href="#find-the-update">找到进展记录</a><a href="#continue-later">下一次继续</a></nav></aside></main></div>
+    <dialog aria-label="查找文档页面">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="按标题查找文档" aria-label="按标题查找文档" /><button>
+          关闭
+        </button>
+      </div>
+      <div class="results" data-empty="没有找到页面，请尝试更短的标题。"></div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Overview | hi harness docs</title>
+    <script src="controls.js"></script>
+    <link rel="alternate" hreflang="en" href="index.html" />
+    <link rel="alternate" hreflang="zh-CN" href="zh/index.html" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="docs.css" />
+    <link rel="stylesheet" href="controls.css" />
+    <script src="docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="Menu"
+          data-open-label="Menu"
+          data-close-label="Close"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>Menu</span></button
+        ><a class="brand" href="/" aria-label="hi harness home"
+          ><img src="brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">Documentation</a
+        ><button class="search-btn" aria-label="Find a page">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>Find a page</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="Select language" title="Select language">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>EN</span></summary>
+      <div><a lang="en" hreflang="en" href="index.html" aria-current="true">English</a><a lang="zh-CN" hreflang="zh-CN" href="zh/index.html">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="Documentation"><div class="side-inner"><a href="index.html" aria-current="page">Overview</a><details open><summary>Get started</summary><a href="install.html">Install on macOS</a><a href="runtime-model.html">Choose a runtime and model</a><a href="first-goal.html">Track your first goal</a></details><details open><summary>User guides</summary><a href="goals.html">Manage goals and tasks</a><a href="schedules.html">Schedule a check-in</a><a href="sources.html">Connect a message source</a><a href="approvals.html">Approvals and permissions</a><a href="memory.html">Memory and history</a></details><details open><summary>Developers</summary><a href="source-dev.html">Run from source</a><a href="request.html">Follow a request</a><a href="plugin.html">Build your first plugin</a><a href="adapter.html">Use the Harness Adapter</a><a href="file-layout.html">Project file layout</a><a href="contribute.html">Contribute a change</a></details><details><summary>Reference</summary><a href="runtimes.html">Runtime support</a><a href="config.html">Configuration and data</a><a href="sdk.html">SDKs and protocols</a></details><details><summary>Troubleshooting</summary><a href="no-reply.html">My assistant does not reply</a><a href="no-event.html">A goal did not react</a><a href="startup.html">The service will not start</a></details></div></nav><main id="content" class="home-content">
+  <header class="hero">
+    <h1>Get started with hi harness</h1>
+    <p>Give your assistant a goal, track the work it still needs to do, and pick up where you left off.</p>
+  </header>
+  <section>
+    <h2 class="section-title">Choose your starting point</h2>
+    <div class="path-grid">
+      <a class="path-card" href="install.html"
+        ><span class="card-icon"
+          ><svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path
+              d="M3 4.5c3.5-1.2 6-.6 9 1.4 3-2 5.5-2.6 9-1.4v14.2c-3.3-1.2-6.1-.5-9 1.2-2.9-1.7-5.7-2.4-9-1.2zM12 6v14"
+            /></svg
+        ></span>
+        <div>
+          <b>Use hi harness</b>
+          <p>Install the Mac app, choose a model, and start tracking your first goal.</p>
+        </div>
+        <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24">
+          <path d="M5 12h14m-6-6 6 6-6 6" /></svg></a
+      ><a class="path-card" href="source-dev.html"
+        ><span class="card-icon"
+          ><svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16" /></svg
+        ></span>
+        <div>
+          <b>Develop and integrate</b>
+          <p>Run the source, build a plugin, or use a runtime in your own application.</p>
+        </div>
+        <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24">
+          <path d="M5 12h14m-6-6 6 6-6 6" /></svg
+      ></a>
+    </div>
+  </section>
+  <section class="topics">
+    <h2 class="section-title">Common tasks</h2>
+    <div class="topic-grid">
+      <a class="topic-link" href="first-goal.html"
+        >Track your first goal<svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <path d="m9 5 7 7-7 7" /></svg></a
+      ><a class="topic-link" href="plugin.html"
+        >Build your first plugin<svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <path d="m9 5 7 7-7 7" /></svg></a
+      ><a class="topic-link" href="sources.html"
+        >Connect a message source<svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <path d="m9 5 7 7-7 7" /></svg></a
+      ><a class="topic-link" href="adapter.html"
+        >Use the Harness Adapter<svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <path d="m9 5 7 7-7 7" /></svg></a
+      ><a class="topic-link" href="runtime-model.html"
+        >Choose a runtime and model<svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <path d="m9 5 7 7-7 7" /></svg></a
+      ><a class="topic-link" href="no-reply.html"
+        >Troubleshoot a missing reply<svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <path d="m9 5 7 7-7 7" /></svg
+      ></a>
+    </div>
+  </section>
+</main>
+</div>
+    <dialog aria-label="Find a documentation page">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="Find a page by title" aria-label="Find a page by title" /><button>
+          Close
+        </button>
+      </div>
+      <div class="results" data-empty="No pages found. Try a shorter title."></div>
+    </dialog>
+  </body>
+</html>

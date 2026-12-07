@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build your first plugin | hi harness docs</title>
+    <script src="controls.js"></script>
+    <link rel="alternate" hreflang="en" href="plugin.html" />
+    <link rel="alternate" hreflang="zh-CN" href="zh/plugin.html" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="docs.css" />
+    <link rel="stylesheet" href="controls.css" />
+    <script src="docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="Menu"
+          data-open-label="Menu"
+          data-close-label="Close"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>Menu</span></button
+        ><a class="brand" href="/" aria-label="hi harness home"
+          ><img src="brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">Documentation</a
+        ><button class="search-btn" aria-label="Find a page">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>Find a page</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="Select language" title="Select language">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>EN</span></summary>
+      <div><a lang="en" hreflang="en" href="plugin.html" aria-current="true">English</a><a lang="zh-CN" hreflang="zh-CN" href="zh/plugin.html">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="Documentation"><div class="side-inner"><a href="index.html">Overview</a><details open><summary>Get started</summary><a href="install.html">Install on macOS</a><a href="runtime-model.html">Choose a runtime and model</a><a href="first-goal.html">Track your first goal</a></details><details open><summary>User guides</summary><a href="goals.html">Manage goals and tasks</a><a href="schedules.html">Schedule a check-in</a><a href="sources.html">Connect a message source</a><a href="approvals.html">Approvals and permissions</a><a href="memory.html">Memory and history</a></details><details open><summary>Developers</summary><a href="source-dev.html">Run from source</a><a href="request.html">Follow a request</a><a href="plugin.html" aria-current="page">Build your first plugin</a><a href="adapter.html">Use the Harness Adapter</a><a href="file-layout.html">Project file layout</a><a href="contribute.html">Contribute a change</a></details><details><summary>Reference</summary><a href="runtimes.html">Runtime support</a><a href="config.html">Configuration and data</a><a href="sdk.html">SDKs and protocols</a></details><details><summary>Troubleshooting</summary><a href="no-reply.html">My assistant does not reply</a><a href="no-event.html">A goal did not react</a><a href="startup.html">The service will not start</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">Developers</p><h1>Build your first plugin</h1><div class="prose"><p>Start with the bundled debug tools extension. Its status endpoint lets you check the full path from registration to a running plugin without a model call or an external account.</p>
+<h2 id="three-contracts-to-understand">Three contracts to understand</h2>
+<table>
+<thead>
+<tr>
+<th>Contract</th>
+<th>What the plugin supplies</th>
+<th>What the host controls</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Manifest</td>
+<td>Stable <code>id</code>, <code>kind</code>, <code>version</code>, <code>contractVersion</code>, implementation level and requested capabilities.</td>
+<td>Which plugin definitions are present in the distribution.</td>
+</tr>
+<tr>
+<td>Registration</td>
+<td>The definition and its factory, <code>create(context)</code>.</td>
+<td>Grants, initial enablement and any writable storage collections. Declaring a capability does not grant it.</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>Registered handlers or tools. A plugin with background work supplies a lifecycle with <code>stop()</code>.</td>
+<td>The scoped context, cancellation and the lifetime of the instance.</td>
+</tr>
+</tbody></table>
+<h2 id="verify-the-example">Verify the example</h2>
+<p>Run the local development service. In plugin settings, enable <strong>Debug tools</strong> for the assistant you are testing. From an authenticated client, read <code>GET /v1/plugins/debug-tools/http/status</code>. The SDK equivalent is <code>pluginRequest(&#39;debug-tools&#39;, &#39;GET&#39;, &#39;/status&#39;)</code>.</p>
+<p>An example response immediately after startup, using the default prompt prefix:</p>
+<pre><code class="language-json">{ &quot;fixture&quot;: true, &quot;promptPrefix&quot;: &quot;[DEBUG PLUGIN]&quot;, &quot;reads&quot;: 0, &quot;writes&quot;: 0 }
+</code></pre>
+<p>The counters belong to this plugin instance. A changed counter is fine. For a first edit, add an example field to the response body, rebuild, reopen the service and read the same endpoint. Finding the field verifies that the host loaded your change.</p>
+<h2 id="add-a-forward-facing-pose-to-a-pet">Add a forward-facing pose to a Pet</h2>
+<p>Set the optional <code>pet.lookForward</code> to a zero-based index in the main atlas or to the path of a standalone PNG or GIF such as <code>assets/forward.gif</code>. Include a standalone image in the package with the same canvas size as the Pet. The desktop displays this pose while the pointer is over the center. When the field is omitted in either schema version, the desktop plays the current action.</p>
+<h2 id="add-a-message-source">Add a message source</h2>
+<p>A channel plugin has a different boundary. It converts an upstream item into an <code>Event</code>, then uses the supplied channel context to publish it and save a checkpoint. Use a stable <code>request_id</code> for the same source item. An event receipt contains <code>eventId</code> and a status of <code>persisted</code> or <code>duplicate</code>. Advance the source checkpoint after durable acknowledgement. Preserve the source position if the result is unknown.</p>
+<p>The Composio channel installs its CLI on first connection. It supports Windows x64, macOS arm64 and x64, and Linux arm64 and x64.</p>
+<table>
+<thead>
+<tr>
+<th>Reference module</th>
+<th>What to inspect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>packages/contracts/src/plugin.ts</code></td>
+<td>Manifest kinds and capability names.</td>
+</tr>
+<tr>
+<td><code>packages/plugin-sdk/src/api.ts</code></td>
+<td>Factory, lifecycle, channel context and registration contracts.</td>
+</tr>
+<tr>
+<td><code>plugins/extensions/devtools/src/index.ts</code></td>
+<td>A small HTTP extension and its returned status body.</td>
+</tr>
+<tr>
+<td><code>plugins/channels/feishu/</code></td>
+<td>Chat, document and mail tools with separate collectors.</td>
+</tr>
+<tr>
+<td><code>distributions/public/plugin-packages.json</code></td>
+<td>Plugin selection and host grants in the public build.</td>
+</tr>
+</tbody></table>
+<h2 id="connect-the-browser-extension">Connect the browser extension</h2>
+<p>The public distribution includes the optional hi harness for Chrome connection. On first use, choose <strong>Settings → Connections → Browser Side Chat → Connect</strong> on the Mac, then select that instance in the extension. This gives the selected agent one tool, <code>get_browser_state</code>. Use <code>read</code> for the active tab, <code>read_viewport</code> for the visible text, and <code>read</code> with <code>includeContent: true</code> for a saved full-page snapshot. Chrome starts a Native Messaging helper to reach the selected instance. The plugin sends messages through the host conversation service. The sidebar reads history through the Client SDK and Gateway. The plugin handles browser grants, page capture and task feedback. A previously paired instance restores access in the background. Native runtimes read the tool schema from the installed catalog. Starting or stopping the desktop service and opening Main Chat do not wait for the browser connection.</p>
+</div><nav class="pager" aria-label="Adjacent pages"><a href="request.html"><small>Previous</small>Follow a request</a><a href="adapter.html"><small>Next</small>Use the Harness Adapter</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#three-contracts-to-understand">Three contracts to understand</a><a href="#verify-the-example">Verify the example</a><a href="#add-a-forward-facing-pose-to-a-pet">Add a forward-facing pose to a Pet</a><a href="#add-a-message-source">Add a message source</a><a href="#connect-the-browser-extension">Connect the browser extension</a></nav></aside></main></div>
+    <dialog aria-label="Find a documentation page">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="Find a page by title" aria-label="Find a page by title" /><button>
+          Close
+        </button>
+      </div>
+      <div class="results" data-empty="No pages found. Try a shorter title."></div>
+    </dialog>
+  </body>
+</html>

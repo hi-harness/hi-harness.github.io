@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>配置与数据 | hi harness 文档</title>
+    <script src="../controls.js"></script>
+    <link rel="alternate" hreflang="en" href="../config.html" />
+    <link rel="alternate" hreflang="zh-CN" href="../zh/config.html" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="stylesheet" href="../docs.css" />
+    <link rel="stylesheet" href="../controls.css" />
+    <script src="../docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳至正文</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="目录"
+          data-open-label="目录"
+          data-close-label="关闭"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>目录</span></button
+        ><a class="brand" href="/zh/" aria-label="hi harness 首页"
+          ><img src="../brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">文档</a
+        ><button class="search-btn" aria-label="查找文档">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>查找文档</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="切换到深色模式" title="切换到深色模式">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="选择语言" title="选择语言">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>中文</span></summary>
+      <div><a lang="en" hreflang="en" href="../config.html">English</a><a lang="zh-CN" hreflang="zh-CN" href="../zh/config.html" aria-current="true">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">在 macOS 上安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details open><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html" aria-current="page">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">参考资料</p><h1>配置与数据</h1><div class="prose"><p>先找出负责该行为的设置。例如，更换聊天模型和开启事件决策分别影响对话和主动跟进。</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>查看位置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>对话运行时和模型</td>
+<td>桌面运行时与模型设置</td>
+<td>决定执行环境和提供方。请在实际使用的会话中核对选择。</td>
+</tr>
+<tr>
+<td>来源授权</td>
+<td>助手与提供方账户的连接器设置</td>
+<td>控制可以采集的外部信息，仍受上游账户和授权范围限制。</td>
+</tr>
+<tr>
+<td>事件决策</td>
+<td>桌面决策设置</td>
+<td>决定是否评估传入事件以主动投递。公版默认关闭。</td>
+</tr>
+<tr>
+<td>服务状态</td>
+<td><code>hh.json</code> 中的 <code>storage.dataRoot</code></td>
+<td>服务管理的数据根目录。测试数据应与个人安装分开。</td>
+</tr>
+<tr>
+<td>运行时配置档</td>
+<td>服务配置中的 <code>runtimeConfigPath</code></td>
+<td>指向运行时连接配置。相对路径遵循所属配置的解析规则。</td>
+</tr>
+<tr>
+<td>公版发行配置</td>
+<td><code>distributions/public/config/</code> 和 <code>plugin-packages.json</code></td>
+<td>默认来源、发布设置和已安装插件。已选的来源仍可能需要单独配置和授权。</td>
+</tr>
+</tbody></table>
+<h2 id="trace-a-setting-to-its-owner">追溯配置来源</h2>
+<p>文件路径解析和可覆盖项见 <code>apps/runtime-service/src/config-paths.js</code>。公版构建默认值从 <code>distributions/public/distribution.json</code> 开始查看。模型和来源凭据应通过相应的设置流程录入；导出配置示例或提交问题报告前移除凭据。</p>
+<h2 id="runtime-installation-administrators">Runtime 安装管理权限</h2>
+<p>独立部署时，在 <code>hh.json</code> 的 <code>accounts</code> 或 <code>HH_ACCOUNTS_JSON</code> 中给运维凭据设置 <code>manageHarnesses</code>，可以下载安装、更新 Codex、选择执行入口和查看本机 Codex 登录状态。例如，添加下面这条账号配置，并将 token 替换为私有随机值。</p>
+<pre><code class="language-json">{ &quot;tenantId&quot;: &quot;team&quot;, &quot;accountId&quot;: &quot;operator&quot;, &quot;token&quot;: &quot;&lt;私有随机令牌&gt;&quot;, &quot;manageHarnesses&quot;: true }
+</code></pre>
+<p>升级后，未配置该字段的已有凭据保留账号访问权限，默认没有安装管理权限。登录用户可以查询各 CLI 是否可用，并把已安装的 OpenCode、OpenClaw 连接到自己的 Agent。已配置的外部 endpoint 继续直接使用。安装版 Desktop 在自己启动的本地 Runtime 上使用既有设备凭据办理机级操作，包括 SSO 登录后；连接独立 Runtime 时，使用所选账号在目标 Runtime 上的权限。</p>
+<h2 id="connect-a-standalone-desktop">连接独立桌面端</h2>
+<p>桌面端读取私有 JSON 连接文件。将 <code>url</code> 设为服务地址，<code>token</code> 设为预先配置的账号令牌。使用 macOS 通知采集时，再填写配对渠道提供的 <code>connectionId</code> 和 <code>deviceId</code>。桌面端沿用操作系统的证书信任设置。</p>
+<h2 id="serve-the-runtime-over-https">让运行服务直接提供 HTTPS</h2>
+<p>将 <code>gateway.host</code> 设为监听地址，<code>gateway.port</code> 设为服务端口，<code>gateway.publicUrl</code> 设为对外的 HTTPS 源地址。用 <code>gateway.tls.certFile</code> 和 <code>gateway.tls.keyFile</code> 指定服务器证书与私钥路径。在服务主机上显式配置账号凭据，并妥善保管桌面连接文件。</p>
+<h2 id="assistant-reply-preferences">助手回复偏好</h2>
+<p>在「设置 → 通用 → 助手表达风格」选择基础风格，也可以单独调整细项。选择「跟随基础风格」会清除该细项的覆盖值。配置按当前 PA 保存，影响主聊回复。例如，选择「专业可靠」后单独增强表情，基础语气仍是专业可靠。如果欢迎页无法确认风格已保存，仍会继续下一步，并提示你稍后到设置中查看。</p>
+<p>托管会话里的 Agent 可以调用 <code>manage_config_variable</code>。用 <code>{&quot;action&quot;:&quot;list&quot;}</code> 查看顶层命名空间，再传 <code>agent.main</code> 等点分隔的 <code>prefix</code> 逐层查询。用 <code>{&quot;action&quot;:&quot;get&quot;,&quot;key&quot;:&quot;agent.main.expression_style.emoji&quot;}</code> 查询已保存的值和合法取值。保存长期偏好时使用 <code>set</code>，传入键、值及用户原话 <code>userQuote</code>。表情值设为 <code>every_sentence</code> 后，每次聊天回复都使用表情，尽量每句一个。设为 <code>null</code> 即恢复跟随基础风格。长期交流语言使用同一工具的 <code>user.communication.reply_language</code> 键。</p>
+</div><nav class="pager" aria-label="相邻文章"><a href="runtimes.html"><small>上一篇</small>运行时支持</a><a href="sdk.html"><small>下一篇</small>SDK 与协议</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#trace-a-setting-to-its-owner">追溯配置来源</a><a href="#runtime-installation-administrators">Runtime 安装管理权限</a><a href="#connect-a-standalone-desktop">连接独立桌面端</a><a href="#serve-the-runtime-over-https">让运行服务直接提供 HTTPS</a><a href="#assistant-reply-preferences">助手回复偏好</a></nav></aside></main></div>
+    <dialog aria-label="查找文档页面">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="按标题查找文档" aria-label="按标题查找文档" /><button>
+          关闭
+        </button>
+      </div>
+      <div class="results" data-empty="没有找到页面，请尝试更短的标题。"></div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Project file layout | hi harness docs</title>
+    <script src="controls.js"></script>
+    <link rel="alternate" hreflang="en" href="file-layout.html" />
+    <link rel="alternate" hreflang="zh-CN" href="zh/file-layout.html" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="docs.css" />
+    <link rel="stylesheet" href="controls.css" />
+    <script src="docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="Menu"
+          data-open-label="Menu"
+          data-close-label="Close"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>Menu</span></button
+        ><a class="brand" href="/" aria-label="hi harness home"
+          ><img src="brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">Documentation</a
+        ><button class="search-btn" aria-label="Find a page">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>Find a page</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="Select language" title="Select language">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>EN</span></summary>
+      <div><a lang="en" hreflang="en" href="file-layout.html" aria-current="true">English</a><a lang="zh-CN" hreflang="zh-CN" href="zh/file-layout.html">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="Documentation"><div class="side-inner"><a href="index.html">Overview</a><details open><summary>Get started</summary><a href="install.html">Install on macOS</a><a href="runtime-model.html">Choose a runtime and model</a><a href="first-goal.html">Track your first goal</a></details><details open><summary>User guides</summary><a href="goals.html">Manage goals and tasks</a><a href="schedules.html">Schedule a check-in</a><a href="sources.html">Connect a message source</a><a href="approvals.html">Approvals and permissions</a><a href="memory.html">Memory and history</a></details><details open><summary>Developers</summary><a href="source-dev.html">Run from source</a><a href="request.html">Follow a request</a><a href="plugin.html">Build your first plugin</a><a href="adapter.html">Use the Harness Adapter</a><a href="file-layout.html" aria-current="page">Project file layout</a><a href="contribute.html">Contribute a change</a></details><details><summary>Reference</summary><a href="runtimes.html">Runtime support</a><a href="config.html">Configuration and data</a><a href="sdk.html">SDKs and protocols</a></details><details><summary>Troubleshooting</summary><a href="no-reply.html">My assistant does not reply</a><a href="no-event.html">A goal did not react</a><a href="startup.html">The service will not start</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">Developers</p><h1>Project file layout</h1><div class="prose"><p>Choose the app or package that owns the behavior, then keep files that change together in the same feature directory. Someone changing the chat timeline should find its implementation and unit test beside the chat view. The directories below show where to find the desktop renderer, Runtime wiring and tests in the repository.</p>
+<h2 id="choose-a-top-level-directory">Choose a top-level directory</h2>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Location</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Startup, wiring and user interaction</td>
+<td><code>apps/</code></td>
+<td>Desktop UI belongs in <code>desktop</code>, service wiring in <code>runtime-service</code>, and the local protocol debugger in <code>apps/website</code>.</td>
+</tr>
+<tr>
+<td>Product rules and reusable interfaces</td>
+<td><code>packages/</code></td>
+<td>Goal state belongs in <code>goals</code>, product file operations in <code>fs</code>, and product prompts in <code>prompts</code>. Use <code>package.json#exports</code> across packages.</td>
+</tr>
+<tr>
+<td>Replaceable integrations</td>
+<td><code>plugins/</code></td>
+<td>Group by plugin kind and implementation, as in <code>channels/feishu</code>. Harness executors follow the existing <code>packages/harness-driver-*</code> and independent Adapter contract.</td>
+</tr>
+<tr>
+<td>Distribution selection and local startup</td>
+<td><code>distributions/</code></td>
+<td><code>public</code> selects plugins and distribution assets, <code>local-host</code> manages local processes, and the root <code>distribution.json</code> selects the distribution.</td>
+</tr>
+<tr>
+<td>Cross-module behavior tests</td>
+<td><code>tests/</code></td>
+<td>Group by workflow or system boundary. Keep shared test support in <code>tests/support/</code>.</td>
+</tr>
+<tr>
+<td>Documentation and public site</td>
+<td><code>docs/</code>, <code>website/</code></td>
+<td>Guides live in <code>docs/</code>, Simplified Chinese counterparts in <code>docs/zh/</code>, and the public site builder in the root <code>website/</code>.</td>
+</tr>
+<tr>
+<td>Development, build and release tooling</td>
+<td><code>scripts/</code>, <code>.github/workflows/</code></td>
+<td>Build scripts live in <code>scripts/build/</code>. CI calls project commands. Root <code>config/</code> holds shared configuration such as the desktop embedding runtime manifests.</td>
+</tr>
+</tbody></table>
+<p>Within a package, read its README and exports, then its <code>src/api.ts</code> if present, implementation and tests. Preserve public entry points, exported subpaths and dependency direction during a move. Consider a new workspace package when a caller needs an independently consumable interface.</p>
+<h2 id="desktop-renderer-layout">Desktop renderer layout</h2>
+<p>The tree shows representative files. Under <code>pages/</code>, name each subdirectory after its product page. Keep page-specific components, state modules, workers, stylesheets and unit tests beside that page.</p>
+<pre><code class="language-text">apps/desktop/src/renderer/
+├── main.tsx                         # Loaded by index.html
+├── assets.d.ts
+├── app/                             # Window composition, navigation and layout
+│   ├── App.tsx
+│   └── styles.css
+├── pages/
+│   ├── chat/
+│   │   ├── chat.tsx
+│   │   ├── chat-timeline.ts
+│   │   ├── chat-timeline.unit.test.ts
+│   │   └── chat-messages.css
+│   ├── goals/                       # goal-page.tsx, goal-task-editor.tsx
+│   ├── memory/                      # memory-page.tsx, memory-graph-layout.ts
+│   ├── pets/                        # pets.tsx, pet-preview.tsx, pets.css
+│   ├── onboarding/                  # onboarding.tsx, onboarding-state.ts
+│   └── settings/                    # settings.tsx, settings-navigation.css
+├── host/                            # desktop-bridge.ts, native-sync.ts
+├── i18n/                            # locale.ts, locale-messages.ts and tests
+└── ui/                              # Shared ui-select.tsx and hover-popover.tsx
+</code></pre>
+<p>The app composes pages. Settings navigation opens memory settings, while <code>pages/memory/</code> owns the panel and its memory-specific logic. Likewise, the pets feature owns the avatar displayed on several pages. Call another feature through its existing entry point. Move a domain-independent control into <code>ui/</code> once several features use it. The <code>host/</code> directory owns browser-to-native communication. Platform implementations live in <code>native/</code> and <code>native-windows/</code>.</p>
+<h2 id="runtime-packages-and-tests">Runtime, packages and tests</h2>
+<ul>
+<li><strong>Runtime wiring.</strong> Keep <code>apps/runtime-service/src/main.ts</code> as the process entry and <code>bootstrap/application.ts</code> as the composition entry. Find memory reads and context wiring in <code>bootstrap/memory/</code> and goal workspace and tool binding in <code>bootstrap/goals/</code>. The <code>events/</code>, <code>decisions/</code>, <code>conversations/</code> and <code>schedules/</code> subdirectories hold the corresponding wiring. Memory retrieval algorithms and goal rules belong in <code>packages/memory</code> and <code>packages/goals</code>, respectively.</li>
+<li><strong>Package internals.</strong> Use a flat <code>src/</code> for a small package. Create a subdirectory when a responsibility has a distinct entry and several related files, as in <code>packages/storage/src/sqlite/migrations/</code>. Ordered collections such as migrations and templates can stay flat. File counts help locate crowded directories. Use ownership and callers to decide where to split them.</li>
+<li><strong>Test placement.</strong> Colocate renderer unit tests with their subject. Keep package tests in the owning package&#39;s <code>tests/</code>. Group cross-package cases by behavior, as in <code>tests/scheduler/schedule-delivery-recovery.integration.test.mjs</code>. Preserve the layer suffix and check paths to Swift and C# test programs and fixtures when moving platform tests.</li>
+</ul>
+<h2 id="verify-directory-changes">Verify directory changes</h2>
+<ol>
+<li>Move the implementation, styles and unit tests for one responsibility together and update its callers. For example, pet previews, playback, styles and their tests live in <code>pages/pets/</code>.</li>
+<li>When moving cross-feature entry points, check Vite&#39;s distribution overrides for <code>locale.ts</code> and <code>desktop-presentation.tsx</code> and the exact <code>plugin-ui.tsx</code> path in <code>check-workspace.mjs</code>. Check development acceptance pages, dynamic imports, worker URLs and CSS load order. Preserve semantic message keys.</li>
+<li>Move Runtime wiring and root tests in separate batches by responsibility. Update CI commands and test resource references in the batch that moves their targets. The Windows job invokes <code>tests/desktop/windows-runtime.platform.test.mjs</code> directly.</li>
+<li>Compare discovered tests before and after each move and check their execution results. Run <code>pnpm check</code>, affected tests and affected builds. For desktop changes, run <code>pnpm --filter @hh/desktop build:web</code> and exercise the affected native app entry in both languages with an isolated account. Check interactions and styling. Require <code>pnpm check:full</code> on the merge candidate and the Windows CI result for Windows host changes.</li>
+</ol>
+</div><nav class="pager" aria-label="Adjacent pages"><a href="adapter.html"><small>Previous</small>Use the Harness Adapter</a><a href="contribute.html"><small>Next</small>Contribute a change</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#choose-a-top-level-directory">Choose a top-level directory</a><a href="#desktop-renderer-layout">Desktop renderer layout</a><a href="#runtime-packages-and-tests">Runtime, packages and tests</a><a href="#verify-directory-changes">Verify directory changes</a></nav></aside></main></div>
+    <dialog aria-label="Find a documentation page">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="Find a page by title" aria-label="Find a page by title" /><button>
+          Close
+        </button>
+      </div>
+      <div class="results" data-empty="No pages found. Try a shorter title."></div>
+    </dialog>
+  </body>
+</html>

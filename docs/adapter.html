@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Use the Harness Adapter | hi harness docs</title>
+    <script src="controls.js"></script>
+    <link rel="alternate" hreflang="en" href="adapter.html" />
+    <link rel="alternate" hreflang="zh-CN" href="zh/adapter.html" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="docs.css" />
+    <link rel="stylesheet" href="controls.css" />
+    <script src="docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="Menu"
+          data-open-label="Menu"
+          data-close-label="Close"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>Menu</span></button
+        ><a class="brand" href="/" aria-label="hi harness home"
+          ><img src="brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">Documentation</a
+        ><button class="search-btn" aria-label="Find a page">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>Find a page</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="Select language" title="Select language">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>EN</span></summary>
+      <div><a lang="en" hreflang="en" href="adapter.html" aria-current="true">English</a><a lang="zh-CN" hreflang="zh-CN" href="zh/adapter.html">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="Documentation"><div class="side-inner"><a href="index.html">Overview</a><details open><summary>Get started</summary><a href="install.html">Install on macOS</a><a href="runtime-model.html">Choose a runtime and model</a><a href="first-goal.html">Track your first goal</a></details><details open><summary>User guides</summary><a href="goals.html">Manage goals and tasks</a><a href="schedules.html">Schedule a check-in</a><a href="sources.html">Connect a message source</a><a href="approvals.html">Approvals and permissions</a><a href="memory.html">Memory and history</a></details><details open><summary>Developers</summary><a href="source-dev.html">Run from source</a><a href="request.html">Follow a request</a><a href="plugin.html">Build your first plugin</a><a href="adapter.html" aria-current="page">Use the Harness Adapter</a><a href="file-layout.html">Project file layout</a><a href="contribute.html">Contribute a change</a></details><details><summary>Reference</summary><a href="runtimes.html">Runtime support</a><a href="config.html">Configuration and data</a><a href="sdk.html">SDKs and protocols</a></details><details><summary>Troubleshooting</summary><a href="no-reply.html">My assistant does not reply</a><a href="no-event.html">A goal did not react</a><a href="startup.html">The service will not start</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">Developers</p><h1>Use the Harness Adapter</h1><div class="prose"><p>Use the adapter when your application needs an agent runtime directly. Use the client SDK when you need product records such as goals, tasks and progress in a running hi harness service.</p>
+<h2 id="caller-contract">Caller contract</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Input</th>
+<th>Return or responsibility</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>createHarness</code></td>
+<td>Selected driver name and that driver’s configuration.</td>
+<td>A harness instance. The caller that creates it owns disposal.</td>
+</tr>
+<tr>
+<td><code>describeActions</code></td>
+<td>Context for the action you want to take.</td>
+<td>Action availability and constraints. Check this before offering an operation in your UI.</td>
+</tr>
+<tr>
+<td><code>createConversation</code></td>
+<td>Optional session options, including working directory or model when supported.</td>
+<td>A session with its adapter identity. Use it for subsequent operations.</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td>Session ID, input text and optional run options.</td>
+<td>A <code>RunResult</code>. Handle <code>completed</code>, <code>failed</code>, <code>cancelled</code> and <code>unknown</code>.</td>
+</tr>
+<tr>
+<td><code>getSession</code>, <code>closeSession</code>, <code>dispose</code></td>
+<td>The session or harness owned by the caller.</td>
+<td>Inspect an uncertain outcome before closing the session. Release the harness when finished.</td>
+</tr>
+</tbody></table>
+<h2 id="interpret-the-result">Interpret the result</h2>
+<p>A lost connection can leave the caller uncertain whether a tool produced a side effect. Preserve the session and run identity. Use the driver’s reconciliation capability if available. Repeating an instruction that may already have succeeded could perform it twice.</p>
+<h2 id="choose-a-reference-module">Choose a reference module</h2>
+<p>Read <code>packages/harness-adapter/api.html</code> for the caller API and <code>packages/harness-adapter/driver-api.html</code> to implement a driver. Both manuals include an English view. In the same directory, <code>examples/</code> contains runnable examples and the README explains how to pack the adapter from a checkout. Driver-specific configuration is owned by the relevant <code>packages/harness-driver-*/src/contract.ts</code>. The public driver selection is in <code>distributions/public/harness.build.json</code>.</p>
+</div><nav class="pager" aria-label="Adjacent pages"><a href="plugin.html"><small>Previous</small>Build your first plugin</a><a href="file-layout.html"><small>Next</small>Project file layout</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#caller-contract">Caller contract</a><a href="#interpret-the-result">Interpret the result</a><a href="#choose-a-reference-module">Choose a reference module</a></nav></aside></main></div>
+    <dialog aria-label="Find a documentation page">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="Find a page by title" aria-label="Find a page by title" /><button>
+          Close
+        </button>
+      </div>
+      <div class="results" data-empty="No pages found. Try a shorter title."></div>
+    </dialog>
+  </body>
+</html>

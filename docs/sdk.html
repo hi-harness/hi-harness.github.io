@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SDKs and protocols | hi harness docs</title>
+    <script src="controls.js"></script>
+    <link rel="alternate" hreflang="en" href="sdk.html" />
+    <link rel="alternate" hreflang="zh-CN" href="zh/sdk.html" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="docs.css" />
+    <link rel="stylesheet" href="controls.css" />
+    <script src="docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="Menu"
+          data-open-label="Menu"
+          data-close-label="Close"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>Menu</span></button
+        ><a class="brand" href="/" aria-label="hi harness home"
+          ><img src="brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">Documentation</a
+        ><button class="search-btn" aria-label="Find a page">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>Find a page</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="Select language" title="Select language">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>EN</span></summary>
+      <div><a lang="en" hreflang="en" href="sdk.html" aria-current="true">English</a><a lang="zh-CN" hreflang="zh-CN" href="zh/sdk.html">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="Documentation"><div class="side-inner"><a href="index.html">Overview</a><details open><summary>Get started</summary><a href="install.html">Install on macOS</a><a href="runtime-model.html">Choose a runtime and model</a><a href="first-goal.html">Track your first goal</a></details><details open><summary>User guides</summary><a href="goals.html">Manage goals and tasks</a><a href="schedules.html">Schedule a check-in</a><a href="sources.html">Connect a message source</a><a href="approvals.html">Approvals and permissions</a><a href="memory.html">Memory and history</a></details><details open><summary>Developers</summary><a href="source-dev.html">Run from source</a><a href="request.html">Follow a request</a><a href="plugin.html">Build your first plugin</a><a href="adapter.html">Use the Harness Adapter</a><a href="file-layout.html">Project file layout</a><a href="contribute.html">Contribute a change</a></details><details open><summary>Reference</summary><a href="runtimes.html">Runtime support</a><a href="config.html">Configuration and data</a><a href="sdk.html" aria-current="page">SDKs and protocols</a></details><details><summary>Troubleshooting</summary><a href="no-reply.html">My assistant does not reply</a><a href="no-event.html">A goal did not react</a><a href="startup.html">The service will not start</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">Reference</p><h1>SDKs and protocols</h1><div class="prose"><p>Choose an interface by identifying who owns the data. A client reads product state through the gateway, a plugin receives scoped host capabilities, and an adapter caller manages runtime sessions.</p>
+<h2 id="gateway-and-client-sdk">Gateway and client SDK</h2>
+<p>Authenticate HTTP requests with a bearer token. Use <code>X-Agent-Id</code> when selecting a specific assistant. Create a new client and discard the old sync cursor when changing identity. For a permission or authentication error, inspect the HTTP status and the SDK’s error code and request ID.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Request</th>
+<th>Response shape</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Current identity</td>
+<td><code>GET /v1/me</code></td>
+<td>Tenant, account and principal identifiers.</td>
+</tr>
+<tr>
+<td>List goals</td>
+<td><code>GET /v1/goals?limit=20</code></td>
+<td><code>items</code> of goal summaries and an optional opaque <code>nextCursor</code>.</td>
+</tr>
+<tr>
+<td>Create ongoing goal</td>
+<td><code>POST /v1/goals</code> with <code>title</code>, <code>description</code> and <code>rules</code>.</td>
+<td>Full <code>Goal</code>. See the <a href="request.html">request example</a>.</td>
+</tr>
+<tr>
+<td>Read tasks or progress</td>
+<td><code>GET /v1/goals/{goalId}/tasks</code> or <code>/v1/goals/{goalId}/progress</code>.</td>
+<td>Page of tasks or progress records.</td>
+</tr>
+<tr>
+<td>Edit task</td>
+<td><code>POST /v1/goals/{goalId}/tasks</code> with <code>action: &quot;update&quot;</code>, <code>taskId</code>, <code>patch</code>, <code>expectedRevision</code>.</td>
+<td>Updated task, with any notification warnings. On conflict, read the current task before deciding what to change.</td>
+</tr>
+<tr>
+<td>Call an enabled plugin</td>
+<td><code>GET</code> or <code>POST /v1/plugins/{id}/http/{route}</code>.</td>
+<td>The registered handler’s JSON result, subject to host authorization.</td>
+</tr>
+</tbody></table>
+<p>For live updates, the WebSocket transport authenticates in its first frame. Save the cursor after an event has been applied. If a cursor expires, read a fresh snapshot before resuming. See <code>packages/client-sdk/src/client.ts</code>, <code>chat.ts</code> and <code>sync.ts</code>.</p>
+<h2 id="channel-events">Channel events</h2>
+<p>An <code>Event</code> describes a source fact. The host supplies identity and permissions. In this example, <code>body</code> contains the source’s new information and <code>client.detail</code> identifies the source document.</p>
+<pre><code class="language-json">{
+  &quot;request_id&quot;: &quot;release-checklist:revision-2&quot;,
+  &quot;timestamp&quot;: &quot;2026-12-04T15:00:00Z&quot;,
+  &quot;client&quot;: {
+    &quot;os&quot;: &quot;macos&quot;,
+    &quot;app&quot;: &quot;example-source&quot;,
+    &quot;detail&quot;: { &quot;document&quot;: &quot;release-checklist&quot; }
+  },
+  &quot;body&quot;: { &quot;change&quot;: &quot;Installer checksum verified.&quot; }
+}
+</code></pre>
+<p>Optional <code>context</code> carries background for interpreting the change. The receipt returned by the channel context acknowledges durable receipt or duplication. It does not establish that an assistant acted. See <code>packages/contracts/src/event.ts</code> and <code>channel.ts</code>.</p>
+<h2 id="extensions-and-runtimes">Extensions and runtimes</h2>
+<p>Use the <a href="plugin.html">plugin contract</a> for manifests, grants, handler routes and channel checkpoints. Use the <a href="adapter.html">Harness Adapter</a> for driver selection, capability checks, sessions and run results. In a checkout, the package’s declared exports and the types they reference define each public entry point.</p>
+</div><nav class="pager" aria-label="Adjacent pages"><a href="config.html"><small>Previous</small>Configuration and data</a><a href="no-reply.html"><small>Next</small>My assistant does not reply</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#gateway-and-client-sdk">Gateway and client SDK</a><a href="#channel-events">Channel events</a><a href="#extensions-and-runtimes">Extensions and runtimes</a></nav></aside></main></div>
+    <dialog aria-label="Find a documentation page">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="Find a page by title" aria-label="Find a page by title" /><button>
+          Close
+        </button>
+      </div>
+      <div class="results" data-empty="No pages found. Try a shorter title."></div>
+    </dialog>
+  </body>
+</html>

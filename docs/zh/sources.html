@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>连接消息来源 | hi harness 文档</title>
+    <script src="../controls.js"></script>
+    <link rel="alternate" hreflang="en" href="../sources.html" />
+    <link rel="alternate" hreflang="zh-CN" href="../zh/sources.html" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="stylesheet" href="../docs.css" />
+    <link rel="stylesheet" href="../controls.css" />
+    <script src="../docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳至正文</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="目录"
+          data-open-label="目录"
+          data-close-label="关闭"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>目录</span></button
+        ><a class="brand" href="/zh/" aria-label="hi harness 首页"
+          ><img src="../brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">文档</a
+        ><button class="search-btn" aria-label="查找文档">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>查找文档</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="切换到深色模式" title="切换到深色模式">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="选择语言" title="选择语言">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>中文</span></summary>
+      <div><a lang="en" hreflang="en" href="../sources.html">English</a><a lang="zh-CN" hreflang="zh-CN" href="../zh/sources.html" aria-current="true">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">在 macOS 上安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html" aria-current="page">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">使用指南</p><h1>连接消息来源</h1><div class="prose"><p>关注一篇飞书文档，观察一次编辑怎样从来源进入目标。第一次练习可以用自己创建的文档。</p>
+<h2 id="connect-the-account">连接账户</h2>
+<ol>
+<li>在连接器设置中选择飞书。首次连接时，桌面应用会准备所需 CLI。</li>
+<li>按提示创建飞书应用，回到连接器完成授权。选用能够读取测试文档的账户；某些权限需要工作区管理员批准。</li>
+<li>在文档关注区域选择 <strong>Follow a document</strong>，粘贴 Docx、Wiki 或文件夹链接。第一次建议选一篇 Docx 文档。</li>
+</ol>
+<p><img src="../assets/sources/example.png" alt="关注列表包含 Friday release checklist，并提供关注文档入口。"></p>
+<p><em>文档出现在 Following 列表后就进入了采集范围，首次读取会记录初始状态。</em></p>
+<h2 id="make-a-change-you-can-recognize">做一次容易辨认的修改</h2>
+<p>首次同步完成后，添加一句独特的文字，如「已核实周五安装包的校验值」。等下一轮采集后，在活动记录中找到传入的事件，核对来源和修改内容。先建立初始状态再编辑，两次内容才有可比较的差异。</p>
+<h2 id="check-whether-the-change-advances-a-goal">查看修改是否推动了目标</h2>
+<p>收到来源事件后，系统还要决定是否跟进。公版桌面默认关闭事件决策。要试用自动跟进，配置并启用决策服务，保持 <strong>Friday release</strong> 为活跃状态，再做一次与该目标相关的修改。查看目标会话和已发布的进展。无关事件也可能被接收，详见<a href="no-event.html">目标没有响应事件</a>。</p>
+<h2 id="stop-following">停止关注</h2>
+<p>移除一篇文档可以缩小采集范围。断开连接器会停止当前助手的采集。如果还要撤销账户授权，请使用单独的撤销操作。共用这份授权的其他助手可能需要重新连接。</p>
+<h2 id="find-information-and-follow-up-in-feishu">在飞书里查资料和跟进</h2>
+<p>连接后，可以让助手“找到项目群，核对最近讨论的发布时间，再读一下这篇飞书文档”。直接提供 Docx 或知识库文档链接即可，无需先关注文档。</p>
+<p>在飞书连接详情打开 <strong>工具权限</strong>，可以分别启用文档搜索、消息发送、读取并同步邮件、邮件发送。按提示前往飞书授权，选择原来的企业身份。企业需要为你开通飞书邮箱才能收发邮件。启用同步后，新邮件进入事件列表，历史邮件可按关键词查找。</p>
+<p>发消息或邮件时，明确告诉助手收件人和内容。若发送结果不确定，请先检查会话或已发送邮件。关闭开关只影响当前助手，其他助手的设置保持不变。</p>
+</div><nav class="pager" aria-label="相邻文章"><a href="schedules.html"><small>上一篇</small>安排定时跟进</a><a href="approvals.html"><small>下一篇</small>确认操作与授权</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#connect-the-account">连接账户</a><a href="#make-a-change-you-can-recognize">做一次容易辨认的修改</a><a href="#check-whether-the-change-advances-a-goal">查看修改是否推动了目标</a><a href="#stop-following">停止关注</a><a href="#find-information-and-follow-up-in-feishu">在飞书里查资料和跟进</a></nav></aside></main></div>
+    <dialog aria-label="查找文档页面">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="按标题查找文档" aria-label="按标题查找文档" /><button>
+          关闭
+        </button>
+      </div>
+      <div class="results" data-empty="没有找到页面，请尝试更短的标题。"></div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>提交改动 | hi harness 文档</title>
+    <script src="../controls.js"></script>
+    <link rel="alternate" hreflang="en" href="../contribute.html" />
+    <link rel="alternate" hreflang="zh-CN" href="../zh/contribute.html" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="stylesheet" href="../docs.css" />
+    <link rel="stylesheet" href="../controls.css" />
+    <script src="../docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳至正文</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="目录"
+          data-open-label="目录"
+          data-close-label="关闭"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>目录</span></button
+        ><a class="brand" href="/zh/" aria-label="hi harness 首页"
+          ><img src="../brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">文档</a
+        ><button class="search-btn" aria-label="查找文档">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>查找文档</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="切换到深色模式" title="切换到深色模式">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="选择语言" title="选择语言">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>中文</span></summary>
+      <div><a lang="en" hreflang="en" href="../contribute.html">English</a><a lang="zh-CN" hreflang="zh-CN" href="../zh/contribute.html" aria-current="true">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">在 macOS 上安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html" aria-current="page">提交改动</a></details><details><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">开发者指南</p><h1>提交改动</h1><div class="prose"><p>一次改动集中解决一个问题，并说明你怎样验证了结果。</p>
+<h2 id="choose-the-right-module">找到负责的模块</h2>
+<p>找到维护该行为的包，阅读 README、导出接口、实现和测试。需要了解打包时的选择，可以从公版发行配置入手。新增文件或迁移目录时，参照<a href="file-layout.html">工程文件结构</a>选择位置并验证入口。</p>
+<h2 id="verify-the-change">验证改动</h2>
+<p>运行相关测试和 <code>pnpm check</code>。涉及桌面或原生能力时，注明验证平台，以及是否操作过实际应用。</p>
+<h2 id="describe-the-result">说明结果</h2>
+<p>在合并请求中写清用户可以观察到的变化、修改位置和复现验证的步骤。</p>
+<h2 id="choose-the-owning-interface">找到负责的接口</h2>
+<p>产品记录由 <code>packages/contracts</code> 维护，客户端操作在 <code>packages/client-sdk</code>，插件宿主契约在 <code>packages/plugin-sdk</code>。运行时专属配置归对应驱动。对外行为发生变化时，在同一次改动中更新中英文指南和示例。截图使用虚构账户及来源数据。</p>
+<h2 id="document-the-evidence">记录验证依据</h2>
+<p>说明你做的是契约检查、使用受控提供方的集成测试，还是实际连接服务的运行验证。连接器授权流程的一次修改可能需要三者。留下其他贡献者能安全复现的环境条件和步骤。</p>
+</div><nav class="pager" aria-label="相邻文章"><a href="file-layout.html"><small>上一篇</small>工程文件结构</a><a href="runtimes.html"><small>下一篇</small>运行时支持</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#choose-the-right-module">找到负责的模块</a><a href="#verify-the-change">验证改动</a><a href="#describe-the-result">说明结果</a><a href="#choose-the-owning-interface">找到负责的接口</a><a href="#document-the-evidence">记录验证依据</a></nav></aside></main></div>
+    <dialog aria-label="查找文档页面">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="按标题查找文档" aria-label="按标题查找文档" /><button>
+          关闭
+        </button>
+      </div>
+      <div class="results" data-empty="没有找到页面，请尝试更短的标题。"></div>
+    </dialog>
+  </body>
+</html>

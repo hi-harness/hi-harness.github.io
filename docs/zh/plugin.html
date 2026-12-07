@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>编写第一个插件 | hi harness 文档</title>
+    <script src="../controls.js"></script>
+    <link rel="alternate" hreflang="en" href="../plugin.html" />
+    <link rel="alternate" hreflang="zh-CN" href="../zh/plugin.html" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="stylesheet" href="../docs.css" />
+    <link rel="stylesheet" href="../controls.css" />
+    <script src="../docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳至正文</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="目录"
+          data-open-label="目录"
+          data-close-label="关闭"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>目录</span></button
+        ><a class="brand" href="/zh/" aria-label="hi harness 首页"
+          ><img src="../brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">文档</a
+        ><button class="search-btn" aria-label="查找文档">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>查找文档</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="切换到深色模式" title="切换到深色模式">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="选择语言" title="选择语言">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>中文</span></summary>
+      <div><a lang="en" hreflang="en" href="../plugin.html">English</a><a lang="zh-CN" hreflang="zh-CN" href="../zh/plugin.html" aria-current="true">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">在 macOS 上安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html" aria-current="page">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">开发者指南</p><h1>编写第一个插件</h1><div class="prose"><p>从内置的 Debug tools 扩展入手。它的状态接口可以验证从注册到运行的完整路径，验证时无需调用模型或连接外部账户。</p>
+<h2 id="three-contracts-to-understand">三项核心契约</h2>
+<table>
+<thead>
+<tr>
+<th>契约</th>
+<th>插件提供什么</th>
+<th>宿主控制什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>清单</td>
+<td>稳定的 <code>id</code>、<code>kind</code>、<code>version</code>、<code>contractVersion</code>、实现等级和请求的能力。</td>
+<td>发行版包含哪些插件定义。</td>
+</tr>
+<tr>
+<td>注册</td>
+<td>插件定义及工厂 <code>create(context)</code>。</td>
+<td>实际授权、初始启用状态和可写集合。声明能力后仍需宿主授予权限。</td>
+</tr>
+<tr>
+<td>运行时</td>
+<td>已注册的处理函数或工具。有后台工作的插件还需提供带 <code>stop()</code> 的生命周期。</td>
+<td>有作用域的上下文、取消信号和实例的存活时间。</td>
+</tr>
+</tbody></table>
+<h2 id="verify-the-example">验证示例</h2>
+<p>运行本地开发服务，在插件设置中为测试助手启用 <strong>Debug tools</strong>。使用已认证的客户端请求 <code>GET /v1/plugins/debug-tools/http/status</code>，对应的 SDK 调用为 <code>pluginRequest(&#39;debug-tools&#39;, &#39;GET&#39;, &#39;/status&#39;)</code>。</p>
+<p>刚启动并使用默认提示前缀时，返回值示例如下：</p>
+<pre><code class="language-json">{ &quot;fixture&quot;: true, &quot;promptPrefix&quot;: &quot;[DEBUG PLUGIN]&quot;, &quot;reads&quot;: 0, &quot;writes&quot;: 0 }
+</code></pre>
+<p>读写计数属于当前插件实例，使用后可能变化。第一次修改可以给返回体增加一个字段，重新构建并启动服务，再读取同一接口。看到新字段就能确认宿主已加载修改。</p>
+<h2 id="add-a-forward-facing-pose-to-a-pet">为宠物添加正前方姿势</h2>
+<p>可选字段 <code>pet.lookForward</code> 接受主图中从 0 开始的帧号，也接受包内独立 PNG 或 GIF 的路径，例如 <code>assets/forward.gif</code>。独立素材与宠物画布同尺寸。指针移到中央时，桌面端显示正视姿势。V1 和 V2 都可以省略该字段，省略时继续播放当前动作。</p>
+<h2 id="add-a-message-source">接入消息来源</h2>
+<p>渠道插件把上游条目转成 <code>Event</code>，用渠道上下文发布事件并保存采集位置。同一来源条目应使用稳定的 <code>request_id</code>。回执包含 <code>eventId</code>，以及 <code>persisted</code> 或 <code>duplicate</code> 状态。确认事件已持久化后再推进采集位置；结果未知时保留原位置。</p>
+<p>Composio 渠道在首次连接时安装 CLI，支持 Windows x64，以及 macOS 和 Linux 的 arm64/x64。</p>
+<table>
+<thead>
+<tr>
+<th>参考模块</th>
+<th>适合查看的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>packages/contracts/src/plugin.ts</code></td>
+<td>清单类型与能力名称。</td>
+</tr>
+<tr>
+<td><code>packages/plugin-sdk/src/api.ts</code></td>
+<td>工厂、生命周期、渠道上下文与注册契约。</td>
+</tr>
+<tr>
+<td><code>plugins/extensions/devtools/src/index.ts</code></td>
+<td>简单 HTTP 扩展及其状态返回体。</td>
+</tr>
+<tr>
+<td><code>plugins/channels/feishu/</code></td>
+<td>消息、文档与邮件工具及各自的采集任务。</td>
+</tr>
+<tr>
+<td><code>distributions/public/plugin-packages.json</code></td>
+<td>公版选择的插件和宿主授权。</td>
+</tr>
+</tbody></table>
+<h2 id="connect-the-browser-extension">连接浏览器扩展</h2>
+<p>公开发行包提供可选的 Chrome 连接。首次使用时，在 Mac 的「设置 → 连接器 → 浏览器侧聊」点「连接」，再在扩展里选中对应实例。配对成功后，该 Agent 可以使用一个工具 <code>get_browser_state</code>。用 <code>read</code> 查看当前标签页，用 <code>read_viewport</code> 读取屏幕上的文字。保存全文快照时，对 <code>read</code> 指定 <code>includeContent: true</code>。Chrome 启动 Native Messaging 助手连接目标实例。插件通过宿主会话服务发送消息，侧栏通过 Client SDK 和 Gateway 读取历史。浏览器授权、页面采集和任务回执由插件处理。已配对实例在后台恢复连接。</p>
+<p>原生 Runtime 从已安装插件清单读取工具声明。桌面服务启动、退出和打开主聊都能在浏览器连接尚未就绪时完成。</p>
+</div><nav class="pager" aria-label="相邻文章"><a href="request.html"><small>上一篇</small>跟踪一次请求</a><a href="adapter.html"><small>下一篇</small>使用 Harness Adapter</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#three-contracts-to-understand">三项核心契约</a><a href="#verify-the-example">验证示例</a><a href="#add-a-forward-facing-pose-to-a-pet">为宠物添加正前方姿势</a><a href="#add-a-message-source">接入消息来源</a><a href="#connect-the-browser-extension">连接浏览器扩展</a></nav></aside></main></div>
+    <dialog aria-label="查找文档页面">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="按标题查找文档" aria-label="按标题查找文档" /><button>
+          关闭
+        </button>
+      </div>
+      <div class="results" data-empty="没有找到页面，请尝试更短的标题。"></div>
+    </dialog>
+  </body>
+</html>

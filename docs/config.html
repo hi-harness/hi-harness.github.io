@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Configuration and data | hi harness docs</title>
+    <script src="controls.js"></script>
+    <link rel="alternate" hreflang="en" href="config.html" />
+    <link rel="alternate" hreflang="zh-CN" href="zh/config.html" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="docs.css" />
+    <link rel="stylesheet" href="controls.css" />
+    <script src="docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="Menu"
+          data-open-label="Menu"
+          data-close-label="Close"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>Menu</span></button
+        ><a class="brand" href="/" aria-label="hi harness home"
+          ><img src="brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">Documentation</a
+        ><button class="search-btn" aria-label="Find a page">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>Find a page</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="Select language" title="Select language">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>EN</span></summary>
+      <div><a lang="en" hreflang="en" href="config.html" aria-current="true">English</a><a lang="zh-CN" hreflang="zh-CN" href="zh/config.html">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="Documentation"><div class="side-inner"><a href="index.html">Overview</a><details open><summary>Get started</summary><a href="install.html">Install on macOS</a><a href="runtime-model.html">Choose a runtime and model</a><a href="first-goal.html">Track your first goal</a></details><details open><summary>User guides</summary><a href="goals.html">Manage goals and tasks</a><a href="schedules.html">Schedule a check-in</a><a href="sources.html">Connect a message source</a><a href="approvals.html">Approvals and permissions</a><a href="memory.html">Memory and history</a></details><details open><summary>Developers</summary><a href="source-dev.html">Run from source</a><a href="request.html">Follow a request</a><a href="plugin.html">Build your first plugin</a><a href="adapter.html">Use the Harness Adapter</a><a href="file-layout.html">Project file layout</a><a href="contribute.html">Contribute a change</a></details><details open><summary>Reference</summary><a href="runtimes.html">Runtime support</a><a href="config.html" aria-current="page">Configuration and data</a><a href="sdk.html">SDKs and protocols</a></details><details><summary>Troubleshooting</summary><a href="no-reply.html">My assistant does not reply</a><a href="no-event.html">A goal did not react</a><a href="startup.html">The service will not start</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">Reference</p><h1>Configuration and data</h1><div class="prose"><p>Use the setting owned by the component you want to change. For example, changing a chat model and enabling event decisions affect different operations.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Where to look</th>
+<th>What it affects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Conversation runtime and model</td>
+<td>Desktop runtime and model settings</td>
+<td>The selected execution environment and provider. Check the choice in the conversation you intend to use.</td>
+</tr>
+<tr>
+<td>Source authorization</td>
+<td>Connector settings for the assistant and provider account</td>
+<td>Which external information the source can collect. The upstream account and granted scopes still apply.</td>
+</tr>
+<tr>
+<td>Event decisions</td>
+<td>Desktop decision settings</td>
+<td>Whether incoming events can be evaluated for proactive delivery. Public defaults start with this disabled.</td>
+</tr>
+<tr>
+<td>Service state</td>
+<td><code>storage.dataRoot</code> in <code>hh.json</code></td>
+<td>Base directory for managed service state. Keep test state separate from your personal installation.</td>
+</tr>
+<tr>
+<td>Runtime profiles</td>
+<td><code>runtimeConfigPath</code> in service configuration</td>
+<td>Runtime connection profiles. Relative file paths resolve using the owning configuration’s path rules.</td>
+</tr>
+<tr>
+<td>Public distribution</td>
+<td><code>distributions/public/config/</code> and <code>plugin-packages.json</code></td>
+<td>Default sources, release settings and installed plugins. A selected source can still require setup and authorization.</td>
+</tr>
+</tbody></table>
+<h2 id="trace-a-setting-to-its-owner">Trace a setting to its owner</h2>
+<p>For file path resolution and supported overrides, inspect <code>apps/runtime-service/src/config-paths.js</code>. For public build defaults, start with <code>distributions/public/distribution.json</code>. Model and source credentials belong to the corresponding settings flow. Avoid copying credentials into exported configuration examples or bug reports.</p>
+<h2 id="runtime-installation-administrators">Runtime installation administrators</h2>
+<p>In a standalone Runtime, set <code>manageHarnesses</code> on a provisioned credential in <code>hh.json</code> or <code>HH_ACCOUNTS_JSON</code> to allow downloads, Codex updates, executable selection and access to machine-specific Codex login status. For example, configure the following entry in <code>accounts</code>, replacing the token with a private random value.</p>
+<pre><code class="language-json">{
+  &quot;tenantId&quot;: &quot;team&quot;,
+  &quot;accountId&quot;: &quot;operator&quot;,
+  &quot;token&quot;: &quot;&lt;private random token&gt;&quot;,
+  &quot;manageHarnesses&quot;: true
+}
+</code></pre>
+<p>Existing provisioned credentials without this setting retain account access and have no installation privileges. Authenticated accounts can check which tools are available and connect an installed OpenCode or OpenClaw to their own Agent. Ordinary external endpoint profiles continue to use their configured endpoint. The installed Desktop uses its existing private device credential for machine operations on its owned local Runtime, including after signing in with SSO. A client connected to a separate Runtime uses the permissions of its account on that Runtime.</p>
+<h2 id="connect-a-standalone-desktop">Connect a standalone desktop</h2>
+<p>The desktop connection is a private JSON file. Set <code>url</code> to the service address and <code>token</code> to the provisioned account credential. For macOS notification collection, also set <code>connectionId</code> and <code>deviceId</code> from the paired channel. The desktop uses the operating system&#39;s certificate trust.</p>
+<h2 id="serve-the-runtime-over-https">Serve the Runtime over HTTPS</h2>
+<p>For direct TLS termination, set <code>gateway.host</code> to the listening address, <code>gateway.port</code> to the service port, and <code>gateway.publicUrl</code> to the HTTPS origin. Set <code>gateway.tls.certFile</code> and <code>gateway.tls.keyFile</code> to the server certificate and private key paths. Provide explicit account credentials on the service host and keep the desktop connection file private.</p>
+<h2 id="assistant-reply-preferences">Assistant reply preferences</h2>
+<p>In <strong>Settings → General → Agent response style</strong>, choose a base voice and override individual characteristics. <strong>Follow base style</strong> removes that override. Settings persist for the selected PA and change its Main replies. For example, selecting Professional and then choosing more emoji keeps the professional voice. If the service cannot confirm the style during onboarding, setup continues and a warning directs you to check it in Settings.</p>
+<p>A managed agent can call <code>manage_config_variable</code>. Start with <code>{&quot;action&quot;:&quot;list&quot;}</code> to see the top-level namespaces, then pass a dotted <code>prefix</code> such as <code>agent.main</code> to see its immediate children. Use <code>{&quot;action&quot;:&quot;get&quot;,&quot;key&quot;:&quot;agent.main.expression_style.emoji&quot;}</code> for the stored value and its allowed options. To save a lasting preference, use <code>set</code> with the key, value, and the user&#39;s exact request in <code>userQuote</code>. For emoji, <code>every_sentence</code> uses emoji in every conversational reply and aims for one per sentence. A null value restores the base style. The same tool uses <code>user.communication.reply_language</code> for a standing language preference.</p>
+</div><nav class="pager" aria-label="Adjacent pages"><a href="runtimes.html"><small>Previous</small>Runtime support</a><a href="sdk.html"><small>Next</small>SDKs and protocols</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#trace-a-setting-to-its-owner">Trace a setting to its owner</a><a href="#runtime-installation-administrators">Runtime installation administrators</a><a href="#connect-a-standalone-desktop">Connect a standalone desktop</a><a href="#serve-the-runtime-over-https">Serve the Runtime over HTTPS</a><a href="#assistant-reply-preferences">Assistant reply preferences</a></nav></aside></main></div>
+    <dialog aria-label="Find a documentation page">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="Find a page by title" aria-label="Find a page by title" /><button>
+          Close
+        </button>
+      </div>
+      <div class="results" data-empty="No pages found. Try a shorter title."></div>
+    </dialog>
+  </body>
+</html>

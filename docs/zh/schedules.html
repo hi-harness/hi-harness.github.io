@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>安排定时跟进 | hi harness 文档</title>
+    <script src="../controls.js"></script>
+    <link rel="alternate" hreflang="en" href="../schedules.html" />
+    <link rel="alternate" hreflang="zh-CN" href="../zh/schedules.html" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="stylesheet" href="../docs.css" />
+    <link rel="stylesheet" href="../controls.css" />
+    <script src="../docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳至正文</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="目录"
+          data-open-label="目录"
+          data-close-label="关闭"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>目录</span></button
+        ><a class="brand" href="/zh/" aria-label="hi harness 首页"
+          ><img src="../brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">文档</a
+        ><button class="search-btn" aria-label="查找文档">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>查找文档</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="切换到深色模式" title="切换到深色模式">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="选择语言" title="选择语言">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>中文</span></summary>
+      <div><a lang="en" hreflang="en" href="../schedules.html">English</a><a lang="zh-CN" hreflang="zh-CN" href="../zh/schedules.html" aria-current="true">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">在 macOS 上安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="goals.html">管理目标和任务</a><a href="schedules.html" aria-current="page">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">使用指南</p><h1>安排定时跟进</h1><div class="prose"><p>请助手在指定时间回来检查某个目标。在该目标的会话里安排，检查结果就有明确的去处。</p>
+<h2 id="describe-the-work-and-the-time">说明时间和要做的事</h2>
+<p>例如在 <strong>Friday release</strong> 会话里说：「本周五伦敦时间下午四点，检查这个目标的待办并发布进展，写明哪些事项仍然阻碍发布。」如果「周五」有歧义，给出具体日期。写明时区和你希望看到的结果。</p>
+<h2 id="inspect-the-saved-schedule">查看保存的计划</h2>
+<p>打开目标详情，选择 <strong>View rules, tasks, and schedules</strong>。列表依次显示「一次性」「重复任务」「已暂停」，每组按创建时间从新到旧排列。展开「历史记录」可按同样顺序查看已完成和已取消的任务。打开条目可核对执行频率、下次运行时间、时区和投递位置。</p>
+<p>内置的「Goal 事件与待办巡检」每天按计划所在时区在 11:30 和 19:30 各运行一次。升级时，仍按原默认时间每天运行五次的巡检会改用这两个时间。用户自定义的时间和指令会保留。</p>
+<p>内置计划的标题和说明跟随界面语言。例如，<strong>【每日沟通复盘】</strong> 在英文界面显示为 <strong>Daily chat review</strong>。切换界面语言会保留你改写过的说明、执行时间和暂停状态。请助手创建计划时，助手会采用你交谈时使用的语言，或你明确指定的语言。</p>
+<p><img src="../assets/schedules/example.png" alt="单次计划 Review open tasks for Friday release 的下次运行时间为 16:00。"></p>
+<p><em>示例只运行一次。依赖这次提醒前，请核对运行时间和时区。</em></p>
+<h2 id="check-the-outcome">检查执行结果</h2>
+<p>让本地服务保持运行。到了约定时间，打开目标会话及其活动记录，看看助手做了什么。任务截止日期记录工作何时到期，定时计划则告诉助手届时执行什么。如果没有进展，核对目标状态、计划和所选运行时。</p>
+</div><nav class="pager" aria-label="相邻文章"><a href="goals.html"><small>上一篇</small>管理目标和任务</a><a href="sources.html"><small>下一篇</small>连接消息来源</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#describe-the-work-and-the-time">说明时间和要做的事</a><a href="#inspect-the-saved-schedule">查看保存的计划</a><a href="#check-the-outcome">检查执行结果</a></nav></aside></main></div>
+    <dialog aria-label="查找文档页面">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="按标题查找文档" aria-label="按标题查找文档" /><button>
+          关闭
+        </button>
+      </div>
+      <div class="results" data-empty="没有找到页面，请尝试更短的标题。"></div>
+    </dialog>
+  </body>
+</html>
