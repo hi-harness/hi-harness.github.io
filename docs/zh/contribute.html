@@ -50,7 +50,7 @@
     </header>
     <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">在 macOS 上安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html" aria-current="page">提交改动</a></details><details><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">开发者指南</p><h1>提交改动</h1><div class="prose"><p>一次改动集中解决一个问题，并说明你怎样验证了结果。</p>
 <h2 id="choose-the-right-module">找到负责的模块</h2>
-<p>找到维护该行为的包，阅读 README、导出接口、实现和测试。需要了解打包时的选择，可以从公版发行配置入手。新增文件或迁移目录时，参照<a href="file-layout.html">工程文件结构</a>选择位置并验证入口。</p>
+<p>找到维护该行为的包，阅读 README、导出接口、实现和测试。需要了解打包时的选择，可以从发行配置入手。新增文件或迁移目录时，参照<a href="file-layout.html">工程文件结构</a>选择位置并验证入口。</p>
 <h2 id="verify-the-change">验证改动</h2>
 <p>运行相关测试和 <code>pnpm check</code>。涉及桌面或原生能力时，注明验证平台，以及是否操作过实际应用。</p>
 <h2 id="describe-the-result">说明结果</h2>

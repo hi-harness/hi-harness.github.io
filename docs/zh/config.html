@@ -70,7 +70,7 @@
 <tr>
 <td>事件决策</td>
 <td>桌面决策设置</td>
-<td>决定是否评估传入事件以主动投递。公版默认关闭。</td>
+<td>决定是否评估传入事件以主动投递。默认关闭。</td>
 </tr>
 <tr>
 <td>服务状态</td>
@@ -83,13 +83,13 @@
 <td>指向运行时连接配置。相对路径遵循所属配置的解析规则。</td>
 </tr>
 <tr>
-<td>公版发行配置</td>
+<td>发行配置</td>
 <td><code>distributions/public/config/</code> 和 <code>plugin-packages.json</code></td>
 <td>默认来源、发布设置和已安装插件。已选的来源仍可能需要单独配置和授权。</td>
 </tr>
 </tbody></table>
 <h2 id="trace-a-setting-to-its-owner">追溯配置来源</h2>
-<p>文件路径解析和可覆盖项见 <code>apps/runtime-service/src/config-paths.js</code>。公版构建默认值从 <code>distributions/public/distribution.json</code> 开始查看。模型和来源凭据应通过相应的设置流程录入；导出配置示例或提交问题报告前移除凭据。</p>
+<p>文件路径解析和可覆盖项见 <code>apps/runtime-service/src/config-paths.js</code>。构建默认值从 <code>distributions/public/distribution.json</code> 开始查看。模型和来源凭据应通过相应的设置流程录入；导出配置示例或提交问题报告前移除凭据。</p>
 <h2 id="runtime-installation-administrators">Runtime 安装管理权限</h2>
 <p>独立部署时，在 <code>hh.json</code> 的 <code>accounts</code> 或 <code>HH_ACCOUNTS_JSON</code> 中给运维凭据设置 <code>manageHarnesses</code>，可以下载安装、更新 Codex、选择执行入口和查看本机 Codex 登录状态。例如，添加下面这条账号配置，并将 token 替换为私有随机值。</p>
 <pre><code class="language-json">{ &quot;tenantId&quot;: &quot;team&quot;, &quot;accountId&quot;: &quot;operator&quot;, &quot;token&quot;: &quot;&lt;私有随机令牌&gt;&quot;, &quot;manageHarnesses&quot;: true }
