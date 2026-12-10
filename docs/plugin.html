@@ -74,6 +74,83 @@
 <td>The scoped context, cancellation and the lifetime of the instance.</td>
 </tr>
 </tbody></table>
+<h2 id="install-a-trusted-npm-plugin-without-restarting">Install a trusted npm plugin without restarting</h2>
+<p>Set <code>HH_URL</code> and <code>HH_API_TOKEN</code> as described in <a href="source-dev.html">Run from source</a>. Use <code>HH_AGENT_ID</code> to select an assistant. The caller needs both plugin management and Runtime installation privileges (<code>manageHarnesses: true</code> for a provisioned account). On an owned desktop the device can authorize installation for the signed-in assistant.</p>
+<p>Run <code>./hh install @example/clock@1.2.3</code> from the Runtime product directory, <code>hh.cmd install @example/clock@1.2.3</code> on Windows, or <code>pnpm hh install @example/clock@1.2.3</code> in a built checkout. You can also type <code>hh install @example/clock@1.2.3</code> or <code>install plugin @example/clock</code> directly into Main Chat. The example name is a placeholder. Use your own published package. Only an explicit command is handled locally, without asking a model to run a shell.</p>
+<p><strong>Install only packages you trust.</strong> The Runtime uses the public npm registry with install scripts disabled. The extension and its dependencies run as Node code with the Runtime&#39;s OS privileges. SDK grants do not sandbox that code. File paths, URLs, aliases and version ranges are rejected.</p>
+<p>Include the following <code>package.json</code> and compiled <code>index.js</code> in the npm archive. For a named export, set <code>hhPlugin.export</code>. Entries are package-relative JavaScript files.</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;@example/clock&quot;,
+  &quot;version&quot;: &quot;1.2.3&quot;,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;hhPlugin&quot;: { &quot;kind&quot;: &quot;extension&quot;, &quot;entry&quot;: &quot;index.js&quot; }
+}
+</code></pre>
+<pre><code class="language-js">export default {
+  manifest: {
+    id: &#39;example-clock&#39;,
+    kind: &#39;extension&#39;,
+    version: &#39;1.2.3&#39;,
+    contractVersion: 1,
+    implementation: &#39;implemented&#39;,
+    capabilities: [&#39;tools:register&#39;],
+  },
+  async create(ctx) {
+    ctx.tools.register(
+      {
+        name: &#39;utc_now&#39;,
+        description: &#39;Read the current UTC time&#39;,
+        inputSchema: { type: &#39;object&#39;, properties: {}, additionalProperties: false },
+      },
+      async () =&gt; ({ utc: new Date().toISOString() }),
+    );
+  },
+};
+</code></pre>
+<p>After installation, ask the assistant to use the clock. Even existing sessions can use <code>plugins_discover</code> and <code>plugins_execute</code> with <code>pluginId: &quot;example-clock&quot;</code>, <code>name: &quot;utc_now&quot;</code> and <code>arguments: {}</code>. The basic extension grants are <code>tools:register</code>, <code>http:register</code>, <code>prompt:transform</code>, <code>storage:read</code> and <code>storage:write</code> for private plugin data. You can also install channel plugins. Other plugin kinds still use distribution packaging.</p>
+<p>The first unpinned install resolves the latest version. Success enables the plugin for the selected assistant and persists the resolved version across restarts. Installing it again reuses that version and re-enables it if needed. A different version or conflicting ID is rejected. Disable it in plugin settings. If activation fails, the new registration stays unpublished and the Runtime removes the staged files.</p>
+<h3 id="check-for-and-apply-updates">Check for and apply updates</h3>
+<p>Run these commands in a terminal or submit them directly in Main Chat. Use <code>./hh</code> in the Runtime product directory, <code>hh.cmd</code> on Windows or <code>pnpm hh</code> in a built checkout.</p>
+<ul>
+<li><code>hh update --check</code> lists available versions without downloading or activating new code.</li>
+<li><code>hh update</code> checks and updates all npm plugins installed for the selected assistant.</li>
+<li><code>hh update @example/clock</code> limits the update to one installed package. Add <code>--check</code> to preview it.</li>
+</ul>
+<p>The command queries npm’s <code>latest</code> tag only when requested. It skips bundled plugins and only installs higher versions according to SemVer. This includes major releases and extensions originally installed at an exact version. Review updates with <code>--check</code> before running new code. Configuration and enabled or disabled state are preserved. A failed check or activation leaves the previous version in place and other updates continue. Successful updates persist across restarts.</p>
+<p>The CLI prints a JSON array with a status for each package. <code>current</code> means no newer version was found, <code>available</code> means a newer version was found during a check, and <code>updated</code> means the new version was installed. A <code>failed</code> result sets the exit code to 1.</p>
+<h3 id="grant-permissions-to-one-package">Grant permissions to one package</h3>
+<p>The install command accepts the five basic extension grants above for compatibility. Declare sensitive access in <code>package.json</code> under <code>hhPlugin.permissions</code>. The Runtime checks these declarations before importing the entry point. Declare the matching capabilities in the exported manifest. Use <code>storage:intercept</code> in the manifest and name <strong>each</strong> collection in the permission list. The plugin registry is protected.</p>
+<pre><code class="language-json">{
+  &quot;hhPlugin&quot;: {
+    &quot;kind&quot;: &quot;extension&quot;,
+    &quot;entry&quot;: &quot;index.js&quot;,
+    &quot;permissions&quot;: [&quot;hooks:listen&quot;, &quot;storage:intercept:events&quot;],
+    &quot;schemaVersion&quot;: 2,
+    &quot;exclusive&quot;: true
+  }
+}
+</code></pre>
+<p>For this example, review both grants and run <code>hh install @example/audit --allow=hooks:listen,storage:intercept:events</code>. An update requesting additional access returns <code>approval_required</code> and <code>requiredPermissions</code>. Reissue a named command such as <code>hh update @example/audit --allow=hooks:listen</code> after reviewing the change. Other packages keep updating. Bulk grants and grants with <code>--check</code> are rejected. The check flag queries versions only. For older packages the Runtime learns basic grants when it imports the JavaScript manifest and checks additions before activation. Install only trusted code.</p>
+<p>Use <code>events:read</code> to read an event by ID, <code>channels:invoke</code> to call a connected tool, <code>channels:deliver</code> to send a delivery, <code>channels:manage</code> for channel management requests and <code>secrets:manage</code> for plugin-scoped credentials. Access also depends on the connected account and the host services.</p>
+<h3 id="observe-changes-and-release-resources">Observe changes and release resources</h3>
+<p>Register hooks during setup. <code>api.hooks.on(&#39;message&#39;, handler)</code> observes new messages, <code>&#39;conversation&#39;</code> receives conversation change records and <code>&#39;event&#39;</code> receives newly ingested events. Notifications are scoped to the assistant, run asynchronously after commit and have no durable replay. A failed handler cannot roll back the original write. Use <code>api.storage.intercept</code> for transactional reads, writes or deletes on approved collections. Keep these transforms pure.</p>
+<pre><code class="language-js">async function create(api) {
+  api.hooks.on(&#39;message&#39;, async (message) =&gt; {
+    await recordMessage(message, api.signal);
+  });
+  api.resources.interval(() =&gt; refresh(api.signal), 60000);
+  api.resources.listen(bus, &#39;change&#39;, onChange);
+  api.resources.defer(() =&gt; socket.close());
+}
+</code></pre>
+<p>Supply your own handlers, event target and socket. The host aborts the activation, drains tracked calls, calls <code>stop()</code> and runs deferred cleanup in reverse order. Register cleanup as soon as a resource is acquired. Set <code>hhPlugin.exclusive</code> for a single-consumer socket or port. Exclusive updates stop the old instance first and attempt to restart it if replacement fails. Allow for a brief interruption. A <code>restore_failed</code> result requires manual inspection.</p>
+<p>Increase <code>hhPlugin.schemaVersion</code> for private data changes. Export <code>migrate(value, from, to)</code> next to <code>create</code> to return the new JSON value for each existing record. Support upgrades that skip releases. The host commits all record changes and the saved plugin version in one transaction, including for disabled plugins. Migration failures roll back and schema downgrades are rejected. Migrations cannot change host database tables. Avoid external effects in migration code.</p>
+<h3 id="add-a-channel-without-restarting">Add a channel without restarting</h3>
+<p>Declare <code>&quot;hhPlugin&quot;: { &quot;kind&quot;: &quot;channel&quot;, &quot;entry&quot;: &quot;index.js&quot; }</code>. Export a <code>PackageChannel</code> with a channel manifest, presentation and <code>create(context)</code> returning a <code>ChannelAdapter</code>. Include <code>authorization.begin/status/revoke</code> if sign-in is needed. Implement <code>discover</code>, <code>configure</code> and <code>settings</code> for subscriptions. Save checkpoints through the channel context and honor its abort signal. Use discovery for tools. Each installed channel supplies one connection per assistant.</p>
+<p>Run <code>hh install @example/news --allow=channel:register</code>, open <strong>Settings → Connections → Add connection</strong> and select the source. Authorization and connection are separate from installation. Disabling hides the channel and releases the adapter. Enabling or updating restores a previously connected source. Explicit disconnection persists. See <code>tests/plugins/npm-lifecycle.integration.test.mjs</code> for a working channel and upgrade fixtures.</p>
+<h3 id="add-a-desktop-settings-page">Add a desktop settings page</h3>
+<p>The repository includes an unpublished local test package in <code>tests/fixtures/clock</code>. In <code>package.json</code>, declare <code>contractVersion: 1</code>, <code>entries.desktop</code>, <code>files</code> and <code>contributions</code> under <code>hhPlugin.ui</code>. The browser JS entry exports <code>mount(element, context)</code>. List each file with its <code>path</code> relative to the package&#39;s <code>ui/</code> directory and its hex <code>sha256</code> digest. Update the digests when editing files. Only settings pages with <code>kind: &quot;page&quot;</code>, <code>target: &quot;app.navigation&quot;</code> and <code>mode: &quot;append&quot;</code> are supported. Only install trusted UI code, as it runs in the desktop WebView.</p>
+<p>After installing the local fixture, open <strong>Settings → Test clock</strong>. The page reads the time, account and assistant ID from the plugin&#39;s <code>GET /status</code>. Switch between local time and UTC or sync manually. Disabling the plugin removes the page and revokes its asset URLs. Run <code>node --import ./scripts/dev/distribution.mjs --test tests/plugins/npm-install.integration.test.mjs</code> from the repository root to test installation and asset retrieval against a temporary local npm registry.</p>
 <h2 id="verify-the-example">Verify the example</h2>
 <p>Run the local development service. In plugin settings, enable <strong>Debug tools</strong> for the assistant you are testing. From an authenticated client, read <code>GET /v1/plugins/debug-tools/http/status</code>. The SDK equivalent is <code>pluginRequest(&#39;debug-tools&#39;, &#39;GET&#39;, &#39;/status&#39;)</code>.</p>
 <p>An example response immediately after startup, using the default prompt prefix:</p>
@@ -123,7 +200,31 @@
 <p>Each POST creates one event with the original JSON as its body. An optional nonempty string <code>event_id</code> deduplicates retries within that connection. The response contains one receipt with <code>eventId</code> and <code>persisted</code> or <code>duplicate</code>. The assistant processes the event asynchronously under its current event routing settings. Disconnect to stop receiving events. Copy the URL again if the Gateway address or port changes.</p>
 <h2 id="connect-the-browser-extension">Connect the browser extension</h2>
 <p>The desktop app includes the optional hi harness for Chrome connection. On first use, choose <strong>Settings → Connections → Browser Side Chat → Connect</strong> on the Mac, then select that instance in the extension. This gives the selected agent one tool, <code>get_browser_state</code>. Use <code>read</code> for the active tab, <code>read_viewport</code> for the visible text, and <code>read</code> with <code>includeContent: true</code> for a saved full-page snapshot. Chrome starts a Native Messaging helper to reach the selected instance. The plugin sends messages through the host conversation service. The sidebar reads history through the Client SDK and Gateway. The plugin handles browser grants, page capture and task feedback. A previously paired instance restores access in the background. Native runtimes read the tool schema from the installed catalog. Starting or stopping the desktop service and opening Main Chat do not wait for the browser connection.</p>
-</div><nav class="pager" aria-label="Adjacent pages"><a href="request.html"><small>Previous</small>Follow a request</a><a href="adapter.html"><small>Next</small>Use the Harness Adapter</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#three-contracts-to-understand">Three contracts to understand</a><a href="#verify-the-example">Verify the example</a><a href="#add-a-forward-facing-pose-to-a-pet">Add a forward-facing pose to a Pet</a><a href="#add-a-message-source">Add a message source</a><a href="#receive-events-from-a-script">Receive events from a script</a><a href="#connect-the-browser-extension">Connect the browser extension</a></nav></aside></main></div>
+<h2 id="speech-input-and-read-aloud">Speech input and read aloud</h2>
+<p>ASR and TTS model cards and their configuration dialogs expose switches for the same enabled setting. OpenAI transcription offers common-language hints: by default, English UI uses English, Chinese UI uses Chinese and English, and other locales use automatic detection. An explicit selection overrides this default, including automatic detection. Both dictation and live transcription use the selected hint.</p>
+<p>The bundled <code>openai-asr</code> and <code>openai-tts</code> extension IDs are retained for existing installations. Their model settings support OpenAI, Doubao Voice and Alibaba Cloud Bailian, as well as the existing OpenAI-compatible services. Provider protocols are adapted on the Runtime Service; standard API keys never enter the chat renderer.</p>
+<p>Voice input is visible only when the transcription plugin is enabled and its model settings have an API key and are enabled. Dictation records audio and inserts the final transcript on stop. Live transcription updates a temporary transcript in the composer while recording, then replaces it with the final transcript on stop. Cancel restores the draft present before recording. Send waits for the final transcript and follows normal chat submission. Neither mode starts a voice-to-voice conversation. Recordings are limited to five minutes and are not saved as chat attachments.</p>
+<p>The ASR settings select the file model (<code>gpt-transcribe</code> for OpenAI) and optionally a separate realtime model (<code>gpt-live-transcribe</code>). Doubao uses <code>seed-asr-realtime-2.0</code>; Bailian uses <code>qwen3-asr-flash-realtime</code>. These two providers use their streaming ASR for both input modes; dictation hides intermediate text. The existing audio-file Agent tool remains available for OpenAI-compatible file APIs.</p>
+<p>Read aloud is independently visible when the speech output plugin and its keyed model settings are enabled. OpenAI uses <code>gpt-realtime-2.1-mini</code>, Doubao uses <code>doubao-seed-tts-3.0</code>, and Bailian uses <code>qwen3-tts-flash-realtime</code>. Choose an OpenAI voice from the list, or set a matching voice ID for other providers. The TTS settings offer a cancellable voice preview using the current unsaved model and voice; previewing does not save or enable the model. Preview clips are reused while the model settings page remains open, and Chinese previews include an English sentence. The desktop reads answers in bounded text segments and lets the user stop synthesis or playback. OpenAI&#39;s generative audio transcript is compared with the supplied text; changed wording is rejected. Model catalog access or saving a provider preset does not prove inference permission: confirm with a real recording and synthesis request.</p>
+<p>The plugin HTTP interfaces are <code>/capabilities</code>, <code>/capture/start</code>, <code>/capture/push</code>, <code>/capture/finish</code>, <code>/capture/cancel</code> for ASR, and <code>/capabilities</code>, <code>/speech/start</code>, <code>/speech/read</code>, <code>/speech/cancel</code> for TTS. Each operation uses the existing authenticated account/Agent transport. PCM and output audio are transferred in bounded chunks. Sessions enforce caller ownership, sequencing, size limits, cancellation and expiry. Microphone capture and playback stay on the user&#39;s device, including with a remote Runtime. Disabling a plugin cancels its sessions.</p>
+<h3 id="extend-media-providers-in-a-downstream-distribution">Extend media providers in a downstream distribution</h3>
+<p>Provider presets and protocol adapters are plugin-scoped extension points. Internal endpoints and authentication code belong in the downstream plugin, without changing desktop UI or publishing private integration details here.</p>
+<p>Pass additional presets to <code>mediaModelForm({ services, ... })</code>; the same declaration supports image, ASR and TTS lists. Presets with an existing normalized URL override its label for this plugin only. Other plugins and built-in defaults are unchanged.</p>
+<pre><code class="language-ts">import { mediaModelForm, type MediaService } from &#39;@hh/plugin-sdk/browser&#39;;
+
+const services: MediaService[] = [
+  { name: &#39;Example gateway&#39;, url: &#39;https://models.example/v1&#39;, kinds: [&#39;image&#39;, &#39;asr&#39;, &#39;tts&#39;] },
+];
+export const mount = mediaModelForm({
+  kind: &#39;asr&#39;,
+  services,
+  zh: [&#39;语音转写模型&#39;, &#39;选择语音供应商和模型。&#39;],
+  en: [&#39;Speech transcription model&#39;, &#39;Choose a speech provider and model.&#39;],
+});
+</code></pre>
+<p>OpenAI-compatible gateways can use the standard model discovery and transport. For a different catalog, pass <code>{ discoverModels }</code> as the fourth argument to <code>registerMediaModelSettings</code>; it receives <code>baseUrl</code>, the resolved <code>apiKey</code>, <code>kind</code> and an <code>AbortSignal</code>. Return model IDs, including deployment aliases, or <code>undefined</code> to fall back to standard discovery.</p>
+<p>For a private speech protocol, pass an optional third argument to <code>registerSpeechInput</code> with <code>sampleRate</code>, <code>supportsRealtime</code>, <code>openTranscription</code> and/or <code>transcribeFile</code>. Pass <code>{ synthesizeSpeech }</code> to <code>registerSpeechOutput</code> for custom TTS, including settings previews. Adapters receive <code>SpeechConnection</code> and cancellation signals; streaming implementations return <code>TranscriptionStream</code>. They must honor cancellation. The SDK retains authenticated routes, caller ownership, chunk limits and cleanup. Image generation remains in the image plugin&#39;s provider handler. Keep any Agent tools delegated to the same downstream adapters.</p>
+</div><nav class="pager" aria-label="Adjacent pages"><a href="request.html"><small>Previous</small>Follow a request</a><a href="adapter.html"><small>Next</small>Use the Harness Adapter</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#three-contracts-to-understand">Three contracts to understand</a><a href="#install-a-trusted-npm-plugin-without-restarting">Install a trusted npm plugin without restarting</a><a href="#check-for-and-apply-updates">Check for and apply updates</a><a href="#grant-permissions-to-one-package">Grant permissions to one package</a><a href="#observe-changes-and-release-resources">Observe changes and release resources</a><a href="#add-a-channel-without-restarting">Add a channel without restarting</a><a href="#add-a-desktop-settings-page">Add a desktop settings page</a><a href="#verify-the-example">Verify the example</a><a href="#add-a-forward-facing-pose-to-a-pet">Add a forward-facing pose to a Pet</a><a href="#add-a-message-source">Add a message source</a><a href="#receive-events-from-a-script">Receive events from a script</a><a href="#connect-the-browser-extension">Connect the browser extension</a><a href="#speech-input-and-read-aloud">Speech input and read aloud</a><a href="#extend-media-providers-in-a-downstream-distribution">Extend media providers in a downstream distribution</a></nav></aside></main></div>
     <dialog aria-label="Find a documentation page">
       <div class="search-head">
         <svg aria-hidden="true" class="" viewBox="0 0 24 24">
