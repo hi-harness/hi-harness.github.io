@@ -48,12 +48,12 @@
     </details></div>
       </div>
     </header>
-    <div class="shell"><nav class="sidebar" id="navigation" aria-label="Documentation"><div class="side-inner"><a href="index.html">Overview</a><details open><summary>Get started</summary><a href="install.html">Install on macOS</a><a href="runtime-model.html">Choose a runtime and model</a><a href="first-goal.html">Track your first goal</a></details><details open><summary>User guides</summary><a href="goals.html">Manage goals and tasks</a><a href="schedules.html">Schedule a check-in</a><a href="sources.html">Connect a message source</a><a href="approvals.html">Approvals and permissions</a><a href="memory.html">Memory and history</a></details><details open><summary>Developers</summary><a href="source-dev.html">Run from source</a><a href="request.html">Follow a request</a><a href="plugin.html">Build your first plugin</a><a href="adapter.html">Use the Harness Adapter</a><a href="file-layout.html">Project file layout</a><a href="contribute.html">Contribute a change</a></details><details open><summary>Reference</summary><a href="runtimes.html" aria-current="page">Runtime support</a><a href="config.html">Configuration and data</a><a href="sdk.html">SDKs and protocols</a></details><details><summary>Troubleshooting</summary><a href="no-reply.html">My assistant does not reply</a><a href="no-event.html">A goal did not react</a><a href="startup.html">The service will not start</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">Reference</p><h1>Runtime support</h1><div class="prose"><p>Compare the drivers selected in the public build.</p>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="Documentation"><div class="side-inner"><a href="index.html">Overview</a><details open><summary>Get started</summary><a href="install.html">Install on macOS</a><a href="runtime-model.html">Choose a runtime and model</a><a href="first-goal.html">Track your first goal</a></details><details open><summary>User guides</summary><a href="goals.html">Manage goals and tasks</a><a href="schedules.html">Schedule a check-in</a><a href="sources.html">Connect a message source</a><a href="approvals.html">Approvals and permissions</a><a href="memory.html">Memory and history</a></details><details open><summary>Developers</summary><a href="source-dev.html">Run from source</a><a href="request.html">Follow a request</a><a href="plugin.html">Build your first plugin</a><a href="adapter.html">Use the Harness Adapter</a><a href="file-layout.html">Project file layout</a><a href="contribute.html">Contribute a change</a></details><details open><summary>Reference</summary><a href="runtimes.html" aria-current="page">Runtime support</a><a href="config.html">Configuration and data</a><a href="sdk.html">SDKs and protocols</a></details><details><summary>Troubleshooting</summary><a href="no-reply.html">My assistant does not reply</a><a href="no-event.html">A goal did not react</a><a href="startup.html">The service will not start</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">Reference</p><h1>Runtime support</h1><div class="prose"><p>Compare the drivers selected in the hi harness build.</p>
 <h2 id="desktop-choices">Desktop choices</h2>
 <p>Codex can reuse a working local setup. The Pi driver connects to a compatible Pi CLI and needs an accessible model. OpenClaw and OpenCode require their respective runtime connections.</p>
 <h2 id="available-actions">Available actions</h2>
 <p>Driver selection makes a runtime available for configuration. Its live capabilities determine whether a particular session supports an action. Inspect them before relying on that action in an integration.</p>
-<h2 id="public-build-selection">Public build selection</h2>
+<h2 id="bundled-drivers">Bundled drivers</h2>
 <table>
 <thead>
 <tr>
@@ -82,9 +82,14 @@
 <td>A working OpenCode runtime and the connection information for its profile.</td>
 <td><code>packages/harness-driver-opencode</code></td>
 </tr>
+<tr>
+<td>Antigravity</td>
+<td>An installed Antigravity CLI (<code>agy</code>) and an authenticated local session.</td>
+<td><code>packages/harness-driver-antigravity</code></td>
+</tr>
 </tbody></table>
 <p>The build selection is in <code>distributions/public/harness.build.json</code>. Check the active driver’s capability response for the session and runtime version you actually use.</p>
-</div><nav class="pager" aria-label="Adjacent pages"><a href="contribute.html"><small>Previous</small>Contribute a change</a><a href="config.html"><small>Next</small>Configuration and data</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#desktop-choices">Desktop choices</a><a href="#available-actions">Available actions</a><a href="#public-build-selection">Public build selection</a></nav></aside></main></div>
+</div><nav class="pager" aria-label="Adjacent pages"><a href="contribute.html"><small>Previous</small>Contribute a change</a><a href="config.html"><small>Next</small>Configuration and data</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#desktop-choices">Desktop choices</a><a href="#available-actions">Available actions</a><a href="#bundled-drivers">Bundled drivers</a></nav></aside></main></div>
     <dialog aria-label="Find a documentation page">
       <div class="search-head">
         <svg aria-hidden="true" class="" viewBox="0 0 24 24">

@@ -84,11 +84,13 @@
 <td>Inspect an uncertain outcome before closing the session. Release the harness when finished.</td>
 </tr>
 </tbody></table>
+<h2 id="opencode-tool-arguments">OpenCode tool arguments</h2>
+<p>OpenCode publishes tool arguments from the registered JSON Schemas. A string field can declare <code>format: &quot;uri&quot;</code> or combine multiple patterns with <code>allOf</code>. Local references can point to either draft-07 <code>definitions</code> or <code>$defs</code>, including recursive definitions. The native tool host validates each call against the original schema.</p>
 <h2 id="interpret-the-result">Interpret the result</h2>
 <p>A lost connection can leave the caller uncertain whether a tool produced a side effect. Preserve the session and run identity. Use the driver’s reconciliation capability if available. Repeating an instruction that may already have succeeded could perform it twice.</p>
 <h2 id="choose-a-reference-module">Choose a reference module</h2>
 <p>Read <code>packages/harness-adapter/api.html</code> for the caller API and <code>packages/harness-adapter/driver-api.html</code> to implement a driver. Both manuals include an English view. In the same directory, <code>examples/</code> contains runnable examples and the README explains how to pack the adapter from a checkout. Driver-specific configuration is owned by the relevant <code>packages/harness-driver-*/src/contract.ts</code>. The public driver selection is in <code>distributions/public/harness.build.json</code>.</p>
-</div><nav class="pager" aria-label="Adjacent pages"><a href="plugin.html"><small>Previous</small>Build your first plugin</a><a href="file-layout.html"><small>Next</small>Project file layout</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#caller-contract">Caller contract</a><a href="#interpret-the-result">Interpret the result</a><a href="#choose-a-reference-module">Choose a reference module</a></nav></aside></main></div>
+</div><nav class="pager" aria-label="Adjacent pages"><a href="plugin.html"><small>Previous</small>Build your first plugin</a><a href="file-layout.html"><small>Next</small>Project file layout</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#caller-contract">Caller contract</a><a href="#opencode-tool-arguments">OpenCode tool arguments</a><a href="#interpret-the-result">Interpret the result</a><a href="#choose-a-reference-module">Choose a reference module</a></nav></aside></main></div>
     <dialog aria-label="Find a documentation page">
       <div class="search-head">
         <svg aria-hidden="true" class="" viewBox="0 0 24 24">

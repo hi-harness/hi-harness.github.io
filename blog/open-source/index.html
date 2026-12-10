@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>hi harness is open source! | hi harness</title>
+    <meta name="description" content="Why we built a personal agent that remembers the plan, follows up on work, and knows when to get your attention." />
+    <link rel="alternate" hreflang="en" href="/blog/open-source/" />
+    <link rel="alternate" hreflang="zh-CN" href="/zh/blog/open-source/" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <script src="/docs/controls.js?v=cf94acff2116"></script>
+    <link rel="stylesheet" href="/assets/home.css?v=50fcbe9e67e0" />
+    <link rel="stylesheet" href="/docs/controls.css?v=1673f96eca0b" />
+    <link rel="stylesheet" href="/assets/blog.css?v=9eeb36e498a5" />
+  </head>
+  <body class="blog-page">
+    <header class="masthead"><div class="wrap bar">
+  <a class="brand" href="/#main" aria-label="hi harness home"
+    ><span class="hi-mark"></span>hi harness</a
+  >
+  <nav class="primary-nav" aria-label="Main navigation">
+    <a href="/#intro">Product</a
+    ><a href="https://github.com/hi-harness/hi-harness">GitHub</a><a href="/docs/">Docs</a
+    ><a href="/blog/" aria-current="location">Blog</a><a href="/#faq">FAQ</a>
+  </nav>
+  <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="Select language" title="Select language">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>EN</span></summary>
+      <div><a lang="en" hreflang="en" href="/blog/open-source/" aria-current="true">English</a><a lang="zh-CN" hreflang="zh-CN" href="/zh/blog/open-source/">简体中文</a></div>
+    </details></div>
+</div>
+</header>
+    <main id="content" class="blog-article"><a class="blog-back" href="/blog/">← Blog</a>
+      <article><h1>hi harness is open source!</h1><div class="blog-prose"><p><a href="/docs/assets/readme/hi-harness.png"><img src="/docs/assets/readme/hi-harness.png" alt="Launch banner featuring the hi harness desktop companion" loading="lazy" decoding="async" /></a></p>
+<p>Today we&#39;re releasing hi harness, also known as Xiao Hai (小嗨), and opening its source code under the Apache 2.0 license.</p>
+<p>hi harness is an open-source personal agent that works proactively. It gives the harnesses you already use a way to take responsibility for a piece of work across many individual tasks.</p>
+<p><strong>Our goal is simple. Let Xiao Hai follow up so you can give your attention to creating.</strong></p>
+<p><video controls playsinline preload="none" aria-label="hi harness product demo (Chinese)" poster="/docs/assets/readme/film-cover-en.webp" src="/assets/blog/open-source/launch.mp4"></video></p>
+<h2>Why a personal agent?</h2>
+<p>When we introduced harnesses to our team, we found that tools like Codex and Claude Code could already handle complex work. <strong>People still had to remember to follow up.</strong></p>
+<p>Say a piece of work stalls because you&#39;re missing some information. The information arrives a few days later. You still have to remember the task, find the old conversation and ask the AI to pick up where it left off.</p>
+<p><strong>People have become the messengers who relay work to AI.</strong></p>
+<p><a href="/assets/blog/open-source/messenger-en.webp"><img src="/assets/blog/open-source/messenger-en.webp" alt="A switchboard operator says “Let me transfer this chat to” followed by the ChatGPT logo." loading="lazy" decoding="async" /></a></p>
+<p><strong>We already have agents that can do the work. All those little things we have to remember still take up room in our heads.</strong></p>
+<p>That&#39;s why we built Xiao Hai. We wanted to give existing harnesses the ability to notice when work needs attention and follow it over time.</p>
+<h2>What can Xiao Hai do?</h2>
+<p><strong>Take the initiative.</strong> Connect apps such as Feishu, DingTalk or Gmail, and Xiao Hai can follow developments that concern you. When something warrants action, it can start working.</p>
+<p><strong>Look after something over time.</strong> Give Xiao Hai a responsibility that needs regular attention. Even after you close the conversation, it can continue when something changes or a scheduled check comes due.</p>
+<p><strong>Learn how you work.</strong> Xiao Hai builds up memories through everyday work. Over time, you can spend less time explaining who you are and giving it the same background.</p>
+<p><strong>Help you concentrate.</strong> Routine work happens in the background. Ordinary updates stay in the app. Xiao Hai reaches out when something needs your attention.</p>
+<p><a href="/assets/blog/open-source/capabilities-en.webp"><img src="/assets/blog/open-source/capabilities-en.webp" alt="How the assistant follows a weekly report through tasks, schedules, memory and notifications" loading="lazy" decoding="async" /></a></p>
+<h2>How does it work?</h2>
+<p>We built four capabilities around the execution layer to let a harness take the initiative.</p>
+<h3>Event-driven decisions</h3>
+<p>Channel plugins bring external events into Xiao Hai. Alongside native connections to work apps, we integrated Composio to support more sources.</p>
+<p>Connecting an app needn&#39;t wake the harness for every incoming message. A separate Decision Model considers the current goal and the progress so far, then chooses how to handle the event.</p>
+<ul>
+<li><strong>Do</strong> wakes the relevant conversation and starts work.</li>
+<li><strong>Wait</strong> defers action until more information arrives.</li>
+<li><strong>Record</strong> keeps a record of the event without starting a run.</li>
+</ul>
+<p>You can configure the Decision Model independently of the harness that carries out the work.</p>
+<p><a href="/docs/assets/readme/core/routing-en.svg"><img src="/docs/assets/readme/core/routing-en.svg" alt="The decision model routes incoming events to Do, Wait or Record" loading="lazy" decoding="async" /></a></p>
+<h3>Work that continues around a goal</h3>
+<p>A conversation can end while the work is still going on.</p>
+<p>In Xiao Hai you can organize an ongoing responsibility as a Goal. Each Goal has its own conversation and persistent state to keep track of tasks and progress.</p>
+<p>When a new event arrives or a scheduled check runs, the harness can return to the same Goal and continue from the progress it recorded earlier.</p>
+<p>The Goal persists between runs, so the model process can stop and start as needed.</p>
+<p><a href="/docs/assets/readme/core/goal-en.svg"><img src="/docs/assets/readme/core/goal-en.svg" alt="A goal resumes across user input, events and scheduled checks" loading="lazy" decoding="async" /></a></p>
+<h3>Memory and context</h3>
+<p>We wanted Xiao Hai&#39;s memory to extend beyond a compressed chat history.</p>
+<p>In the background, it draws long-term memories from conversations and external events while retaining the original sources. You can trace each automatically generated memory back to its source, inspect it in the memory library and correct it.</p>
+<p>On a later run, Xiao Hai retrieves the relevant memories and supplies them to the harness. Xiao Hai manages this context, so you can keep using it when you switch harnesses.</p>
+<p><a href="/docs/assets/readme/core/memory-en.svg"><img src="/docs/assets/readme/core/memory-en.svg" alt="Source records feed memory and the context retrieved during execution" loading="lazy" decoding="async" /></a></p>
+<h3>A separate decision about notifications</h3>
+<p>A personal agent that takes the initiative could easily interrupt you too often.</p>
+<p>We handle background work and proactive notifications separately. When a harness proposes a message to send, a separate review model checks whether it contains something new that deserves your attention.</p>
+<p>The system considers your current interaction with the app and your notification settings to decide when to deliver it. A message worth sending might be better delivered later. If it is deferred, Xiao Hai can check again to see whether the situation has changed.</p>
+<p><strong>It can work proactively and still give you space to concentrate.</strong></p>
+<p><a href="/docs/assets/readme/core/gate-en.svg"><img src="/docs/assets/readme/core/gate-en.svg" alt="Notification review and user context determine when to send an alert" loading="lazy" decoding="async" /></a></p>
+<h2>Why open source?</h2>
+<p>We want people to be able to bring the model or harness they already use. Developers should be able to build a personal assistant of their own on top of the same foundation.</p>
+<p>From the beginning, we designed hi harness to accommodate different harnesses and let developers extend its core capabilities independently.</p>
+<p>We&#39;d particularly welcome contributions in these areas.</p>
+<ul>
+<li><strong>Channels</strong> to connect more apps and information sources.</li>
+<li><strong>Decision</strong> to explore how an assistant decides when to take action.</li>
+<li><strong>Context</strong> to improve long-term memory and context management.</li>
+<li><strong>Harness</strong> to support more harnesses.</li>
+<li><strong>Client</strong> to explore new ways of interacting with a personal assistant.</li>
+</ul>
+<p>If you have ideas about personal agents, come discuss them on GitHub or send us a pull request. There&#39;s a lot left to explore, and we&#39;d like to build it with you.</p>
+<p>If you like the project, we&#39;d appreciate a star for <strong>hi harness</strong>.</p>
+<p><strong>Website</strong> — <a href="https://hi-harness.xiaohongshu.com/">hi harness</a></p>
+<p><strong>Repository</strong> — <a href="https://github.com/hi-harness/hi-harness">hi-harness/hi-harness</a></p>
+</div></article></main>
+  </body>
+</html>

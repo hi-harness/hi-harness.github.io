@@ -48,12 +48,12 @@
     </details></div>
       </div>
     </header>
-    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">在 macOS 上安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details open><summary>参考资料</summary><a href="runtimes.html" aria-current="page">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">参考资料</p><h1>运行时支持</h1><div class="prose"><p>公版构建选入了以下驱动，使用前分别核对它们的运行条件。</p>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">在 macOS 上安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details open><summary>参考资料</summary><a href="runtimes.html" aria-current="page">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">参考资料</p><h1>运行时支持</h1><div class="prose"><p>hi harness 随包提供以下驱动，使用前分别核对它们的运行条件。</p>
 <h2 id="desktop-choices">桌面端选择</h2>
 <p>Codex 可以复用本机已就绪的环境。Pi 驱动连接服务主机上兼容的 Pi CLI，同时需要可访问的模型。OpenClaw 和 OpenCode 则需要各自可用的运行时连接。</p>
 <h2 id="available-actions">可用操作</h2>
 <p>被构建选中意味着驱动可配置。某个会话支持哪些操作，要查询当前运行时返回的能力。集成依赖某个操作之前，请先核对。</p>
-<h2 id="public-build-selection">公版构建中的驱动</h2>
+<h2 id="bundled-drivers">随包提供的驱动</h2>
 <table>
 <thead>
 <tr>
@@ -82,9 +82,14 @@
 <td>正常工作的 OpenCode 运行时及其配置档对应的连接信息。</td>
 <td><code>packages/harness-driver-opencode</code></td>
 </tr>
+<tr>
+<td>Antigravity</td>
+<td>本机已安装的 Antigravity CLI（<code>agy</code>）及已登录账号。</td>
+<td><code>packages/harness-driver-antigravity</code></td>
+</tr>
 </tbody></table>
 <p>构建选择见 <code>distributions/public/harness.build.json</code>。针对实际使用的会话和运行时版本，检查当前驱动的能力响应。</p>
-</div><nav class="pager" aria-label="相邻文章"><a href="contribute.html"><small>上一篇</small>提交改动</a><a href="config.html"><small>下一篇</small>配置与数据</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#desktop-choices">桌面端选择</a><a href="#available-actions">可用操作</a><a href="#public-build-selection">公版构建中的驱动</a></nav></aside></main></div>
+</div><nav class="pager" aria-label="相邻文章"><a href="contribute.html"><small>上一篇</small>提交改动</a><a href="config.html"><small>下一篇</small>配置与数据</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#desktop-choices">桌面端选择</a><a href="#available-actions">可用操作</a><a href="#bundled-drivers">随包提供的驱动</a></nav></aside></main></div>
     <dialog aria-label="查找文档页面">
       <div class="search-head">
         <svg aria-hidden="true" class="" viewBox="0 0 24 24">

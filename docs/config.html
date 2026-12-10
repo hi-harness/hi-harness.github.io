@@ -83,13 +83,13 @@
 <td>Runtime connection profiles. Relative file paths resolve using the owning configuration’s path rules.</td>
 </tr>
 <tr>
-<td>Public distribution</td>
+<td>Distribution settings</td>
 <td><code>distributions/public/config/</code> and <code>plugin-packages.json</code></td>
 <td>Default sources, release settings and installed plugins. A selected source can still require setup and authorization.</td>
 </tr>
 </tbody></table>
 <h2 id="trace-a-setting-to-its-owner">Trace a setting to its owner</h2>
-<p>For file path resolution and supported overrides, inspect <code>apps/runtime-service/src/config-paths.js</code>. For public build defaults, start with <code>distributions/public/distribution.json</code>. Model and source credentials belong to the corresponding settings flow. Avoid copying credentials into exported configuration examples or bug reports.</p>
+<p>For file path resolution and supported overrides, inspect <code>apps/runtime-service/src/config-paths.js</code>. For default build settings, start with <code>distributions/public/distribution.json</code>. Model and source credentials belong to the corresponding settings flow. Avoid copying credentials into exported configuration examples or bug reports.</p>
 <h2 id="runtime-installation-administrators">Runtime installation administrators</h2>
 <p>In a standalone Runtime, set <code>manageHarnesses</code> on a provisioned credential in <code>hh.json</code> or <code>HH_ACCOUNTS_JSON</code> to allow downloads, Codex updates, executable selection and access to machine-specific Codex login status. For example, configure the following entry in <code>accounts</code>, replacing the token with a private random value.</p>
 <pre><code class="language-json">{

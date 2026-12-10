@@ -60,6 +60,7 @@
 <p>只开发服务端时运行：</p>
 <pre><code class="language-sh">pnpm runtime:dev
 </code></pre>
+<p><strong>设置 → 记忆</strong>会显示当前 Runtime 提供的设置。自动生成的开发配置未提供图谱抽取和向量模型设置。如果读取设置失败，可在对应区域点击<strong>重新读取设置</strong>。</p>
 <h2 id="verify-a-change">验证改动</h2>
 <p>运行 <code>pnpm check</code> 和覆盖这次改动的测试。<code>pnpm check:full</code> 会构建工作区并执行更全面的检查。原生部分的覆盖范围取决于宿主平台。</p>
 <h2 id="pick-a-verification-path">根据改动选择验证方式</h2>
@@ -88,13 +89,24 @@
 </tr>
 </tbody></table>
 <p>桌面开发脚本会检查本地运行时是否可用。若端口被占用，先辨认已有进程。</p>
-<p>验证桌面外观时，在「设置 → 通用 → 暗黑模式」下方选择蓝色，切换明暗模式并重新打开应用，确认色块和主按钮均显示蓝色。在中英文目标页检查标题上方与最后一张示例卡片下方的留白，缩短窗口后滚动到最后一张卡片。进入伙伴面板，检查图标页签，以及执行记录和定时任务筛选项与文字等宽的选中线。选择支持视线动作的宠物，移出后在 250 毫秒内移回，检查悬停姿态是否连贯。切换注视和待机动作时，检查宠物周围是否露出相邻帧。在「输出规则」修改起止时间并恢复默认时段，在「模型设置」检查对话、事件处理、图像生成各组的选择器和配置入口。打开「创建目标」，确认初始焦点位于标题，按 Tab 可进入关闭按钮和表单。</p>
+<p>验证桌面外观时，先确认全新安装默认选中蓝色。在「设置 → 通用」切换主题色和明暗模式后重新打开应用，检查色块、侧栏选中图标以及聊天发送和停止按钮的颜色。首次引导时，在输入名字后、提交前切换中英文，进入 Agent 选择页后再次切换，检查品牌标识位置和内容的淡入淡出。在中英文目标页检查标题上方与最后一张示例卡片下方的留白，缩短窗口后滚动到最后一张卡片。进入伙伴面板，检查图标页签，以及执行记录和定时任务筛选项与文字等宽的选中线。选择支持视线动作的宠物，移出后在 250 毫秒内移回，检查悬停姿态是否连贯。切换注视和待机动作时，检查宠物周围是否露出相邻帧。在「输出规则」修改起止时间并恢复默认时段，在「模型设置」检查对话、事件处理、图像生成各组的选择器和配置入口。打开「创建目标」，确认初始焦点位于标题，按 Tab 可进入关闭按钮和表单。</p>
+<p>在「事项」确认助理筛选文案为「小嗨负责」，仍按助理负责人筛选，且「待办」箭头左侧有适当留白。分别在中英文界面聚焦「搜索会话」，确认只有外框显示焦点环，文字光标仍可见。打开目标的「更多 → 查看规则、任务与定时」，用鼠标关闭弹窗后，焦点应回到更多按钮但不显示描边；用 Tab 导航时仍应显示焦点提示。</p>
+<h2 id="desktop-analytics">桌面端使用统计</h2>
+<p>生产构建启动时初始化 Mixpanel，事件发往欧盟接收地址。客户端在本地保存随机设备标识，同一设备上的多个账号共用该标识。统计不关联登录账号，关闭自动页面统计、自动采集、会话回放和基于 IP 的定位。</p>
+<ul>
+<li><code>app_opened</code> 每次启动记录一次，窗口重载沿用本次启动标识。</li>
+<li><code>screen_viewed</code> 在可见页面变化时记录。主聊、目标会话和旁聊分别统计，设置分类使用导航标识。</li>
+<li><code>query_sent</code> 在用户主动发送且通过校验时记录，包括追加消息和活动记录中的「加以关注」。事件记录发起页面和请求类型，不含消息正文、账号标识、会话标识或网址。聊天接口返回会话快照，无法确定结果数，省略 <code>result_count</code>。</li>
+</ul>
+<p>桌面端通过 <code>@hh/contracts</code> 的 <code>DesktopAnalytics</code> 接口发出 <code>onAppOpened</code>、<code>onScreenViewed</code> 和 <code>onQuerySent</code> 三种通知。更换插件时，在发行包的 <code>hhDesktopAnalytics.entry</code> 指定导出 <code>createDesktopAnalytics</code> 的 TypeScript 模块。hi harness 选择 <code>@hh/observability-mixpanel</code>。可选的 <code>endpoint</code> 为原生客户端放行指定的 HTTPS 路径，本地适配器可省略该字段。</p>
+<p>Vite 开发模式和未配置 <code>hhDesktopAnalytics</code> 的发行版跳过统计。构建桌面端后，在已安装 Chrome 的环境里执行 <code>node --test tests/desktop/desktop-analytics.platform.test.mjs</code>。测试在本机截获 SDK 请求，阻止对外发送。</p>
 <h2 id="build-the-standalone-desktop-client">构建独立桌面端</h2>
 <p>在目标平台运行 <code>pnpm build:desktop</code>。macOS 产物是 <code>.runtime/products/hi harness Desktop.app</code>，独立客户端无需安装系统 Node.js。Windows x64 需要 .NET 10 SDK 构建 WPF 客户端，产物位于 <code>.runtime/products/windows-desktop/</code>，内含供 WebView 通信和桌宠使用的 Node.js。启动 <code>HH.Desktop.Windows.exe</code> 后选择连接文件，也可以用 <code>--connection &lt;file&gt;</code> 指定。文件字段见<a href="config.html">配置与数据</a>。</p>
-<p>公开版 Windows 安装包启动本机 Runtime Service。首次启动时，填写称呼即可使用本地账号继续。桌面账号登录是可选的。</p>
+<p>Windows 安装包启动本机 Runtime Service。首次启动时，填写称呼即可使用本地账号继续。桌面账号登录是可选的。</p>
 <h2 id="build-and-start-the-runtime-service">构建并启动运行服务</h2>
 <p>运行 <code>pnpm build:runtime</code>，将整个 <code>.runtime/products/runtime/</code> 目录复制到操作系统和架构相同的机器上，保留符号链接。目录中包含 Node.js、选定的 Harness 插件和发行资源。</p>
 <p>在服务主机配置账号凭据和 Harness 配置档。macOS 上进入产物目录，运行 <code>HH_CONFIG=/absolute/path/hh.json ./hh-runtime</code>。Windows 上将 <code>HH_CONFIG</code> 设置为配置文件的绝对路径，再启动 <code>hh-runtime.cmd</code>。直接提供 HTTPS 时，参见<a href="config.html">配置与数据</a>。</p>
+<p>在 macOS 上，Runtime Service 启动本地 Codex、Pi、OpenCode 和 OpenClaw 时，会从服务用户的交互式登录 zsh 读取 <code>PATH</code>，把其中的绝对目录追加到执行器原有的搜索路径后面。这样从桌面启动服务时，任务也能找到在 <code>~/.zshrc</code> 中配置的 <code>pnpm</code> 等工具。服务只读取 <code>PATH</code>，成功后缓存到服务重启。若 shell 出错或超时，执行器会使用原有环境启动。</p>
 <h2 id="use-the-command-line-client">使用命令行客户端</h2>
 <p>启动 Runtime Service 后，将 <code>HH_URL</code> 设为服务的 HTTP(S) 地址，将 <code>HH_API_TOKEN</code> 设为账号令牌。可通过 <code>HH_AGENT_ID</code> 选择 Agent。在 Runtime 产物目录中运行 macOS 的 <code>./hh</code> 或 Windows 的 <code>hh.cmd</code>。从源码运行时，在仓库根目录先执行一次 <code>pnpm exec tsc --build packages/client-sdk</code>，再用 <code>pnpm hh</code> 代替 <code>./hh</code>。</p>
 <pre><code class="language-sh">./hh memory generate --profile codex --text &quot;Cedarviolet 项目每次发布使用 R17 检查清单。&quot;
@@ -104,9 +116,9 @@
 <p>生成命令打开旁聊，等待后台提炼出引用该消息的记忆。服务可能判断一条消息没有长期记忆价值。请配置可用的生成模型并启用 Memory Store。Chat 使用所选 Runtime 的记忆设置，包括已配置的相关性评估或本地召回回退。</p>
 <p>命令以 JSON 输出结果。召回保留服务端的部分结果状态。生成默认最多等待 20 分钟，Chat 默认最多等待 2 分钟。使用 <code>--wait-seconds 0</code> 可在提交后立即返回，重试时可通过 <code>--request-id</code> 复用同一提交标识。客户端超时后，服务端继续执行。</p>
 <h2 id="package-a-macos-disk-image">制作 macOS 安装包</h2>
-<p>在 Apple 芯片的 Mac 上准备官方独立版 Node.js 22.x（22.22.3 或更高版本）、Xcode Command Line Tools，以及 PATH 中的 Swift 6.2 或更高版本。运行 <code>pnpm package:mac:unsigned</code> 构建本地验证包。DMG 和 SHA-256 校验文件位于 <code>.runtime/macos-dist/unsigned/</code>。安装包包含桌面端、运行服务、本地启动器和 Node.js。</p>
-<p>正式分发时，配置 Developer ID 签名身份，运行 <code>pnpm package:mac:signed</code> 并完成公证。公版默认手动更新，发行配置位于 <code>distributions/public/config/desktop-release.json</code>。</p>
-</div><nav class="pager" aria-label="相邻文章"><a href="memory.html"><small>上一篇</small>查找记忆和历史记录</a><a href="request.html"><small>下一篇</small>跟踪一次请求</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#install-dependencies">安装依赖</a><a href="#start-a-development-process">启动开发进程</a><a href="#verify-a-change">验证改动</a><a href="#pick-a-verification-path">根据改动选择验证方式</a><a href="#build-the-standalone-desktop-client">构建独立桌面端</a><a href="#build-and-start-the-runtime-service">构建并启动运行服务</a><a href="#use-the-command-line-client">使用命令行客户端</a><a href="#package-a-macos-disk-image">制作 macOS 安装包</a></nav></aside></main></div>
+<p>在 Apple 芯片的 Mac 上准备官方独立版 Node.js 22.x（22.22.3 或更高版本）、Xcode Command Line Tools，以及 PATH 中的 Swift 6.2 或更高版本。运行 <code>pnpm package:mac:unsigned</code> 构建本地验证包。DMG 和 SHA-256 校验文件位于 <code>.runtime/macos-dist/unsigned/</code>。安装包包含桌面端、运行服务、本地启动器和 Node.js。本地验证包和 Developer ID 签名包都在签名前合并 JavaScript 依赖和插件，以缩小 DMG 体积。</p>
+<p>正式分发时，配置 Developer ID 签名身份，运行 <code>pnpm package:mac:signed</code> 并完成公证。默认手动更新，发行配置位于 <code>distributions/public/config/desktop-release.json</code>。</p>
+</div><nav class="pager" aria-label="相邻文章"><a href="memory.html"><small>上一篇</small>查找记忆和历史记录</a><a href="request.html"><small>下一篇</small>跟踪一次请求</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#install-dependencies">安装依赖</a><a href="#start-a-development-process">启动开发进程</a><a href="#verify-a-change">验证改动</a><a href="#pick-a-verification-path">根据改动选择验证方式</a><a href="#desktop-analytics">桌面端使用统计</a><a href="#build-the-standalone-desktop-client">构建独立桌面端</a><a href="#build-and-start-the-runtime-service">构建并启动运行服务</a><a href="#use-the-command-line-client">使用命令行客户端</a><a href="#package-a-macos-disk-image">制作 macOS 安装包</a></nav></aside></main></div>
     <dialog aria-label="查找文档页面">
       <div class="search-head">
         <svg aria-hidden="true" class="" viewBox="0 0 24 24">
