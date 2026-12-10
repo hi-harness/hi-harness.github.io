@@ -79,9 +79,11 @@
 <p><img src="../assets/model/example.png" alt="自定义模型列表显示 Release assistant、模型标识符、Chat Completions 协议和服务地址。"></p>
 <p><em>保存后先核对这一行的标识符与协议。实际连通性要通过对话验证。</em></p>
 <h2 id="verify-the-selection">验证选择</h2>
-<p>使用 Antigravity 时，模型设置列出 Runtime Service 主机上已连接的 CLI 返回的模型。</p>
+<p>使用 Antigravity 或 Claude Code 时，模型设置列出 Runtime Service 主机上已连接的 CLI 返回的模型。Claude Code 默认保留你在本机配置的权限设置，也可以在会话中显式切换权限模式。</p>
 <p>如果模型设置提示助手暂不可用，可以在设置中检查连接或选择其他助手。关闭设置后，这条提示会从聊天界面消失。</p>
 <p>为当前对话选好模型，在主聊天中发送「请只回复：就绪」。收到回复后，可以<a href="first-goal.html">跟进第一个目标</a>。如果一直没有回复，先看<a href="no-reply.html">助手没有回复</a>。</p>
+<p>新旁聊先用第一条消息的开头作为临时标题。消息保存后，发起旁聊的执行器会在后台尝试一次，按提问所用的语言生成短标题。即使首轮还在等你审批，标题也可以先显示。</p>
+<p>在<strong>设置 → 模型设置 → 旁聊标题模型</strong>中，你可以选择轻量模型。保留默认选项会沿用旁聊首轮的模型。如果发起旁聊的执行器无法使用所选模型，或生成失败，旁聊会保留临时标题。默认发行版中的 Codex 和 Pi 支持后台生成标题，DeepSeek Harness（DSH）会保留临时标题。你随时可以手动改名，自动生成的标题不会覆盖你设置的名字。</p>
 <h2 id="check-background-usage">查看后台用量</h2>
 <p>打开「设置 → 模型消耗 → 后台额度」，查看本周期用量、额度和下次重置时间。点击刷新可立即更新，展开「查看用量构成」可核对剩余 Token 和各来源的用量。修改每日额度或每日重置时间后，点击「保存预算」。后台节省提示切换后立即保存。额度用于限制本机同账号下各助理的后台自动工作。</p>
 </div><nav class="pager" aria-label="相邻文章"><a href="install.html"><small>上一篇</small>在 macOS 上安装</a><a href="first-goal.html"><small>下一篇</small>跟进第一个目标</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#pick-a-starting-point">根据现有环境选择</a><a href="#add-a-custom-model">添加自定义模型</a><a href="#verify-the-selection">验证选择</a><a href="#check-background-usage">查看后台用量</a></nav></aside></main></div>

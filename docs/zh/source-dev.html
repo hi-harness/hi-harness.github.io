@@ -113,7 +113,7 @@
 ./hh memory recall --query &quot;Cedarviolet 检查清单&quot; --mode keyword
 ./hh chat send --profile codex --text &quot;Cedarviolet 项目使用哪份检查清单？&quot;
 </code></pre>
-<p>生成命令打开旁聊，等待后台提炼出引用该消息的记忆。服务可能判断一条消息没有长期记忆价值。请配置可用的生成模型并启用 Memory Store。Chat 使用所选 Runtime 的记忆设置，包括已配置的相关性评估或本地召回回退。</p>
+<p>生成命令打开旁聊，等待后台提炼出引用该消息的记忆。服务可能判断一条消息没有长期记忆价值。请配置可用的生成模型并启用 Memory Store。启用后，主聊、旁聊和 Goal 会话在对话中自动检索相同的账号范围本地记忆；记忆不再按 Goal 隔离。</p>
 <p>命令以 JSON 输出结果。召回保留服务端的部分结果状态。生成默认最多等待 20 分钟，Chat 默认最多等待 2 分钟。使用 <code>--wait-seconds 0</code> 可在提交后立即返回，重试时可通过 <code>--request-id</code> 复用同一提交标识。客户端超时后，服务端继续执行。</p>
 <h2 id="package-a-macos-disk-image">制作 macOS 安装包</h2>
 <p>在 Apple 芯片的 Mac 上准备官方独立版 Node.js 22.x（22.22.3 或更高版本）、Xcode Command Line Tools，以及 PATH 中的 Swift 6.2 或更高版本。运行 <code>pnpm package:mac:unsigned</code> 构建本地验证包。DMG 和 SHA-256 校验文件位于 <code>.runtime/macos-dist/unsigned/</code>。安装包包含桌面端、运行服务、本地启动器和 Node.js。本地验证包和 Developer ID 签名包都在签名前合并 JavaScript 依赖和插件，以缩小 DMG 体积。</p>
