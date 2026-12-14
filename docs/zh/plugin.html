@@ -78,6 +78,7 @@
 <p>按<a href="source-dev.html">从源码运行</a>设置 <code>HH_URL</code> 和 <code>HH_API_TOKEN</code>，可用 <code>HH_AGENT_ID</code> 选择助手。调用人需要同时具备插件管理权限和 Runtime 安装权限，预设账号通过 <code>manageHarnesses: true</code> 授予后者。桌面应用管理本机 Runtime 时，可以使用设备凭据授权，插件仍归当前登录账号的助手。</p>
 <p>在 Runtime 产物目录执行 <code>./hh install @example/clock@1.2.3</code>，Windows 使用 <code>hh.cmd install @example/clock@1.2.3</code>。已编译的源码仓可以运行 <code>pnpm hh install @example/clock@1.2.3</code>。也可以在主聊直接输入 <code>hh install @example/clock@1.2.3</code> 或 <code>帮我安装插件 @example/clock</code>。示例包名是占位符，请换成已发布的实际包名。主聊直接处理整条安装命令，无需模型执行 Shell。</p>
 <p><strong>只安装可信的包。</strong> Runtime 从公共 npm 仓库安装，禁用安装脚本。插件及其依赖以 Runtime 的系统权限执行 Node 代码，SDK 授权不提供沙箱隔离。安装入口拒绝文件路径、URL、别名和版本范围。</p>
+<p>TypeScript 插件可以用 npm 安装 <code>@hi-harness/plugin-sdk</code>，从中导入 <code>defineExtension</code>，用 <code>defineExtension({ ... })</code> 包住下方示例的默认导出，即可检查清单并获得 <code>ctx</code> 的类型提示。渠道插件使用 <code>defineChannel</code>。插件 UI 可通过 <code>import type</code> 从 <code>@hi-harness/plugin-sdk/browser</code> 引入 <code>PluginUiModule</code>。纯 JavaScript 插件仍可直接导出同一个对象。</p>
 <p>npm 包中包含以下 <code>package.json</code> 和编译好的 <code>index.js</code>。入口使用包内相对路径，具名导出可通过 <code>hhPlugin.export</code> 指定。</p>
 <pre><code class="language-json">{
   &quot;name&quot;: &quot;@example/clock&quot;,
@@ -212,7 +213,7 @@
 <h3 id="extend-media-providers-in-a-downstream-distribution">在二次开发发行中扩展模型供应商</h3>
 <p>供应商预设和协议适配器都是插件级扩展入口。内部地址和认证逻辑放在下游插件中，不需要修改桌面 UI，也不将私有集成内容放入本仓库。</p>
 <p>通过 <code>mediaModelForm({ services, ... })</code> 追加供应商，图片、ASR、TTS 列表使用同一声明。规范化 URL 相同的预设只覆盖当前插件里的名称，不影响其他插件或默认供应商。</p>
-<pre><code class="language-ts">import { mediaModelForm, type MediaService } from &#39;@hh/plugin-sdk/browser&#39;;
+<pre><code class="language-ts">import { mediaModelForm, type MediaService } from &#39;@hi-harness/plugin-sdk/browser&#39;;
 
 const services: MediaService[] = [
   { name: &#39;Example gateway&#39;, url: &#39;https://models.example/v1&#39;, kinds: [&#39;image&#39;, &#39;asr&#39;, &#39;tts&#39;] },

@@ -90,7 +90,24 @@
 <li>读取 <code>GET /v1/goals/{goalId}/progress</code>，确认 <code>subject.id</code> 指向当前目标。Updates 面板将这些记录展示为条目，并在可用时带上目标名称。</li>
 </ol>
 <p>后两步的可执行示例在 <code>tests/goals/goal-execution-progress.e2e.test.mjs</code>，它使用受控的模型响应。记录定义见 <code>packages/contracts/src/goal.ts</code> 和同目录的 <code>task.ts</code>，客户端调用见 <code>packages/client-sdk/src/chat.ts</code>。</p>
-</div><nav class="pager" aria-label="相邻文章"><a href="source-dev.html"><small>上一篇</small>从源码运行</a><a href="plugin.html"><small>下一篇</small>编写第一个插件</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#create-and-identify-a-goal">创建并标识目标</a><a href="#know-which-record-to-read">选择要读的记录</a><a href="#trace-the-read-back-to-the-ui">从接口追溯到界面</a></nav></aside></main></div>
+<h3 id="read-progress-by-scope">按范围读取进展</h3>
+<ul>
+<li>用 <code>GET /v1/goals/{goalId}/progress?scope=goal_only&amp;limit=20</code> 读取目标整体进展。只有响应中的 <code>scopeApplied</code> 为 <code>goal_only</code> 时才展示为目标整体进展。旧服务端可能忽略筛选条件。省略范围会返回混合历史。若 <code>hasLegacy</code> 为真，另用 <code>scope=legacy_only</code> 读取迁移前的只读归档。</li>
+<li>用 <code>GET /v1/tasks/{taskId}/progress?goalId={goalId}&amp;limit=20</code> 读取单个任务的进展。翻页时保持筛选条件不变，把 <code>nextCursor</code> 原样作为 <code>cursor</code> 传回。正式进展按记录时间倒序，同一时间按序号倒序。</li>
+<li>全局进展从 <code>GET /v1/goal-updates/v2/feed?tz=Asia%2FShanghai&amp;days=2&amp;limit=30</code> 开始。用上次处理完的 <code>latestSeq</code> 作为 <code>afterSeq</code> 获取新增和补录记录。即使后续请求失败，也要将成功批次交给已打开的时间线。历史翻页不能推进这个序号。</li>
+</ul>
+<h3 id="publish-and-open-an-update">发布与查看进展</h3>
+<p>目标 Agent 调用 <code>goals_publish_progress</code> 时，填写当前 <code>goalId</code>、可独立阅读的 <code>summary</code>、分类 <code>kind</code>（<code>update</code>、<code>insight</code> 或 <code>risk</code>）和单个贴切的 <code>emoji</code>。只在进展属于该目标下的某个具体任务时填写 <code>taskId</code>。可选的 Markdown 正文 <code>content</code> 最长为 800 个 UTF-16 代码单元。更长的材料通过 Markdown 或静态 HTML 附件交付。历史长文仍可读取。</p>
+<pre><code class="language-json">{
+  &quot;goalId&quot;: &quot;example-goal&quot;,
+  &quot;kind&quot;: &quot;update&quot;,
+  &quot;emoji&quot;: &quot;📊&quot;,
+  &quot;summary&quot;: &quot;本周用量报告已完成。&quot;,
+  &quot;attachments&quot;: [{ &quot;path&quot;: &quot;reports/weekly.md&quot;, &quot;title&quot;: &quot;每周用量&quot; }]
+}
+</code></pre>
+<p>请使用授权工作区内的文件并保留原件。通过 <code>GET /v1/goal-updates/v2/items/{progressId}</code> 取得详情，再用返回的附件引用请求 <code>GET /v1/goal-updates/v2/items/{progressId}/attachments/{ref}/preview</code>。回执中的当日发布量仅供参考。例行检查没有产生有价值的新变化时，可以不发进展。</p>
+</div><nav class="pager" aria-label="相邻文章"><a href="source-dev.html"><small>上一篇</small>从源码运行</a><a href="plugin.html"><small>下一篇</small>编写第一个插件</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#create-and-identify-a-goal">创建并标识目标</a><a href="#know-which-record-to-read">选择要读的记录</a><a href="#trace-the-read-back-to-the-ui">从接口追溯到界面</a><a href="#read-progress-by-scope">按范围读取进展</a><a href="#publish-and-open-an-update">发布与查看进展</a></nav></aside></main></div>
     <dialog aria-label="查找文档页面">
       <div class="search-head">
         <svg aria-hidden="true" class="" viewBox="0 0 24 24">

@@ -78,6 +78,7 @@
 <p>Set <code>HH_URL</code> and <code>HH_API_TOKEN</code> as described in <a href="source-dev.html">Run from source</a>. Use <code>HH_AGENT_ID</code> to select an assistant. The caller needs both plugin management and Runtime installation privileges (<code>manageHarnesses: true</code> for a provisioned account). On an owned desktop the device can authorize installation for the signed-in assistant.</p>
 <p>Run <code>./hh install @example/clock@1.2.3</code> from the Runtime product directory, <code>hh.cmd install @example/clock@1.2.3</code> on Windows, or <code>pnpm hh install @example/clock@1.2.3</code> in a built checkout. You can also type <code>hh install @example/clock@1.2.3</code> or <code>install plugin @example/clock</code> directly into Main Chat. The example name is a placeholder. Use your own published package. Only an explicit command is handled locally, without asking a model to run a shell.</p>
 <p><strong>Install only packages you trust.</strong> The Runtime uses the public npm registry with install scripts disabled. The extension and its dependencies run as Node code with the Runtime&#39;s OS privileges. SDK grants do not sandbox that code. File paths, URLs, aliases and version ranges are rejected.</p>
+<p>For TypeScript plugins, install <code>@hi-harness/plugin-sdk</code> with npm. Wrap the default export below in <code>defineExtension({ ... })</code> from that package to type-check the manifest and get completion on <code>ctx</code>. For a channel, use <code>defineChannel</code>. A UI can import <code>PluginUiModule</code> with <code>import type</code> from <code>@hi-harness/plugin-sdk/browser</code>. Plain JavaScript plugins can export the same object directly.</p>
 <p>Include the following <code>package.json</code> and compiled <code>index.js</code> in the npm archive. For a named export, set <code>hhPlugin.export</code>. Entries are package-relative JavaScript files.</p>
 <pre><code class="language-json">{
   &quot;name&quot;: &quot;@example/clock&quot;,
@@ -211,7 +212,7 @@
 <h3 id="extend-media-providers-in-a-downstream-distribution">Extend media providers in a downstream distribution</h3>
 <p>Provider presets and protocol adapters are plugin-scoped extension points. Internal endpoints and authentication code belong in the downstream plugin, without changing desktop UI or publishing private integration details here.</p>
 <p>Pass additional presets to <code>mediaModelForm({ services, ... })</code>; the same declaration supports image, ASR and TTS lists. Presets with an existing normalized URL override its label for this plugin only. Other plugins and built-in defaults are unchanged.</p>
-<pre><code class="language-ts">import { mediaModelForm, type MediaService } from &#39;@hh/plugin-sdk/browser&#39;;
+<pre><code class="language-ts">import { mediaModelForm, type MediaService } from &#39;@hi-harness/plugin-sdk/browser&#39;;
 
 const services: MediaService[] = [
   { name: &#39;Example gateway&#39;, url: &#39;https://models.example/v1&#39;, kinds: [&#39;image&#39;, &#39;asr&#39;, &#39;tts&#39;] },
