@@ -98,7 +98,7 @@
 <li><code>screen_viewed</code> 在可见页面变化时记录。主聊、目标会话和旁聊分别统计，设置分类使用导航标识。</li>
 <li><code>query_sent</code> 在用户主动发送且通过校验时记录，包括追加消息和活动记录中的「加以关注」。事件记录发起页面和请求类型，不含消息正文、账号标识、会话标识或网址。聊天接口返回会话快照，无法确定结果数，省略 <code>result_count</code>。</li>
 </ul>
-<p>桌面端通过 <code>@hh/contracts</code> 的 <code>DesktopAnalytics</code> 接口发出 <code>onAppOpened</code>、<code>onScreenViewed</code> 和 <code>onQuerySent</code> 三种通知。更换插件时，在发行包的 <code>hhDesktopAnalytics.entry</code> 指定导出 <code>createDesktopAnalytics</code> 的 TypeScript 模块。hi harness 选择 <code>@hh/observability-mixpanel</code>。可选的 <code>endpoint</code> 为原生客户端放行指定的 HTTPS 路径，本地适配器可省略该字段。</p>
+<p>桌面端通过 <code>@hi-harness/contracts</code> 的 <code>DesktopAnalytics</code> 接口发出 <code>onAppOpened</code>、<code>onScreenViewed</code> 和 <code>onQuerySent</code> 三种通知。更换插件时，在发行包的 <code>hhDesktopAnalytics.entry</code> 指定导出 <code>createDesktopAnalytics</code> 的 TypeScript 模块。hi harness 选择 <code>@hi-harness/observability-mixpanel</code>。可选的 <code>endpoint</code> 为原生客户端放行指定的 HTTPS 路径，本地适配器可省略该字段。</p>
 <p>Vite 开发模式和未配置 <code>hhDesktopAnalytics</code> 的发行版跳过统计。构建桌面端后，在已安装 Chrome 的环境里执行 <code>node --test tests/desktop/desktop-analytics.platform.test.mjs</code>。测试在本机截获 SDK 请求，阻止对外发送。</p>
 <h2 id="build-the-standalone-desktop-client">构建独立桌面端</h2>
 <p>在目标平台运行 <code>pnpm build:desktop</code>。macOS 产物是 <code>.runtime/products/hi harness Desktop.app</code>，独立客户端无需安装系统 Node.js。Windows x64 需要 .NET 10 SDK 构建 WPF 客户端，产物位于 <code>.runtime/products/windows-desktop/</code>，内含供 WebView 通信和桌宠使用的 Node.js。启动 <code>HH.Desktop.Windows.exe</code> 后选择连接文件，也可以用 <code>--connection &lt;file&gt;</code> 指定。文件字段见<a href="config.html">配置与数据</a>。</p>
