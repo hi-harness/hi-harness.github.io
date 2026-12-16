@@ -48,7 +48,7 @@
     </details></div>
       </div>
     </header>
-    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">在 macOS 上安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html" aria-current="page">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">开发者指南</p><h1>从源码运行</h1><div class="prose"><p>在 macOS 上启动桌面开发环境，或单独运行本地服务。</p>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">下载和安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="multi-device.html">多端连接：Direct 和 Relay Hub</a><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html" aria-current="page">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">开发者指南</p><h1>从源码运行</h1><div class="prose"><p>在 macOS 上启动桌面开发环境，或单独运行本地服务。</p>
 <h2 id="install-dependencies">安装依赖</h2>
 <p>准备 Node.js 22.19 或更高版本和 pnpm 10.32.1。macOS 还需要安装 Xcode Command Line Tools。在仓库根目录安装依赖。</p>
 <pre><code class="language-sh">pnpm install --frozen-lockfile
@@ -61,6 +61,37 @@
 <pre><code class="language-sh">pnpm runtime:dev
 </code></pre>
 <p><strong>设置 → 记忆</strong>会显示当前 Runtime 提供的设置。自动生成的开发配置未提供图谱抽取和向量模型设置。如果读取设置失败，可在对应区域点击<strong>重新读取设置</strong>。</p>
+<h2 id="pair-a-device-with-direct-or-hub">通过 Direct 或 Hub 配对设备</h2>
+<p>使用桌面应用时，请先看<a href="multi-device.html">多端连接指南</a>，其中也有<a href="multi-device.html#relay-hub">官方 Relay Hub 的申请入口</a>。</p>
+<p>移动端默认跟随系统语言。系统语言为中文时显示简体中文，其他语言显示英文。可在「设置 → 通用 → 语言」选择「简体中文」「English」或「跟随系统」。重启或升级后会保留手动选择。</p>
+<p>移动端登录页可离线查看「隐私政策」。连接后，打开「设置 → 通用 → 关于」可查看同一份政策和已安装 App 的版本号与构建号。</p>
+<p>在管理此 Runtime 的桌面端登录正式账号，打开「设置 → 多端连接」。可以把服务名称设为「家里 Mac」，留空则使用电脑名称。Direct 和 Hub 可以同时开启，共用这个 Runtime 和当前登录的账号。</p>
+<ul>
+<li><strong>Direct 自部署</strong>。打开 Direct，选择客户端能访问的局域网地址或公网 HTTPS 地址，再用该地址的配对码连接。使用公网地址时，手机可以通过移动网络直连。默认监听端口为 7443，默认由这个 Runtime 的本地根证书签发服务证书。手机会核对配对码中的服务公钥指纹。需要公网访问时，展开 Direct 设置，填写 <code>https://runtime.example.com</code> 这样的 HTTPS 地址。选择「自定义证书」可导入 PEM 证书链和匹配的未加密 PEM 私钥。仍可使用原部署配置中的证书。浏览器需要信任证书链。使用反向代理时，透传 TLS，或让代理和 Direct 使用同一受信证书并通过 HTTPS 和 WSS 回源。不要转发管理端口。</li>
+<li><strong>Hub 中继</strong>。在 Hub 设置中填写独立中继的地址，例如 <code>https://hub.example.com</code>，以及它提供的 Host Token。保存后打开 Hub 开关，等状态显示「已连接」再扫码。更换地址需重新输入对应的令牌。如果之前误把 Hub 地址保存在 Direct 中，请手动删除对应行并保存 Direct 设置。桌面会从加密直连配对地址中排除冲突项。</li>
+</ul>
+<p>请先完成一次配对再生成下一张配对码。新配对码会作废当前账号尚未使用的旧配对码。使用两个独立设备身份分别配对，会生成两份授权。单次配对后，已授权的设备也可在可用的加密路径间切换。在「已授权设备」中可单独撤销授权。</p>
+<p>iOS 客户端会在能识别机型时上报硬件型号（例如 <code>iPhone 16 Pro</code>）。原来显示为 <code>iPhone</code> 的加密登录会在重新连接时补充型号。桌面端设置的别名会与型号一起显示。</p>
+<p>桌面通过 Client SDK 设备客户端的 <code>directAccessStatus()</code>、<code>updateDirectAccess()</code>、<code>updateHubAccess()</code> 和 <code>createPairing()</code> 操作。Runtime 将主机设置保存在私有文件中，状态和邀请都不包含 Host Token 或私钥。旧客户端仍可使用原有的 TLS 配对方式。</p>
+<p>Direct 使用「自动自签」时，选择手机能访问的地址，展开「安装自签根证书」，切换 <strong>iOS</strong> 或 <strong>Android</strong> 查看说明。两端共用同一张<strong>证书二维码</strong>，只下载公开的根证书，不会消耗配对码或授予账号访问权。在 hi harness App 内请扫<strong>配对码</strong>。</p>
+<p>每个 Runtime 使用独立的根证书。根证书不变时，新增域名、更换内网地址或续签服务证书都无需重新安装。Hub 无需安装此根证书。域名匹配且证书链已受客户端信任的自定义证书可以直接配对。若自定义证书由其他私有 CA 签发，请联系该 CA 的管理员。</p>
+<h3 id="trust-an-automatic-direct-certificate-on-iphone">iPhone 首次信任 Direct 自签证书</h3>
+<p>iPhone 需要信任这个 Runtime 的根证书时，请完成「安装」和「开启完全信任」两步。</p>
+<ol>
+<li>用 iPhone <strong>系统相机</strong>扫描证书二维码，在 Safari 中打开下载地址。首次访问可能出现安全警告。仅在确认是自己的 Runtime 时继续。</li>
+<li>打开「设置 → 通用 → VPN 与设备管理」，选择刚下载的描述文件。也可以在「设置」首页点「已下载描述文件」直达。安装前查看证书详情，逐位核对根证书的 <strong>SHA-256 指纹</strong>和桌面显示是否一致。指纹不同或不能核对时请停止。信任根证书会影响整台设备。</li>
+<li>点击「安装」，再到「设置 → 通用 → 关于本机 → 证书信任设置」，为桌面所示名称的根证书开启完全信任。</li>
+<li>回到 hi harness App，扫描 Direct <strong>配对码</strong>。</li>
+</ol>
+<p>停止使用时可在「设置 → 通用 → VPN 与设备管理」移除对应的描述文件。</p>
+<h3 id="use-direct-on-android">Android 使用 Direct</h3>
+<p><strong>使用 hi harness App</strong> 时，直接扫 Direct <strong>配对码</strong>。App 会用配对码中的指纹校验服务端公钥，通常无需安装根证书。</p>
+<p><strong>仅当浏览器需要且支持用户安装的根证书时</strong>，按以下步骤操作。</p>
+<ol>
+<li>用手机相机扫证书二维码，从自己的 Runtime 下载 <code>.cer</code> 文件。</li>
+<li>安装前逐位核对根证书的完整 <strong>SHA-256 指纹</strong>与桌面显示是否一致。指纹不符或无法核对时，请勿安装。</li>
+<li>在系统设置中搜索「安装证书」，选择「CA 证书」，再选择刚下载的文件。不同品牌的菜单名称可能不同。装好后用浏览器重新打开 Direct 地址。其他 App 可能使用不同的信任设置。</li>
+</ol>
 <h2 id="verify-a-change">验证改动</h2>
 <p>运行 <code>pnpm check</code> 和覆盖这次改动的测试。<code>pnpm check:full</code> 会构建工作区并执行更全面的检查。原生部分的覆盖范围取决于宿主平台。</p>
 <h2 id="pick-a-verification-path">根据改动选择验证方式</h2>
@@ -118,7 +149,7 @@
 <h2 id="package-a-macos-disk-image">制作 macOS 安装包</h2>
 <p>在 Apple 芯片的 Mac 上准备官方独立版 Node.js 22.x（22.22.3 或更高版本）、Xcode Command Line Tools，以及 PATH 中的 Swift 6.2 或更高版本。运行 <code>pnpm package:mac:unsigned</code> 构建本地验证包。DMG 和 SHA-256 校验文件位于 <code>.runtime/macos-dist/unsigned/</code>。安装包包含桌面端、运行服务、本地启动器和 Node.js。本地验证包和 Developer ID 签名包都在签名前合并 JavaScript 依赖和插件，以缩小 DMG 体积。</p>
 <p>正式分发时，配置 Developer ID 签名身份，运行 <code>pnpm package:mac:signed</code> 并完成公证。默认手动更新，发行配置位于 <code>distributions/public/config/desktop-release.json</code>。</p>
-</div><nav class="pager" aria-label="相邻文章"><a href="memory.html"><small>上一篇</small>查找记忆和历史记录</a><a href="request.html"><small>下一篇</small>跟踪一次请求</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#install-dependencies">安装依赖</a><a href="#start-a-development-process">启动开发进程</a><a href="#verify-a-change">验证改动</a><a href="#pick-a-verification-path">根据改动选择验证方式</a><a href="#desktop-analytics">桌面端使用统计</a><a href="#build-the-standalone-desktop-client">构建独立桌面端</a><a href="#build-and-start-the-runtime-service">构建并启动运行服务</a><a href="#use-the-command-line-client">使用命令行客户端</a><a href="#package-a-macos-disk-image">制作 macOS 安装包</a></nav></aside></main></div>
+</div><nav class="pager" aria-label="相邻文章"><a href="memory.html"><small>上一篇</small>查找记忆和历史记录</a><a href="request.html"><small>下一篇</small>跟踪一次请求</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#install-dependencies">安装依赖</a><a href="#start-a-development-process">启动开发进程</a><a href="#pair-a-device-with-direct-or-hub">通过 Direct 或 Hub 配对设备</a><a href="#trust-an-automatic-direct-certificate-on-iphone">iPhone 首次信任 Direct 自签证书</a><a href="#use-direct-on-android">Android 使用 Direct</a><a href="#verify-a-change">验证改动</a><a href="#pick-a-verification-path">根据改动选择验证方式</a><a href="#desktop-analytics">桌面端使用统计</a><a href="#build-the-standalone-desktop-client">构建独立桌面端</a><a href="#build-and-start-the-runtime-service">构建并启动运行服务</a><a href="#use-the-command-line-client">使用命令行客户端</a><a href="#package-a-macos-disk-image">制作 macOS 安装包</a></nav></aside></main></div>
     <dialog aria-label="查找文档页面">
       <div class="search-head">
         <svg aria-hidden="true" class="" viewBox="0 0 24 24">

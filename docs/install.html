@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Install on macOS | hi harness docs</title>
+    <title>Download and install | hi harness docs</title>
     <script src="controls.js"></script>
     <link rel="alternate" hreflang="en" href="install.html" />
     <link rel="alternate" hreflang="zh-CN" href="zh/install.html" />
@@ -48,22 +48,51 @@
     </details></div>
       </div>
     </header>
-    <div class="shell"><nav class="sidebar" id="navigation" aria-label="Documentation"><div class="side-inner"><a href="index.html">Overview</a><details open><summary>Get started</summary><a href="install.html" aria-current="page">Install on macOS</a><a href="runtime-model.html">Choose a runtime and model</a><a href="first-goal.html">Track your first goal</a></details><details open><summary>User guides</summary><a href="goals.html">Manage goals and tasks</a><a href="schedules.html">Schedule a check-in</a><a href="sources.html">Connect a message source</a><a href="approvals.html">Approvals and permissions</a><a href="memory.html">Memory and history</a></details><details open><summary>Developers</summary><a href="source-dev.html">Run from source</a><a href="request.html">Follow a request</a><a href="plugin.html">Build your first plugin</a><a href="adapter.html">Use the Harness Adapter</a><a href="file-layout.html">Project file layout</a><a href="contribute.html">Contribute a change</a></details><details><summary>Reference</summary><a href="runtimes.html">Runtime support</a><a href="config.html">Configuration and data</a><a href="sdk.html">SDKs and protocols</a></details><details><summary>Troubleshooting</summary><a href="no-reply.html">My assistant does not reply</a><a href="no-event.html">A goal did not react</a><a href="startup.html">The service will not start</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">Get started</p><h1>Install on macOS</h1><div class="prose"><p>Open the desktop app, set up your assistant, and get a reply on your own Mac.</p>
-<h2 id="check-the-package">Check the package</h2>
-<p>The desktop installer supports Apple silicon and macOS 14 or later. Check <strong>About This Mac</strong> for both the chip and macOS version. Open <a href="https://github.com/hi-harness/hi-harness/releases">GitHub Releases</a> to find the macOS installer. Verify the DMG against the SHA-256 checksum for the same release. If you are working from a checkout, follow <a href="source-dev.html">Run from source</a>.</p>
-<h2 id="open-the-app">Open the app</h2>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="Documentation"><div class="side-inner"><a href="index.html">Overview</a><details open><summary>Get started</summary><a href="install.html" aria-current="page">Download and install</a><a href="runtime-model.html">Choose a runtime and model</a><a href="first-goal.html">Track your first goal</a></details><details open><summary>User guides</summary><a href="multi-device.html">Connect devices with Direct or Relay Hub</a><a href="goals.html">Manage goals and tasks</a><a href="schedules.html">Schedule a check-in</a><a href="sources.html">Connect a message source</a><a href="approvals.html">Approvals and permissions</a><a href="memory.html">Memory and history</a></details><details open><summary>Developers</summary><a href="source-dev.html">Run from source</a><a href="request.html">Follow a request</a><a href="plugin.html">Build your first plugin</a><a href="adapter.html">Use the Harness Adapter</a><a href="file-layout.html">Project file layout</a><a href="contribute.html">Contribute a change</a></details><details><summary>Reference</summary><a href="runtimes.html">Runtime support</a><a href="config.html">Configuration and data</a><a href="sdk.html">SDKs and protocols</a></details><details><summary>Troubleshooting</summary><a href="no-reply.html">My assistant does not reply</a><a href="no-event.html">A goal did not react</a><a href="startup.html">The service will not start</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">Get started</p><h1>Download and install</h1><div class="prose"><p>Start on a <a href="#macos">Mac</a> or a <a href="#windows">Windows test computer</a>. The desktop installer includes the service that runs your assistant. If you can already chat on your computer, <a href="multi-device.html">connect a phone or browser</a>.</p>
+<h2 id="macos">macOS</h2>
+<p>Open <strong>About This Mac</strong> from the Apple menu. Check that your Mac has Apple silicon and runs macOS 14 or later.</p>
 <ol>
-<li>Open the DMG and drag the application into <strong>Applications</strong>.</li>
-<li>Eject the disk image and launch <strong>hi harness</strong> from Applications.</li>
-<li>Choose <strong>Create account</strong> on first use or <strong>Sign in</strong> for an existing email account. Complete the assistant setup.</li>
+<li>Download the <a href="https://github.com/hi-harness/hi-harness/releases/latest/download/hi-harness-macos-arm64.dmg">signed and notarized DMG</a> and <a href="#check-the-download">check the download</a>.</li>
+<li>Open the DMG and drag <strong>hi harness</strong> into <strong>Applications</strong>.</li>
+<li>Eject the disk image, open <strong>hi harness</strong> from Applications, and <a href="#get-a-first-reply">start a chat</a>.</li>
 </ol>
-<p><img src="assets/install/example.png" alt="The desktop account screen with Create account and Sign in tabs."></p>
-<p><em>Choose the tab for your account before entering your email. This example shows the registration tab.</em></p>
+<h2 id="windows">Windows</h2>
+<p><strong>Windows 11 x64 test devices only.</strong> This build uses the self-signed <code>HH Desktop Local Test</code> certificate.</p>
+<ol>
+<li>Download the <a href="https://github.com/hi-harness/hi-harness/releases/latest/download/hi-harness-windows-x64-TEST.exe">test EXE</a>, <a href="#check-the-download">check the download</a>, and run it.</li>
+<li>If Setup asks for administrator approval, review the certificate prompt. Approving adds the certificate to <strong>Trusted People</strong> for all users on this computer. Other packages signed with it will also be trusted. Cancel if you cannot accept that change.</li>
+<li>Open <strong>hi harness</strong> when installation finishes.</li>
+</ol>
 <h2 id="get-a-first-reply">Get a first reply</h2>
-<p>In settings, <a href="runtime-model.html">choose a runtime and model</a>. Send a simple question such as “What can you help me track?” in the main chat. A reply confirms that the selected runtime can reach a model. You can <a href="first-goal.html">track your first goal</a> before connecting an inbox or granting notification access.</p>
-<h2 id="update-an-installation">Update an installation</h2>
-<p>Verify the replacement DMG against the checksum supplied for that release. For example, run <code>shasum -a 256</code> followed by the path to the DMG. Quit the running app, replace it in Applications, then reopen it. The default build uses manual updates and retains the user data directory.</p>
-</div><nav class="pager" aria-label="Adjacent pages"><a href="index.html"><small>Previous</small>Overview</a><a href="runtime-model.html"><small>Next</small>Choose a runtime and model</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#check-the-package">Check the package</a><a href="#open-the-app">Open the app</a><a href="#get-a-first-reply">Get a first reply</a><a href="#update-an-installation">Update an installation</a></nav></aside></main></div>
+<p>When hi harness asks what to call you, enter a nickname and click <strong>Next</strong> to try it on this computer. To continue on a phone or browser, choose <strong>Sign in or register with email</strong>.</p>
+<p><img src="assets/install/example.png" alt="First launch shows nickname and tone settings, with the email sign-in option above Next."></p>
+<ol>
+<li>Choose an agent marked <strong>Ready</strong> or <strong>Signed in</strong> and click <strong>Next</strong>. If none are ready, follow the sign-in prompt or <a href="runtime-model.html">set up a runtime and model</a>.</li>
+<li>You can skip <strong>Permissions and connections</strong> for your first chat. In <strong>Model setup</strong>, select a <strong>Main Chat model</strong> and click <strong>Finish setup</strong>.</li>
+<li>In <strong>Main Chat</strong>, ask “What can you help me track?” Once you get a reply, <a href="first-goal.html">try tracking a goal</a>. If you <a href="no-reply.html">get no reply</a>, check that the model is available.</li>
+</ol>
+<h2 id="android">Android</h2>
+<p>The app runs on ARM64 or ARMv7 devices with Android 7.0 or later.</p>
+<ol>
+<li><a href="https://github.com/hi-harness/hi-harness/releases/latest/download/hi-harness-android.apk">Download the Android APK</a> and <a href="#check-the-download">check the download</a>.</li>
+<li>Open the APK on your phone. If prompted, allow the app opening the file to install it. Turn that permission off again afterward.</li>
+<li><a href="multi-device.html">Generate a pairing code</a> on your computer. Open hi harness on your phone, tap <strong>Scan to sign in</strong>, and scan the code on the computer.</li>
+</ol>
+<p><img src="assets/install/android-en.png" alt="Android sign-in options include Scan to sign in, Photos, and Paste link."></p>
+<h2 id="ios">iOS</h2>
+<p>There’s no public TestFlight invitation for iOS. A Relay Hub invitation only grants access to the relay service.</p>
+<h2 id="web">Web</h2>
+<p>Open <a href="https://web.hi-harness.com/">hi harness Web</a> and <a href="multi-device.html#web">pair your browser</a> with your computer. There’s nothing to install.</p>
+<p>To run your assistant on another computer, you can <a href="source-dev.html#build-and-start-the-runtime-service">set up the Runtime Service separately</a>.</p>
+<h2 id="check-the-download">Check the download</h2>
+<p>Find the installer filename in <a href="https://github.com/hi-harness/hi-harness/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>. For older versions, use the file attached to that release.</p>
+<ul>
+<li><strong>Mac</strong> — Open Terminal, type <code>shasum -a 256</code> followed by a space, drag the file into the window, and press Return.</li>
+<li><strong>Windows</strong> — Open PowerShell, type <code>Get-FileHash -Algorithm SHA256</code> followed by a space and the file path in quotes, then press Enter.</li>
+<li><strong>Android</strong> — You can check the APK on a Mac or Windows computer before transferring it to your phone.</li>
+</ul>
+<p>Open the installer only if the SHA-256 value matches the one next to its filename. You can ignore differences in letter case.</p>
+</div><nav class="pager" aria-label="Adjacent pages"><a href="index.html"><small>Previous</small>Overview</a><a href="runtime-model.html"><small>Next</small>Choose a runtime and model</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#macos">macOS</a><a href="#windows">Windows</a><a href="#get-a-first-reply">Get a first reply</a><a href="#android">Android</a><a href="#ios">iOS</a><a href="#web">Web</a><a href="#check-the-download">Check the download</a></nav></aside></main></div>
     <dialog aria-label="Find a documentation page">
       <div class="search-head">
         <svg aria-hidden="true" class="" viewBox="0 0 24 24">
