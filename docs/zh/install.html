@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>在 macOS 上安装 | hi harness 文档</title>
+    <title>下载和安装 | hi harness 文档</title>
     <script src="../controls.js"></script>
     <link rel="alternate" hreflang="en" href="../install.html" />
     <link rel="alternate" hreflang="zh-CN" href="../zh/install.html" />
@@ -48,22 +48,51 @@
     </details></div>
       </div>
     </header>
-    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html" aria-current="page">在 macOS 上安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">入门</p><h1>在 macOS 上安装</h1><div class="prose"><p>安装桌面应用，设置助手，再发一条消息，确认它能在你的 Mac 上回复。</p>
-<h2 id="check-the-package">检查安装包</h2>
-<p>桌面安装包支持 Apple 芯片和 macOS 14 或更高版本。在「关于本机」确认芯片和系统版本。前往 <a href="https://github.com/hi-harness/hi-harness/releases">GitHub Releases</a> 查找 macOS 安装包，用同一版本的 SHA-256 校验值核对 DMG。如果你使用的是源码，请参阅<a href="source-dev.html">从源码运行</a>。</p>
-<h2 id="open-the-app">打开应用</h2>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html" aria-current="page">下载和安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="multi-device.html">多端连接：Direct 和 Relay Hub</a><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">入门</p><h1>下载和安装</h1><div class="prose"><p>先在 <a href="#macos">Mac</a> 或 <a href="#windows">Windows 测试电脑</a>上安装小嗨（hi harness）。桌面版自带运行服务。电脑上已经能聊天了？可以直接<a href="multi-device.html">连接手机或浏览器</a>。</p>
+<h2 id="macos">macOS</h2>
+<p>点苹果菜单里的「关于本机」，确认是 Apple 芯片，系统为 macOS 14 或更高版本。</p>
 <ol>
-<li>打开 DMG，将应用拖入「应用程序」。</li>
-<li>推出磁盘映像，从「应用程序」启动 <strong>hi harness</strong>。</li>
-<li>首次使用时选择 <strong>Create account</strong> 创建账户。已有账户可选择 <strong>Sign in</strong>，登录后完成助手设置。</li>
+<li>下载<a href="https://github.com/hi-harness/hi-harness/releases/latest/download/hi-harness-macos-arm64.dmg">已签名并公证的 DMG</a>，<a href="#check-the-download">核对安装包</a>。</li>
+<li>打开 DMG，把 <strong>hi harness</strong> 拖到「应用程序」文件夹。</li>
+<li>推出磁盘映像，从「应用程序」打开 <strong>hi harness</strong>，按下方步骤<a href="#get-a-first-reply">开始聊天</a>。</li>
 </ol>
-<p><img src="../assets/install/example.png" alt="桌面账户页面提供创建账户和登录两个选项。"></p>
-<p><em>示例选中了注册标签。已有账户可以先切换标签，再填写邮箱。</em></p>
+<h2 id="windows">Windows</h2>
+<p><strong>仅限 Windows 11 x64 测试设备。</strong> 测试版使用自签名证书 <code>HH Desktop Local Test</code>。</p>
+<ol>
+<li>下载<a href="https://github.com/hi-harness/hi-harness/releases/latest/download/hi-harness-windows-x64-TEST.exe">测试版 EXE</a>，<a href="#check-the-download">核对安装包</a>后运行。</li>
+<li>如果安装程序请求管理员权限，请先看清证书提示。批准后，证书会加入本机所有用户的「受信任的人」证书库，其他用它签名的软件包也会受信任。无法接受这项变更时，请取消安装。</li>
+<li>安装完成后打开 <strong>hi harness</strong>。</li>
+</ol>
 <h2 id="get-a-first-reply">收到第一条回复</h2>
-<p>在设置中<a href="runtime-model.html">选择运行时和模型</a>，然后在主聊天里问「你能帮我跟进哪些事？」。收到回复说明当前运行时能访问模型。你可以先<a href="first-goal.html">跟进第一个目标</a>，稍后再连接消息来源或授权通知。</p>
-<h2 id="update-an-installation">更新已安装的应用</h2>
-<p>运行 <code>shasum -a 256</code>，后接 DMG 路径，将结果与发行方提供的校验值逐字核对。退出应用，替换「应用程序」中的旧版本，然后重新打开。默认手动更新，用户数据目录会保留。</p>
-</div><nav class="pager" aria-label="相邻文章"><a href="index.html"><small>上一篇</small>概览</a><a href="runtime-model.html"><small>下一篇</small>选择运行时和模型</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#check-the-package">检查安装包</a><a href="#open-the-app">打开应用</a><a href="#get-a-first-reply">收到第一条回复</a><a href="#update-an-installation">更新已安装的应用</a></nav></aside></main></div>
+<p>第一次打开时，小嗨会问怎么称呼你。只在电脑上试用，填好昵称就能点 <strong>下一步</strong>。想用手机或浏览器接着聊，点 <strong>使用邮箱登录或注册</strong>。</p>
+<p><img src="../assets/install/example-zh.png" alt="小嗨首次启动时的昵称和语气设置。邮箱登录入口在「下一步」上方。"></p>
+<ol>
+<li>选一个显示 <strong>已就绪</strong> 或 <strong>已登录</strong> 的 Agent，点 <strong>下一步</strong>。如果还没有可用的助手，先按提示登录或<a href="runtime-model.html">配置运行时和模型</a>。</li>
+<li>只想先聊几句，可以跳过 <strong>权限与连接器</strong>。在 <strong>模型配置</strong> 中选好 <strong>主聊模型</strong>，点 <strong>保存并进入</strong>。</li>
+<li>打开 <strong>主聊</strong>，发一句「你能帮我跟进哪些事？」。收到回复后，可以<a href="first-goal.html">试着跟进一个目标</a>。如果<a href="no-reply.html">没有回复</a>，先检查模型是否可用。</li>
+</ol>
+<h2 id="android">Android</h2>
+<p>支持 Android 7.0 及以上的 ARM64 和 ARMv7 设备。</p>
+<ol>
+<li><a href="https://github.com/hi-harness/hi-harness/releases/latest/download/hi-harness-android.apk">下载 Android 安装包（APK）</a>，并<a href="#check-the-download">核对安装包</a>。</li>
+<li>在手机上打开 APK。如果系统提示，只给打开文件的应用临时安装权限，装好后关闭这项权限。</li>
+<li>在电脑上<a href="multi-device.html">生成配对码</a>。打开手机上的小嗨，点 <strong>扫码登录</strong>，对准电脑上的二维码。</li>
+</ol>
+<p><img src="../assets/install/android-zh.png" alt="Android 登录页提供扫码登录、从相册识别和粘贴配对链接三种方式。"></p>
+<h2 id="ios">iOS</h2>
+<p>目前没有公开的 TestFlight 邀请。Relay Hub 邀请仅用于开通中继服务，不能用来安装 iOS 应用。</p>
+<h2 id="web">Web</h2>
+<p>用浏览器打开<a href="https://web.hi-harness.com/">小嗨网页版</a>，按<a href="multi-device.html#web">浏览器配对步骤</a>连接电脑。无需安装。</p>
+<p>如果你还想把小嗨运行在另一台电脑上，可以<a href="source-dev.html#build-and-start-the-runtime-service">单独部署运行服务</a>。</p>
+<h2 id="check-the-download">核对安装包</h2>
+<p>打开同一版本的 <a href="https://github.com/hi-harness/hi-harness/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>，找到对应的文件名。旧版本请用该版发行页附带的校验文件。</p>
+<ul>
+<li><strong>Mac</strong> 打开「终端」，输入 <code>shasum -a 256</code> 和一个空格，把文件拖进窗口，按回车。</li>
+<li><strong>Windows</strong> 打开 PowerShell，输入 <code>Get-FileHash -Algorithm SHA256</code> 和一个空格，再输入带引号的文件路径，按回车。</li>
+<li><strong>Android</strong> 可以先在电脑上用上述方法核对 APK，再传到手机。</li>
+</ul>
+<p>核对 SHA-256 值时可以忽略字母大小写。如果结果和文件名旁的值不符，请勿打开安装包。</p>
+</div><nav class="pager" aria-label="相邻文章"><a href="index.html"><small>上一篇</small>概览</a><a href="runtime-model.html"><small>下一篇</small>选择运行时和模型</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#macos">macOS</a><a href="#windows">Windows</a><a href="#get-a-first-reply">收到第一条回复</a><a href="#android">Android</a><a href="#ios">iOS</a><a href="#web">Web</a><a href="#check-the-download">核对安装包</a></nav></aside></main></div>
     <dialog aria-label="查找文档页面">
       <div class="search-head">
         <svg aria-hidden="true" class="" viewBox="0 0 24 24">

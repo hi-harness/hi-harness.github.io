@@ -48,7 +48,8 @@
     </details></div>
       </div>
     </header>
-    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">在 macOS 上安装</a><a href="runtime-model.html" aria-current="page">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">入门</p><h1>选择运行时和模型</h1><div class="prose"><p>运行时负责执行助手及其工具，模型负责生成回复。要完成一次对话，两者都需要可用。</p>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">下载和安装</a><a href="runtime-model.html" aria-current="page">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="multi-device.html">多端连接：Direct 和 Relay Hub</a><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">入门</p><h1>选择运行时和模型</h1><div class="prose"><p>在<strong>设置 → Runtime</strong>中，当前运行时单独列在顶部，其余运行时按「可直接使用」和「待设置或不可用」分组。打开任意运行时条目可查看连接状态和对应设置。</p>
+<p>运行时负责执行助手及其工具，模型负责生成回复。要完成一次对话，两者都需要可用。</p>
 <h2 id="pick-a-starting-point">根据现有环境选择</h2>
 <table>
 <thead>
@@ -69,29 +70,52 @@
 <td>已配置的模型出现在选项中。</td>
 </tr>
 <tr>
-<td>已部署 OpenClaw 或 OpenCode</td>
-<td>先配置对应运行时的连接，再在对话中选择。</td>
-<td>目标运行时显示可用。</td>
+<td>已部署 OpenClaw</td>
+<td>先连接 OpenClaw，再在对话中选择。</td>
+<td>OpenClaw 显示可用。</td>
+</tr>
+<tr>
+<td>已安装 OpenCode</td>
+<td>在 OpenCode 一行点击<strong>设为 Runtime</strong>。</td>
+<td>该行显示<strong>当前 Runtime</strong>。</td>
 </tr>
 </tbody></table>
 <p>如果托管的 Codex CLI 下载中断，请重启 Runtime，然后在执行器设置中打开 Codex 并重新下载。Runtime 会在服务主机上清理遗留的下载文件，其他正在运行的安装进程可以继续下载。</p>
+<p>在聊天中输入 <code>@</code> 可以浏览并引用会话。如果找不到 Codex CLI 或读取会话的执行器未能启动，请在 Codex 分组中选择 <strong>打开执行器设置</strong> 检查安装。处理后重新打开菜单即可重试。</p>
+<p>在<strong>设置 → Runtime</strong> 中，点击 OpenCode 右侧的<strong>设为 Runtime</strong>，hi harness 会先确认连接可用再切换。打开详情可以查看版本。若 Runtime 主机上有多个版本，hi harness 会按该服务的 <code>PATH</code> 顺序优先使用第一个可用的 <code>opencode</code>，然后才尝试 <code>opencode2</code> 和托管安装。OpenCode 1.x 通过 HTTP 连接，2.x 通过 ACP 连接。</p>
+<p>如果主机上没有可用的 OpenCode，点击<strong>安装</strong>即可安装最新的 2.x 稳定版，随后点击<strong>设为 Runtime</strong>。安装会保留已有版本。</p>
+<p>在单用户本地桌面环境中，OpenCode 默认复用运行 Runtime 服务的系统用户已有的登录和配置。多人共享或对外开放的服务仍按账号和助手隔离 OpenCode 数据。显式指定的 OpenCode 主目录仍然生效。使用 OpenCode 2.x 时，如需登录，管理员可在 <strong>OpenCode 登录</strong> 中复制命令，在 Runtime 主机的终端执行后点击<strong>刷新登录状态</strong>。</p>
+<p>模型选择器按模型显示可用的推理档位。主聊和旁聊可通过<strong>更多会话</strong>引用 OpenCode 历史正文，也可从历史旁聊入口继续原生会话。</p>
+<p>在当前 OpenCode 2.x 会话内切换模型时，hi harness 会在 OpenCode 确认切换成功后保存选择。如果 OpenCode 拒绝切换，原来的选择会保留。若当前回合仍在运行，请等回合结束后再试。</p>
+<p>OpenCode 2.x 先加载最近的历史消息，向前翻页时再读取更早的内容。引用在 hi harness 里的聊天时，引用内容来自聊天窗口中实际显示的消息。如果你在 OpenCode 终端开始聊天，后来在 hi harness 继续，引用内容会合并终端历史和 hi harness 保存的后续消息。引用会保留用户输入的正文，包括原文里的 XML 标签。</p>
+<p>模型消耗将缓存读取和写入计入输入 Token，将推理计入输出 Token。OpenCode 上报缓存读取量时，报表会显示对应的缓存命中率。</p>
 <h2 id="add-a-custom-model">添加自定义模型</h2>
 <p>打开模型设置，选择 <strong>Add model</strong>。填写服务的基础 URL、协议和准确的模型标识符，按提供方要求填写凭据，再取一个容易辨认的显示名称。示例的显示名称为 <strong>Release assistant</strong>，模型标识符为 <strong>release-assistant</strong>。图中服务地址仅供示意。</p>
 <p><img src="../assets/model/example.png" alt="自定义模型列表显示 Release assistant、模型标识符、Chat Completions 协议和服务地址。"></p>
 <p><em>保存后先核对这一行的标识符与协议。实际连通性要通过对话验证。</em></p>
 <h2 id="verify-the-selection">验证选择</h2>
-<p>使用 Antigravity 或 Claude Code 时，模型设置列出 Runtime Service 主机上已连接的 CLI 返回的模型。聊天选模时，Antigravity 的可用推理档位平铺在模型旁，执行时保留 CLI 返回的原始模型 ID。Claude Code 默认保留你在本机配置的权限设置，也可以在会话中显式切换权限模式。</p>
+<p>在<strong>设置 → Runtime → Antigravity</strong> 中，可以沿用 CLI 已有的登录，也可以填写 Gemini API Key 并点击<strong>验证并保存</strong>。运行服务会查询模型目录，验证过程不会发送聊天消息。验证失败时继续使用原密钥。</p>
+<p>如果 Antigravity 或 Gemini CLI 已保存的密钥无法读取，运行服务会保留原文件，沿用该 CLI 原有的登录方式。管理员可在对应的设置页点击<strong>重置密钥</strong>，清除无法读取的密钥后重新配置。</p>
+<p>聊天选模时，Antigravity 保留 CLI 返回的推理档位和执行用的原始模型 ID。有密钥时，hi harness 会在临时会话中检查 Gemini API 返回的聊天模型，只补充当前 CLI 接受的模型。如果某页加载失败，列表会保留 CLI 返回的模型和已加载的模型，下次刷新时重试。</p>
+<p>Claude Code 的模型列表来自运行服务主机上的 CLI。默认沿用本机权限设置，也可以在会话中显式切换权限模式。</p>
 <p>如果模型设置提示助手暂不可用，可以在设置中检查连接或选择其他助手。关闭设置后，这条提示会从聊天界面消失。</p>
 <p>为当前对话选好模型，在主聊天中发送「请只回复：就绪」。收到回复后，可以<a href="first-goal.html">跟进第一个目标</a>。如果一直没有回复，先看<a href="no-reply.html">助手没有回复</a>。</p>
 <p>在 OpenCode 1.x 旁聊中选择其他可用模型后，下一条消息会使用新模型。旁聊沿用原生会话和已有消息，重启 Runtime Service 后也能接着聊。</p>
 <p>使用 Pi 新建旁聊前，请在<strong>设置 → Runtime → Pi</strong> 中添加一个可用的模型。模型可用后，新建会话时即可选择 Pi。</p>
 <p>新旁聊先用第一条消息的开头作为临时标题。消息保存后，发起旁聊的执行器会在后台尝试一次，按提问所用的语言生成短标题。即使首轮还在等你审批，标题也可以先显示。</p>
-<p>在<strong>设置 → 模型设置 → 旁聊标题模型</strong>中，你可以选择轻量模型。保留默认选项会沿用旁聊首轮的模型。如果发起旁聊的执行器无法使用所选模型，或生成失败，旁聊会保留临时标题。默认发行版中的 Codex 和 Pi 支持后台生成标题，DeepSeek Harness（DSH）、Antigravity、Claude Code 和 OpenCode 会保留临时标题。你随时可以手动改名，自动生成的标题不会覆盖你设置的名字。</p>
+<p>在<strong>设置 → 模型设置 → 旁聊标题模型</strong>中，你可以选择轻量模型。保留默认选项会沿用旁聊首轮的模型。如果发起旁聊的执行器无法使用所选模型，或生成失败，旁聊会保留临时标题。默认发行版中的 Codex、Pi 和 OpenCode 2.x 支持后台生成标题，DeepSeek Harness（DSH）、Antigravity、Claude Code 和 OpenCode 1.x 会保留临时标题。你随时可以手动改名，自动生成的标题不会覆盖你设置的名字。</p>
 <h2 id="antigravity-permissions">Antigravity 权限</h2>
-<p>Antigravity 会话可在聊天权限菜单选择<strong>请求批准</strong>或<strong>完全访问权限</strong>。默认请求批准，运行时提交的审批请求由用户决定；HH 管理的工具仍遵守自身授权检查。完全访问会自动允许支持单次批准的原生请求，实际文件和网络访问范围由运行环境决定。显式要求审批的后台上下文仍保留限制。</p>
+<p>保存或清除密钥后，Antigravity 会继续使用已有旁聊和主机设置。主机上的 CLI 负责执行 <code>~/.gemini/antigravity-cli/settings.json</code> 中的权限规则。1.5.26 版可能会在 ACP 会话中忽略禁止规则。如果依赖这些规则，请使用较新的 CLI。通过 hi harness 新安装的版本为 1.5.31。</p>
+<p>在聊天权限菜单中选择审批方式。</p>
+<ul>
+<li><strong>请求批准</strong>是默认选项。运行时提交的审批请求由你决定。</li>
+<li><strong>自动批准编辑</strong>允许 Antigravity 自动编辑工作区内的文件。执行命令等其他操作仍按原有规则审批。</li>
+<li><strong>完全访问权限</strong>需再次确认。即使 CLI 没有提供 Auto 模式，hi harness 也会自动允许支持单次批准的原生请求。</li>
+</ul>
+<p>实际文件和网络访问范围由运行环境决定。hi harness 工具保留各自的授权检查，明确要求审批的后台任务仍需批准。</p>
 <h2 id="check-background-usage">查看后台用量</h2>
 <p>打开「设置 → 模型消耗 → 后台额度」，查看本周期用量、额度和下次重置时间。点击刷新可立即更新，展开「查看用量构成」可核对剩余 Token 和各来源的用量。修改每日额度或每日重置时间后，点击「保存预算」。后台节省提示切换后立即保存。额度用于限制本机同账号下各助理的后台自动工作。</p>
-</div><nav class="pager" aria-label="相邻文章"><a href="install.html"><small>上一篇</small>在 macOS 上安装</a><a href="first-goal.html"><small>下一篇</small>跟进第一个目标</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#pick-a-starting-point">根据现有环境选择</a><a href="#add-a-custom-model">添加自定义模型</a><a href="#verify-the-selection">验证选择</a><a href="#antigravity-permissions">Antigravity 权限</a><a href="#check-background-usage">查看后台用量</a></nav></aside></main></div>
+</div><nav class="pager" aria-label="相邻文章"><a href="install.html"><small>上一篇</small>下载和安装</a><a href="first-goal.html"><small>下一篇</small>跟进第一个目标</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#pick-a-starting-point">根据现有环境选择</a><a href="#add-a-custom-model">添加自定义模型</a><a href="#verify-the-selection">验证选择</a><a href="#antigravity-permissions">Antigravity 权限</a><a href="#check-background-usage">查看后台用量</a></nav></aside></main></div>
     <dialog aria-label="查找文档页面">
       <div class="search-head">
         <svg aria-hidden="true" class="" viewBox="0 0 24 24">

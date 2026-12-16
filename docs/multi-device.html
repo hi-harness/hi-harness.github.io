@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connect devices with Direct or Relay Hub | hi harness docs</title>
+    <script src="controls.js"></script>
+    <link rel="alternate" hreflang="en" href="multi-device.html" />
+    <link rel="alternate" hreflang="zh-CN" href="zh/multi-device.html" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="docs.css" />
+    <link rel="stylesheet" href="controls.css" />
+    <script src="docs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="header-in">
+        <button
+          class="menu-btn"
+          aria-label="Menu"
+          data-open-label="Menu"
+          data-close-label="Close"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18" /></svg
+          ><span>Menu</span></button
+        ><a class="brand" href="/" aria-label="hi harness home"
+          ><img src="brand.png" alt="" />hi harness</a
+        ><a class="site-name" href="index.html">Documentation</a
+        ><button class="search-btn" aria-label="Find a page">
+          <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 5 5" /></svg
+          ><span>Find a page</span><kbd>/</kbd>
+        </button>
+        <div class="site-controls">
+    <button type="button" class="theme-control" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.2a8.8 8.8 0 0 1-9.7-10A9.2 9.2 0 1 0 20.5 13.2Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <details class="language-control"><summary aria-label="Select language" title="Select language">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span>EN</span></summary>
+      <div><a lang="en" hreflang="en" href="multi-device.html" aria-current="true">English</a><a lang="zh-CN" hreflang="zh-CN" href="zh/multi-device.html">简体中文</a></div>
+    </details></div>
+      </div>
+    </header>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="Documentation"><div class="side-inner"><a href="index.html">Overview</a><details open><summary>Get started</summary><a href="install.html">Download and install</a><a href="runtime-model.html">Choose a runtime and model</a><a href="first-goal.html">Track your first goal</a></details><details open><summary>User guides</summary><a href="multi-device.html" aria-current="page">Connect devices with Direct or Relay Hub</a><a href="goals.html">Manage goals and tasks</a><a href="schedules.html">Schedule a check-in</a><a href="sources.html">Connect a message source</a><a href="approvals.html">Approvals and permissions</a><a href="memory.html">Memory and history</a></details><details open><summary>Developers</summary><a href="source-dev.html">Run from source</a><a href="request.html">Follow a request</a><a href="plugin.html">Build your first plugin</a><a href="adapter.html">Use the Harness Adapter</a><a href="file-layout.html">Project file layout</a><a href="contribute.html">Contribute a change</a></details><details><summary>Reference</summary><a href="runtimes.html">Runtime support</a><a href="config.html">Configuration and data</a><a href="sdk.html">SDKs and protocols</a></details><details><summary>Troubleshooting</summary><a href="no-reply.html">My assistant does not reply</a><a href="no-event.html">A goal did not react</a><a href="startup.html">The service will not start</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">User guides</p><h1>Connect devices with Direct or Relay Hub</h1><div class="prose"><p>Choose <a href="#direct">Direct</a> if your phone or <a href="#web">browser</a> can reach the computer running hi harness. If your network has no direct route to that computer, choose <a href="#relay-hub">Relay Hub</a>.</p>
+<p><img src="assets/multi-device/routes-en.svg" alt="Direct connects to your computer at a local or public address. Relay Hub forwards encrypted messages between devices."></p>
+<p>Your computer still runs the assistant. Keep it awake and online with hi harness running.</p>
+<p>On your computer, open <strong>Settings → Multi-device</strong>. If you started with just a nickname, click <strong>Sign in or create account</strong>. To keep your chats, select <strong>Move guest data on this device to this email account</strong> if that email has no data on this computer yet.</p>
+<h2 id="direct">Direct</h2>
+<p>On your computer, turn on <strong>Encrypted Direct</strong> and wait for <strong>Listening</strong>. Choose an address your phone can reach. The devices don’t have to share a Wi-Fi network.</p>
+<ul>
+<li><strong>Local network</strong> — Leave the public URL blank and choose your computer’s local address under <strong>Pairing address</strong>.</li>
+<li><strong>Public HTTPS address</strong> — If your Runtime already has one, Direct also works over mobile data. Expand <strong>Public URL, port and certificate</strong>, enter the public URL, check that the certificate matches, and click <strong>Save Direct settings</strong>. Select that URL under <strong>Pairing address</strong>.</li>
+</ul>
+<p>Click <strong>Show QR code</strong>. Open hi harness on your phone, tap <strong>Scan to sign in</strong>, and scan the Direct code. Open <strong>Main chat</strong> to see your conversation. If you change the address, generate and scan a new code.</p>
+<p><img src="assets/multi-device/direct-en.png" alt="Encrypted Direct shows a local pairing address, with public URL and certificate settings below."></p>
+<p><em>On Android, the pairing code is usually all you need. The QR code under Install self-signed root certificate only downloads a certificate.</em></p>
+<h2 id="relay-hub">Relay Hub</h2>
+<p>If your home computer only has a local address, the Hub can forward encrypted messages while you’re away. You can leave your router settings as they are.</p>
+<ol>
+<li><a href="https://apply.hi-harness.com/">Request official Hub access</a> with your email address. An administrator will send you a <strong>Host Token</strong> if approved. Skip this step if you already have one.</li>
+<li>Under <strong>Hub relay</strong> on your computer, expand <strong>Hub URL and Host Token</strong>. Enter <code>https://hub.hi-harness.com</code> for the official Hub and paste the full token. For a <a href="https://github.com/hi-harness/hi-harness/blob/main/apps/hub/README.md">self-hosted Hub</a>, use the URL and token from its operator.</li>
+<li>Click <strong>Save Hub settings</strong> and turn on <strong>Encrypted Hub relay</strong>. Wait for <strong>Connected</strong>, then click <strong>Show QR code</strong> on that row.</li>
+<li>On your phone, tap <strong>Scan to sign in</strong> and scan the Hub code. To check that it works away from home, switch to mobile data and open Main chat.</li>
+</ol>
+<p><img src="assets/multi-device/hub-en.png" alt="The expanded Hub relay settings show the Hub URL field above the Host Token field."></p>
+<p><em>Enter the Host Token only on your computer. Keep the token, pairing codes, and pairing links private.</em></p>
+<h2 id="web">Web</h2>
+<p>Open <a href="https://web.hi-harness.com/">hi harness Web</a>. Check that the address is <code>https://web.hi-harness.com/</code> before pairing.</p>
+<ol>
+<li>On your computer, follow the <a href="#direct">Direct</a> or <a href="#relay-hub">Relay Hub</a> steps to generate a fresh pairing code for this browser.</li>
+<li>Click <strong>Copy pairing link</strong>, paste it into <strong>Pairing link</strong> on the Web page, and click <strong>Pair &amp; Connect</strong>. You can also choose <strong>Scan QR code</strong>, allow camera access, and scan the code.</li>
+</ol>
+<p><img src="assets/multi-device/web-en.png" alt="The Web client shows Scan QR code, a Pairing link field, and Pair &amp; Connect."></p>
+<h2 id="connection-help">Connection help</h2>
+<ul>
+<li><strong>Can’t scan?</strong> Click <strong>Copy pairing link</strong> on your computer and tap <strong>Paste link</strong> on your phone. Each code works once. Generating a new one invalidates the previous code.</li>
+<li><strong>Disconnected after switching networks?</strong> Your saved address may be unreachable. Pair again with a reachable public address or use Hub. If you’ve already paired with Hub, tap <strong>Switch to Hub</strong> when Direct fails.</li>
+<li><strong>Hub keeps reconnecting?</strong> Check the URL and token. Leave off <code>/admin</code> and re-enter the token after changing the URL.</li>
+<li><strong>Direct works on your phone but fails in a browser?</strong> Ask the administrator to check that the browser trusts the certificate and add <code>https://web.hi-harness.com</code> to <code>gateway.allowedOrigins</code>.</li>
+<li><strong>Lost a phone or stopped using a browser?</strong> On your computer, open <strong>Settings → Multi-device → Authorized devices</strong>. Click <strong>Revoke</strong> and confirm for each entry belonging to that device.</li>
+</ul>
+<h2 id="advanced-settings">Advanced settings</h2>
+<p>For <a href="source-dev.html#pair-a-device-with-direct-or-hub">public Direct access</a>, expose only the Direct port. Never forward the management port. If an iPhone reports an untrusted certificate, <a href="source-dev.html#trust-an-automatic-direct-certificate-on-iphone">check the fingerprint</a>. Stop if it differs or you cannot verify it.</p>
+</div><nav class="pager" aria-label="Adjacent pages"><a href="first-goal.html"><small>Previous</small>Track your first goal</a><a href="goals.html"><small>Next</small>Manage goals and tasks</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#direct">Direct</a><a href="#relay-hub">Relay Hub</a><a href="#web">Web</a><a href="#connection-help">Connection help</a><a href="#advanced-settings">Advanced settings</a></nav></aside></main></div>
+    <dialog aria-label="Find a documentation page">
+      <div class="search-head">
+        <svg aria-hidden="true" class="" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 5 5" /></svg
+        ><input type="search" placeholder="Find a page by title" aria-label="Find a page by title" /><button>
+          Close
+        </button>
+      </div>
+      <div class="results" data-empty="No pages found. Try a shorter title."></div>
+    </dialog>
+  </body>
+</html>
