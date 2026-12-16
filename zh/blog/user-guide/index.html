@@ -87,7 +87,7 @@
 <p><a href="/assets/blog/user-guide/welcome.webp"><img src="/assets/blog/user-guide/welcome.webp" alt="初始化向导中的助手命名页" loading="lazy" decoding="async" /></a></p>
 <h3>接入你的 Harness</h3>
 <p>如果你的电脑上已经安装并登录了 Codex，hi harness 会自动检测到它。<strong>直接选择 Codex，即可复用已有的登录状态。</strong></p>
-<p>你也可以根据自己的使用习惯接入其他支持的 Harness。</p>
+<p>1.2.0 还支持 Claude Code、OpenCode、OpenClaw、Pi、Antigravity 和 DeepSeek Harness。选你常用的一个就行，具体步骤见<a href="/docs/zh/runtime-model.html">运行时和模型设置指南</a>。</p>
 <p><a href="/assets/blog/user-guide/harness-setup.webp"><img src="/assets/blog/user-guide/harness-setup.webp" alt="初始化向导列出的本地 Harness" loading="lazy" decoding="async" /></a></p>
 <p>接下来的权限、连接器配置可以暂时跳过。在模型配置中保留可用的主聊模型，然后点击「保存并进入」。</p>
 <p>现在，你可以尝试和小嗨聊几句，确认模型能够正常回复。</p>
@@ -244,7 +244,7 @@
 <p>如果某次任务执行失败，也可以展开对应记录查看失败原因。</p>
 <h3>Runtime：助手是否正常运行？</h3>
 <p>如果聊天、定时任务和事件处理都没有正常工作，可以进入「设置 → Runtime」，检查 Harness 的连接状态。</p>
-<p><a href="/assets/blog/user-guide/runtime.webp"><img src="/assets/blog/user-guide/runtime.webp" alt="已连接或可连接的 Runtime 列表" loading="lazy" decoding="async" /></a></p>
+<p><a href="/assets/zh/runtime.webp"><img src="/assets/zh/runtime.webp" alt="1.2.0 的七种 Harness 设置示意图，这里选用 Codex 作为当前 Runtime。" loading="lazy" decoding="async" /></a></p>
 <p>另外需要注意，关闭 hi harness 的窗口后，后台服务仍然可以继续工作。但如果完全退出应用并停止内置 Runtime，或者电脑进入休眠状态，本地任务就无法正常按时执行。</p>
 <p>我们已经支持了runtime service和客户端分别部署，如果希望小嗨持续工作，需要保证 Runtime 所在设备处于可运行状态。</p>
 <hr>
@@ -256,7 +256,7 @@
 <p>官方网站：<a href="https://hi-harness.com/zh/">hi-harness.com</a></p>
 <p>项目仓库：<a href="https://github.com/hi-harness/hi-harness">hi-harness/hi-harness</a></p>
 <hr>
-<p><a href="/assets/blog/user-guide/closing.webp"><img src="/assets/blog/user-guide/closing.webp" alt="小嗨与支持的 Harness" loading="lazy" decoding="async" /></a></p>
+<p><a href="/docs/assets/readme/hero-zh.webp"><img src="/docs/assets/readme/hero-zh.webp" alt="小嗨与七种可选的 Harness，包括 Codex、Claude Code、OpenCode、OpenClaw、Pi、Antigravity 和 DeepSeek Harness。" loading="lazy" decoding="async" /></a></p>
 </div></article></main>
   </body>
 </html>
