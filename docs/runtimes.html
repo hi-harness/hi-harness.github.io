@@ -48,10 +48,10 @@
     </details></div>
       </div>
     </header>
-    <div class="shell"><nav class="sidebar" id="navigation" aria-label="Documentation"><div class="side-inner"><a href="index.html">Overview</a><details open><summary>Get started</summary><a href="install.html">Download and install</a><a href="runtime-model.html">Choose a runtime and model</a><a href="first-goal.html">Track your first goal</a></details><details open><summary>User guides</summary><a href="multi-device.html">Connect devices with Direct or Relay Hub</a><a href="goals.html">Manage goals and tasks</a><a href="schedules.html">Schedule a check-in</a><a href="sources.html">Connect a message source</a><a href="approvals.html">Approvals and permissions</a><a href="memory.html">Memory and history</a></details><details open><summary>Developers</summary><a href="source-dev.html">Run from source</a><a href="request.html">Follow a request</a><a href="plugin.html">Build your first plugin</a><a href="adapter.html">Use the Harness Adapter</a><a href="file-layout.html">Project file layout</a><a href="contribute.html">Contribute a change</a></details><details open><summary>Reference</summary><a href="runtimes.html" aria-current="page">Runtime support</a><a href="config.html">Configuration and data</a><a href="sdk.html">SDKs and protocols</a></details><details><summary>Troubleshooting</summary><a href="no-reply.html">My assistant does not reply</a><a href="no-event.html">A goal did not react</a><a href="startup.html">The service will not start</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">Reference</p><h1>Runtime support</h1><div class="prose"><p>hi harness 1.2.0 supports seven Harnesses. Once configured, any of them can power Main Chat.</p>
-<p><img src="assets/readme/hero-en.webp" alt="Codex, Claude Code, OpenCode, OpenClaw, Pi, Antigravity, and DeepSeek Harness."></p>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="Documentation"><div class="side-inner"><a href="index.html">Overview</a><details open><summary>Get started</summary><a href="install.html">Download and install</a><a href="runtime-model.html">Choose a runtime and model</a><a href="first-goal.html">Track your first goal</a></details><details open><summary>User guides</summary><a href="multi-device.html">Connect devices with Direct or Relay Hub</a><a href="goals.html">Manage goals and tasks</a><a href="schedules.html">Schedule a check-in</a><a href="sources.html">Connect a message source</a><a href="approvals.html">Approvals and permissions</a><a href="memory.html">Memory and history</a></details><details open><summary>Developers</summary><a href="source-dev.html">Run from source</a><a href="request.html">Follow a request</a><a href="plugin.html">Build your first plugin</a><a href="adapter.html">Use the Harness Adapter</a><a href="file-layout.html">Project file layout</a><a href="contribute.html">Contribute a change</a></details><details open><summary>Reference</summary><a href="runtimes.html" aria-current="page">Runtime support</a><a href="config.html">Configuration and data</a><a href="sdk.html">SDKs and protocols</a></details><details><summary>Troubleshooting</summary><a href="no-reply.html">My assistant does not reply</a><a href="no-event.html">A goal did not react</a><a href="startup.html">The service will not start</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">Reference</p><h1>Runtime support</h1><div class="prose"><p>hi harness v1.3.0 includes eight harness drivers. OpenCode 1.x and 2.x share one driver. Choose any of the eight for Main Chat once you’ve set it up.</p>
+<p><img src="assets/readme/hero-en.webp" alt="hi bot and the harnesses you can use for Main Chat."></p>
 <h2 id="desktop-choices">Desktop choices</h2>
-<p>Open <strong>Settings → Runtime</strong>, choose an available runtime and click <strong>Set as runtime</strong>. For first-time setup, <a href="runtime-model.html#pick-a-starting-point">check the installation, sign-in and model</a>.</p>
+<p>Open <strong>Settings → Runtime</strong> and choose a harness from <strong>Main Chat runtime</strong>. You can also open its details and click <strong>Set as main</strong>. For installation, sign-in, and model selection, see <a href="runtime-model.html#pick-a-starting-point">Choose a runtime and model</a>.</p>
 <h2 id="available-actions">Available actions</h2>
 <p>Driver selection makes a runtime available for configuration. Its live capabilities determine whether a particular session supports an action. Inspect them before relying on that action in an integration.</p>
 <h2 id="bundled-drivers">Bundled drivers</h2>
@@ -65,17 +65,17 @@
 </thead>
 <tbody><tr>
 <td>Codex</td>
-<td>An existing Codex installation signed in to the intended account.</td>
+<td>A signed-in Codex CLI on the Runtime host. You can use an existing installation or install it from hi harness.</td>
 <td><code>packages/harness-driver-codex</code></td>
 </tr>
 <tr>
 <td>Claude Code</td>
-<td>The <code>claude</code> CLI with an active sign-in or API credentials.</td>
+<td>An active sign-in or API credentials. The host administrator can install the CLI from hi harness.</td>
 <td><code>packages/harness-driver-claude-code</code></td>
 </tr>
 <tr>
 <td>OpenCode</td>
-<td>A compatible OpenCode 1.x CLI or a configured HTTP endpoint.</td>
+<td>Local OpenCode 2.x over ACP, or OpenCode 1.x over HTTP.</td>
 <td><code>packages/harness-driver-opencode</code></td>
 </tr>
 <tr>
@@ -89,8 +89,8 @@
 <td><code>packages/harness-driver-pi</code></td>
 </tr>
 <tr>
-<td>Antigravity</td>
-<td>The Antigravity CLI (<code>agy</code>) and an authenticated CLI session.</td>
+<td>Google Antigravity CLI</td>
+<td><code>agy</code> with an existing CLI sign-in or a Gemini API key.</td>
 <td><code>packages/harness-driver-antigravity</code></td>
 </tr>
 <tr>
@@ -98,10 +98,15 @@
 <td>The <code>dsh</code> CLI with a model provider and credentials configured.</td>
 <td><code>packages/harness-driver-dsh</code></td>
 </tr>
+<tr>
+<td>Gemini CLI</td>
+<td><code>gemini</code> with an existing CLI sign-in or a Gemini API key.</td>
+<td><code>packages/harness-driver-gemini</code></td>
+</tr>
 </tbody></table>
-<p>See the <a href="https://github.com/hi-harness/hi-harness/blob/v1.2.0/distributions/public/harness.build.json">v1.2.0 driver list</a>. For a custom build, check <code>distributions/public/harness.build.json</code> in your checkout.</p>
+<p>See the <a href="https://github.com/hi-harness/hi-harness/blob/v1.3.0/distributions/public/harness.build.json">v1.3.0 driver list</a>. For a custom build, check <code>distributions/public/harness.build.json</code> in your checkout.</p>
 <h2 id="antigravity-and-gemini-cli-credentials">Antigravity and Gemini CLI credentials</h2>
-<p><strong>Development builds</strong> from <code>main</code> add the Gemini CLI driver (<code>packages/harness-driver-gemini</code>) and support separate saved keys for Antigravity and Gemini CLI. In v1.2.0, Antigravity uses the existing CLI sign-in.</p>
+<p>Antigravity and Gemini CLI can each use their own CLI sign-in or a Gemini API key.</p>
 <p>In <strong>Settings → Runtime</strong>, an administrator can save a separate Gemini API key for each CLI. The Runtime checks the new key against the Gemini model catalog before replacing the previous key. If the check fails, the previous key stays in use. To verify a model response, send a message using that runtime.</p>
 <p>Antigravity verifies keys in a temporary directory. Chats use the host’s permission rules and session history. Verifying or using a key leaves the host’s saved CLI sign-in method unchanged. Gemini CLI uses a separate settings and session directory while its key is active. For a custom catalog endpoint, set <code>GOOGLE_GEMINI_BASE_URL</code> for Antigravity or <code>GEMINI_API_BASE_URL</code> for Gemini CLI.</p>
 <p>Saving, replacing, or clearing a key refreshes new connections for that CLI, including profiles with a custom executable path. Clearing the key restores the original CLI environment and leaves the other CLI unchanged. An existing CLI sign-in can work without a saved key. Settings shows an unverified sign-in when it cannot confirm that login.</p>

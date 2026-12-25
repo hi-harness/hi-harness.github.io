@@ -67,12 +67,12 @@
 <p>第一次打开时，小嗨会问怎么称呼你。只在电脑上试用，填好昵称就能点 <strong>下一步</strong>。想用手机或浏览器接着聊，点 <strong>使用邮箱登录或注册</strong>。</p>
 <p><img src="../assets/install/example-zh.png" alt="小嗨首次启动时的昵称和语气设置。邮箱登录入口在「下一步」上方。"></p>
 <ol>
-<li>选一个显示 <strong>已就绪</strong> 或 <strong>已登录</strong> 的 Agent，点 <strong>下一步</strong>。如果还没有可用的助手，先按提示登录或<a href="runtime-model.html">配置运行时和模型</a>。</li>
+<li>在 <strong>选择主聊 Runtime</strong> 这一步，选择显示模型名称或 <strong>可用</strong> 的 Harness，点 <strong>下一步</strong>。如果还没有可用的选项，先按提示登录或<a href="runtime-model.html">配置运行时和模型</a>。</li>
 <li>只想先聊几句，可以跳过 <strong>权限与连接器</strong>。在 <strong>模型配置</strong> 中选好 <strong>主聊模型</strong>，点 <strong>保存并进入</strong>。</li>
 <li>打开 <strong>主聊</strong>，发一句「你能帮我跟进哪些事？」。收到回复后，可以<a href="first-goal.html">试着跟进一个目标</a>。如果<a href="no-reply.html">没有回复</a>，先检查模型是否可用。</li>
 </ol>
 <h2 id="android">Android</h2>
-<p>支持 Android 7.0 及以上的 ARM64 和 ARMv7 设备。</p>
+<p>支持 Android 7.0 及以上的 ARM64、ARMv7 和 x86_64 设备。</p>
 <ol>
 <li><a href="https://github.com/hi-harness/hi-harness/releases/latest/download/hi-harness-android.apk">下载 Android 安装包（APK）</a>，并<a href="#check-the-download">核对安装包</a>。</li>
 <li>在手机上打开 APK。如果系统提示，只给打开文件的应用临时安装权限，装好后关闭这项权限。</li>
@@ -80,7 +80,11 @@
 </ol>
 <p><img src="../assets/install/android-zh.png" alt="Android 登录页提供扫码登录、从相册识别和粘贴配对链接三种方式。"></p>
 <h2 id="ios">iOS</h2>
-<p>目前没有公开的 TestFlight 邀请。Relay Hub 邀请仅用于开通中继服务，不能用来安装 iOS 应用。</p>
+<ol>
+<li>在 iPhone 上安装 TestFlight，打开 <a href="https://testflight.apple.com/join/NKF5XE3n">hi harness 测试邀请</a>，在 TestFlight 中安装小嗨。</li>
+<li>在电脑上打开 <strong>设置 → 多端连接</strong>，通过 Direct 或 Relay Hub <a href="multi-device.html">配对 iPhone</a>。任务仍在电脑上执行，请保持电脑联网并避免休眠。</li>
+</ol>
+<p>Relay Hub 邀请只用于开通中继服务。选择 Direct 直连时，无需申请 Hub。</p>
 <h2 id="web">Web</h2>
 <p>用浏览器打开<a href="https://web.hi-harness.com/">小嗨网页版</a>，按<a href="multi-device.html#web">浏览器配对步骤</a>连接电脑。无需安装。</p>
 <p>如果你还想把小嗨运行在另一台电脑上，可以<a href="source-dev.html#build-and-start-the-runtime-service">单独部署运行服务</a>。</p>

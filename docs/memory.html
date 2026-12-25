@@ -64,7 +64,7 @@
 </tr>
 <tr>
 <td>A result the assistant recorded</td>
-<td>The goal’s Activity or the Updates panel</td>
+<td><strong>Progress</strong> in the goal</td>
 <td>“One release check remains.”</td>
 </tr>
 <tr>
@@ -87,11 +87,13 @@
 <p>You can also tell Main how you check a recurring report. For example, “For Harbor bids, always include required first-year fees.” If a new Harbor quote reverses which supplier costs less, Main can privately show the comparison. A routine result or a quote with missing figures should stay quiet.</p>
 <p>Main checks a limited set of direct questions, saved checks and confirmed event notes from the last two weeks. Matching context may go to the configured model for routing and a private reply. A shared topic alone is insufficient. The usual notification review still applies. This feature does not poll for news, book a slot, create a document or post to a group.</p>
 <h2 id="see-which-memories-were-recalled">See which memories were recalled</h2>
-<p>When Main chat adds memories to a reply&#39;s context, <strong>Memories in context</strong> appears below the reply with the entry count. Expand it to see titles and excerpts. <strong>Local memory</strong> comes from the connected Runtime&#39;s memory store. <strong>Remote memory</strong> comes from a connected memory backend.</p>
+<p>When Main chat adds memories to a reply&#39;s context, <strong>Memories in context</strong> appears below the reply with the entry count. Expand it to see titles and excerpts. <strong>Local memory</strong> comes from the connected Runtime&#39;s memory store. <strong>Remote memory</strong> comes from a connected memory backend. Memories already injected in the same conversation are deduplicated within a sliding window (recent 6 turns and 30 minutes) across restarts and session changes, and become eligible again once the window expires, the memory content changes, or the conversation context compacts.</p>
 <p>An arrow marks entries you can open in the memory library. If a detail fails to load, select <strong>Retry</strong> in the dialog to reload it.</p>
+<h2 id="get-suggestions-from-recent-memories">Get suggestions from recent memories</h2>
+<p>With Memory enabled, <strong>Ideas → Suggested for you</strong> can show up to two follow-ups based on memories that changed in the past seven days. If fewer than three eligible memories are available, the app skips generation and can check again on a later refresh that day, after at least a minute. If generation fails or returns no suggestions, the app does not try the model again that day.</p>
 <h2 id="review-what-is-stored">Review what is stored</h2>
 <p>Open an entry to inspect details and available sources. Use the conversation history when you need the original exchange. A model reply does not by itself establish that a new memory entry was saved. For sensitive material, also check which model provider is selected: locally stored records and content sent to a provider are separate concerns.</p>
-</div><nav class="pager" aria-label="Adjacent pages"><a href="approvals.html"><small>Previous</small>Approvals and permissions</a><a href="source-dev.html"><small>Next</small>Run from source</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#find-a-saved-preference">Find a saved preference</a><a href="#set-a-reply-language">Set a reply language</a><a href="#change-a-memory-from-chat">Change a memory from chat</a><a href="#when-new-information-answers-an-earlier-question">When new information answers an earlier question</a><a href="#see-which-memories-were-recalled">See which memories were recalled</a><a href="#review-what-is-stored">Review what is stored</a></nav></aside></main></div>
+</div><nav class="pager" aria-label="Adjacent pages"><a href="approvals.html"><small>Previous</small>Approvals and permissions</a><a href="source-dev.html"><small>Next</small>Run from source</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#find-a-saved-preference">Find a saved preference</a><a href="#set-a-reply-language">Set a reply language</a><a href="#change-a-memory-from-chat">Change a memory from chat</a><a href="#when-new-information-answers-an-earlier-question">When new information answers an earlier question</a><a href="#see-which-memories-were-recalled">See which memories were recalled</a><a href="#get-suggestions-from-recent-memories">Get suggestions from recent memories</a><a href="#review-what-is-stored">Review what is stored</a></nav></aside></main></div>
     <dialog aria-label="Find a documentation page">
       <div class="search-head">
         <svg aria-hidden="true" class="" viewBox="0 0 24 24">

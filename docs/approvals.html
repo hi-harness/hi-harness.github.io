@@ -59,7 +59,22 @@
 <h2 id="review-a-runtime-request">Review a runtime request</h2>
 <p>Read the tool, command or file target before approving. Pi’s ask mode can request approval for commands and file writes. A task confirmation answers a workflow question; the runtime can still ask separately for permission to perform the underlying operation.</p>
 <p>On macOS and Windows, open the pet panel to review a short command or an app control request. For a command, <strong>Approve once</strong> allows that command only. For app control, it allows viewing and controlling the named app until the current run ends. Choose <strong>Review request</strong> to open the conversation for details, other permission options, or a request that needs more input.</p>
-</div><nav class="pager" aria-label="Adjacent pages"><a href="sources.html"><small>Previous</small>Connect a message source</a><a href="memory.html"><small>Next</small>Memory and history</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#answer-a-task-question">Answer a task question</a><a href="#grant-source-access">Grant source access</a><a href="#review-a-runtime-request">Review a runtime request</a></nav></aside></main></div>
+<h2 id="escalate-unanswered-approvals-with-urgent-phone-calls">Escalate unanswered approvals with urgent phone calls</h2>
+<p>Urgent phone calls are off by default. When you are away from your computer, you can configure hi harness to call your verified phone number if an approval sits unanswered past a delay or when you ask to be called for a specific urgent alert.</p>
+<ol>
+<li>Open <strong>Settings → Output rules → Urgent phone calls</strong>.</li>
+<li>Configure your own outbound voice provider (<strong>Twilio Voice</strong> with Account SID, From number, and Auth Token, or a <strong>Custom HTTP Webhook</strong> endpoint with an optional status polling URL). Secrets are stored per provider destination in the local credential store and are never returned to the UI.</li>
+<li>Enter your phone number in E.164 format (for example <code>+14155550199</code>), request a verification call, and enter the 6-digit code to verify ownership. Changing the phone number, voice provider, or destination account/endpoint clears verification, removes old destination credentials, and turns calls off until you verify again.</li>
+<li>Enable urgent phone calls, choose which events warrant a call (such as unanswered approvals with a wait time, or urgent alerts), and configure quiet hours.</li>
+</ol>
+<p>You can also ask in chat—for example, <em>&quot;If this task needs my approval and I haven’t responded in 10 minutes, call me.&quot;</em> By default, a chat-requested approval watch applies only to the current task run and expires automatically when that run finishes.</p>
+<ul>
+<li>If you handle the approval before the delay expires, hi harness cancels the scheduled call automatically.</li>
+<li>Spoken prompts stay brief and omit sensitive task content, including when a call reaches voicemail.</li>
+<li>Answering a phone call never approves a task; details and approval controls remain in the original conversation.</li>
+<li>If a call fails or goes unanswered, the original notification stays available and the call outcome is recorded under <strong>Recent phone calls</strong>.</li>
+</ul>
+</div><nav class="pager" aria-label="Adjacent pages"><a href="sources.html"><small>Previous</small>Connect a message source</a><a href="memory.html"><small>Next</small>Memory and history</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#answer-a-task-question">Answer a task question</a><a href="#grant-source-access">Grant source access</a><a href="#review-a-runtime-request">Review a runtime request</a><a href="#escalate-unanswered-approvals-with-urgent-phone-calls">Escalate unanswered approvals with urgent phone calls</a></nav></aside></main></div>
     <dialog aria-label="Find a documentation page">
       <div class="search-head">
         <svg aria-hidden="true" class="" viewBox="0 0 24 24">

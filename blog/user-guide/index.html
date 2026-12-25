@@ -10,7 +10,7 @@
     <link rel="alternate" hreflang="zh-CN" href="/zh/blog/user-guide/" />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <script src="/docs/controls.js?v=cf94acff2116"></script>
-    <link rel="stylesheet" href="/assets/home.css?v=07a477c647e7" />
+    <link rel="stylesheet" href="/assets/home.css?v=9ba9a799ccd7" />
     <link rel="stylesheet" href="/docs/controls.css?v=1673f96eca0b" />
     <link rel="stylesheet" href="/assets/blog.css?v=9eeb36e498a5" />
   </head>
@@ -73,15 +73,15 @@
 <p><a id="setup"></a></p>
 <h2>03. Install and set up hi harness</h2>
 <p>First, download hi harness from <a href="https://github.com/hi-harness/hi-harness/releases">GitHub Releases</a>.</p>
-<p>There are macOS and Windows versions. On macOS you need Apple silicon and macOS 14 or later. The Windows download is currently a self-signed x64 test build.</p>
-<p>On first launch, the setup wizard asks what the assistant should call you. Enter your nickname or keep the default.</p>
-<p>You can use hi harness without registering an account.</p>
-<p><a href="/assets/blog/user-guide/welcome-en.webp"><img src="/assets/blog/user-guide/welcome-en.webp" alt="The setup wizard asks what the assistant should call you" loading="lazy" decoding="async" /></a></p>
+<p>For the desktop app, use a Mac with Apple silicon and macOS 14 or later, or a Windows 11 x64 PC. The Windows installer is a self-signed test build. To keep chatting from <a href="/docs/install.html#android">Android</a>, <a href="/docs/install.html#ios">iPhone</a>, or <a href="/docs/install.html#web">a browser</a>, <a href="/docs/multi-device.html">pair the device with your computer</a>. Leave the computer online and awake.</p>
+<p>On first launch, enter the name you want hi bot to call you.</p>
+<p>You can try it on this computer with just a nickname. To pair another device, sign in or register with an email address.</p>
+<p><a href="/assets/blog/user-guide/welcome-en.webp"><img src="/assets/blog/user-guide/welcome-en.webp" alt="The setup wizard asks what hi bot should call you." loading="lazy" decoding="async" /></a></p>
 <h3>Connect your harness</h3>
 <p>If you have Codex installed and signed in on this computer, hi harness will detect it. <strong>Select Codex to use your existing sign-in.</strong></p>
-<p>You can also use Claude Code, OpenCode, OpenClaw, Pi, Antigravity, or DeepSeek Harness in 1.2.0. <a href="/docs/runtime-model.html">Set up the one you already use</a>.</p>
-<p><a href="/assets/blog/user-guide/harness-setup-en.webp"><img src="/assets/blog/user-guide/harness-setup-en.webp" alt="Available harnesses in the setup wizard" loading="lazy" decoding="async" /></a></p>
-<p>You can skip the permissions and connectors for now. Keep an available main chat model in the model settings, then choose <strong>Save and enter</strong>.</p>
+<p>You can also choose Claude Code, OpenClaw, OpenCode, Pi CLI, Google Antigravity CLI, DeepSeek Harness, or Gemini CLI. <a href="/docs/runtime-model.html">Set up the one you already use</a>.</p>
+<p><a href="/assets/harnesses.webp"><img src="/assets/harnesses.webp" alt="The eight harnesses available for Main Chat" loading="lazy" decoding="async" /></a></p>
+<p>You can skip permissions and connections for now. Choose a <strong>Main Chat model</strong> in <strong>Model setup</strong>, then click <strong>Finish setup</strong>.</p>
 <p>Try sending the assistant a message and check that the model replies.</p>
 <p><a href="/assets/blog/user-guide/first-chat-en.webp"><img src="/assets/blog/user-guide/first-chat-en.webp" alt="The assistant replies to its first message in Main Chat" loading="lazy" decoding="async" /></a></p>
 <p>That finishes the basic setup. You can leave other apps disconnected and the dedicated decision model unconfigured for now.</p>
@@ -91,7 +91,6 @@
 <p>This draws on a concept in educational psychology called the <strong>zone of proximal development</strong>, or ZPD, proposed by psychologist Lev Vygotsky.</p>
 <p>Some ideas are hard to grasp on your own but within reach with the right guidance. They sit just beyond what you understand today.</p>
 <p><strong>Could AI introduce you to one such idea each day, on its own initiative?</strong></p>
-<p><a href="/assets/blog/user-guide/daily-reading-en.webp"><img src="/assets/blog/user-guide/daily-reading-en.webp" alt="Daily Stretch Learning in the Goals list" loading="lazy" decoding="async" /></a></p>
 <h3>Create a long-term goal</h3>
 <p>Send the following prompt in Main Chat.</p>
 <blockquote>
@@ -103,12 +102,8 @@
 <p>The assistant creates a Goal and schedules the recurring task.</p>
 <p><a href="/assets/blog/user-guide/goal-prompt-en.webp"><img src="/assets/blog/user-guide/goal-prompt-en.webp" alt="The prompt to create a recurring writing goal in Main Chat" loading="lazy" decoding="async" /></a></p>
 <p><em>Sending the prompt in Main Chat.</em></p>
-<p>Open the goal details to see how the assistant interpreted the request and which instructions it will follow over time.</p>
-<p><a href="/assets/blog/user-guide/goal-details-en.webp"><img src="/assets/blog/user-guide/goal-details-en.webp" alt="The daily learning goal and its instructions" loading="lazy" decoding="async" /></a></p>
-<p><em>Goal details for the daily learning exercise.</em></p>
-<p><a href="/assets/blog/user-guide/schedule-en.webp"><img src="/assets/blog/user-guide/schedule-en.webp" alt="The schedule set to run every morning at nine" loading="lazy" decoding="async" /></a></p>
-<p><em>The daily schedule.</em></p>
-<p><strong>At the scheduled time the assistant starts exploring a topic, finishes the article and sends you the result.</strong></p>
+<p>Open the goal and select <strong>Tracking rules</strong> to review the instructions. Switch to <strong>Schedules</strong> to check the time zone and confirm that the next run is at 9 a.m.</p>
+<p>Keep your computer online and awake. At the scheduled time, hi bot will pick a topic, write the article, and notify you when it’s ready.</p>
 <p><a href="/assets/blog/user-guide/first-article-en.webp"><img src="/assets/blog/user-guide/first-article-en.webp" alt="The English demo’s first article, “Why a Map Is Never the Territory”" loading="lazy" decoding="async" /></a></p>
 <details>
 <summary>Read the article on survivorship bias from the Chinese demo (English translation)</summary><h3>Why would you add armor where you see fewer bullet holes?</h3>
@@ -135,11 +130,9 @@
 <p>A schedule takes care of plenty of everyday tasks. Sometimes, though, you want work to begin as soon as something happens. A pull request might open on GitHub, or an email relating to your work might arrive.</p>
 <p>This is where connectors come in.</p>
 <h3>Connect an external app</h3>
-<p>Open <strong>Settings → Connectors</strong> and add a connection.</p>
+<p>Open <strong>Settings → Connections → Discover</strong> and select the app you want to connect.</p>
 <p>hi harness can connect to apps such as GitHub and Gmail through Composio. Choose an app and follow the authorization steps in your browser.</p>
-<p><a href="/assets/blog/user-guide/connectors-en.webp"><img src="/assets/blog/user-guide/connectors-en.webp" alt="The GitHub connection in connector settings" loading="lazy" decoding="async" /></a></p>
-<p>For GitHub, once you&#39;ve authorized your Composio project and GitHub account, the connectors page will show the connection.</p>
-<p><a href="/assets/blog/user-guide/github-connected-en.webp"><img src="/assets/blog/user-guide/github-connected-en.webp" alt="GitHub connection confirmation" loading="lazy" decoding="async" /></a></p>
+<p>For GitHub, authorize your Composio project and GitHub account, then check the status under <strong>My connections</strong>.</p>
 <h3>Subscribe to events you care about</h3>
 <p><strong>Once you&#39;ve connected an app, tell the assistant which changes to watch.</strong></p>
 <p>In Main Chat, ask it to do this.</p>
@@ -162,7 +155,7 @@
 <p><em>The run triggered by the event.</em></p>
 <p><strong>We didn&#39;t have to start another conversation.</strong></p>
 <h3>Choose how to handle incoming events</h3>
-<p>Open <strong>Settings → Model settings → Event processing</strong> to see three options.</p>
+<p>Open <strong>Settings → Models</strong>. Under <strong>Event handling</strong>, open <strong>Processing model</strong> to see the three options.</p>
 <p><a href="/assets/blog/user-guide/event-model-en.webp"><img src="/assets/blog/user-guide/event-model-en.webp" alt="The three event-processing modes" loading="lazy" decoding="async" /></a></p>
 <table>
 <thead>
@@ -172,7 +165,7 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>Use the main chat model</td>
+<td>Use Main Chat model</td>
 <td>The default and a good place to start.</td>
 </tr>
 <tr>
@@ -184,7 +177,7 @@
 <td>Receive and record events for now, without acting on them.</td>
 </tr>
 </tbody></table>
-<p>By default, hi harness uses the main chat model to review incoming events periodically. The interval in the demo was five minutes.</p>
+<p>With the default settings and an available Main Chat model, hi harness reviews new events in batches every five minutes.</p>
 <p>If you receive many events, you can assign a fast, inexpensive model to decide what needs attention, then let a harness such as Codex do the actual work.</p>
 <h2>06. Help the assistant learn how you work</h2>
 <p>As you start using more Goals, memory and notifications become more important.</p>
@@ -219,18 +212,17 @@
 <h2>08. Where to look if something goes wrong</h2>
 <p>Because hi harness can work in the background, you won&#39;t necessarily see every run in Main Chat. If the assistant hasn&#39;t done what you expected, check these three places.</p>
 <h3>Activity log — did the event arrive?</h3>
-<p>In <strong>Settings → Activity log</strong>, you can see incoming events and their processing status.</p>
+<p>In <strong>Settings → Activity</strong>, you can see incoming events and their processing status.</p>
 <p><a href="/assets/blog/user-guide/activity-en.webp"><img src="/assets/blog/user-guide/activity-en.webp" alt="The incoming GitHub event in the activity log" loading="lazy" decoding="async" /></a></p>
 <p><strong>If the event is missing, check the connector&#39;s authorization and the scope of its subscriptions first.</strong></p>
 <p>If it is pending, allow time for the next event review. After receiving the event, the system needs to decide whether it warrants a task.</p>
 <h3>Run history — did the task run?</h3>
-<p>In the conversation for that goal, click the assistant&#39;s avatar at the top, open <strong>Run history</strong> and switch to <strong>All</strong>.</p>
+<p>Open the goal and choose <strong>… → Run history</strong> to see its runs.</p>
 <p>Here you can see runs the system triggered on its own and the result of each one.</p>
-<p><a href="/assets/blog/user-guide/execution-history-en.webp"><img src="/assets/blog/user-guide/execution-history-en.webp" alt="The full run history for a goal" loading="lazy" decoding="async" /></a></p>
 <p>If a run failed, expand its entry to see the reason.</p>
 <h3>Runtime — is the assistant running?</h3>
 <p>If chat, scheduled tasks and event processing have all stopped working, open <strong>Settings → Runtime</strong> and check the harness connection.</p>
-<p><a href="/assets/runtime.webp"><img src="/assets/runtime.webp" alt="Illustration of the seven harnesses in 1.2.0 with Codex selected as the current runtime." loading="lazy" decoding="async" /></a></p>
+<p>Choose a harness under <strong>Main Chat runtime</strong>, or open its details and click <strong>Set as main</strong>.</p>
 <p>Closing the hi harness window allows the background service to keep working. If you quit the application and stop its built-in Runtime, or your computer goes to sleep, local tasks won&#39;t run on time.</p>
 <p>You can deploy the Runtime Service separately from the client. Keep the device that hosts the Runtime running and awake if you want the assistant to keep working.</p>
 <hr>
@@ -242,7 +234,7 @@
 <p><strong>Website</strong> — <a href="https://hi-harness.com/">hi-harness.com</a></p>
 <p><strong>Repository</strong> — <a href="https://github.com/hi-harness/hi-harness">hi-harness/hi-harness</a></p>
 <hr>
-<p><a href="/docs/assets/readme/hero-en.webp"><img src="/docs/assets/readme/hero-en.webp" alt="hi harness supports Codex, Claude Code, OpenCode, OpenClaw, Pi, Antigravity, and DeepSeek Harness." loading="lazy" decoding="async" /></a></p>
+<p><a href="/docs/assets/readme/hero-en.webp"><img src="/docs/assets/readme/hero-en.webp" alt="hi bot and the harnesses you can use for Main Chat." loading="lazy" decoding="async" /></a></p>
 </div></article></main>
   </body>
 </html>

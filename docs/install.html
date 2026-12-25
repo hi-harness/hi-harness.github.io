@@ -67,12 +67,12 @@
 <p>When hi harness asks what to call you, enter a nickname and click <strong>Next</strong> to try it on this computer. To continue on a phone or browser, choose <strong>Sign in or register with email</strong>.</p>
 <p><img src="assets/install/example.png" alt="First launch shows nickname and tone settings, with the email sign-in option above Next."></p>
 <ol>
-<li>Choose an agent marked <strong>Ready</strong> or <strong>Signed in</strong> and click <strong>Next</strong>. If none are ready, follow the sign-in prompt or <a href="runtime-model.html">set up a runtime and model</a>.</li>
+<li>Under <strong>Choose a chat runtime</strong>, select a harness that shows a model name or <strong>Available</strong>, then click <strong>Next</strong>. If none are available, follow the sign-in prompt or <a href="runtime-model.html">set up a runtime and model</a>.</li>
 <li>You can skip <strong>Permissions and connections</strong> for your first chat. In <strong>Model setup</strong>, select a <strong>Main Chat model</strong> and click <strong>Finish setup</strong>.</li>
 <li>In <strong>Main Chat</strong>, ask “What can you help me track?” Once you get a reply, <a href="first-goal.html">try tracking a goal</a>. If you <a href="no-reply.html">get no reply</a>, check that the model is available.</li>
 </ol>
 <h2 id="android">Android</h2>
-<p>The app runs on ARM64 or ARMv7 devices with Android 7.0 or later.</p>
+<p>The APK supports Android 7.0 or later on ARM64, ARMv7, and x86_64 devices.</p>
 <ol>
 <li><a href="https://github.com/hi-harness/hi-harness/releases/latest/download/hi-harness-android.apk">Download the Android APK</a> and <a href="#check-the-download">check the download</a>.</li>
 <li>Open the APK on your phone. If prompted, allow the app opening the file to install it. Turn that permission off again afterward.</li>
@@ -80,7 +80,11 @@
 </ol>
 <p><img src="assets/install/android-en.png" alt="Android sign-in options include Scan to sign in, Photos, and Paste link."></p>
 <h2 id="ios">iOS</h2>
-<p>There’s no public TestFlight invitation for iOS. A Relay Hub invitation only grants access to the relay service.</p>
+<ol>
+<li>Install TestFlight on your iPhone. <a href="https://testflight.apple.com/join/NKF5XE3n">Join the hi harness beta</a> and install hi harness in TestFlight.</li>
+<li>On your computer, open <strong>Settings → Multi-device</strong> and <a href="multi-device.html">pair your iPhone</a> over Direct or Relay Hub. Keep the computer online and awake while it runs your tasks.</li>
+</ol>
+<p>A Relay Hub invitation is only for relay access. You can pair over Direct without one.</p>
 <h2 id="web">Web</h2>
 <p>Open <a href="https://web.hi-harness.com/">hi harness Web</a> and <a href="multi-device.html#web">pair your browser</a> with your computer. There’s nothing to install.</p>
 <p>To run your assistant on another computer, you can <a href="source-dev.html#build-and-start-the-runtime-service">set up the Runtime Service separately</a>.</p>

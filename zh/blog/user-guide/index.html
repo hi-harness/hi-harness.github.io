@@ -10,7 +10,7 @@
     <link rel="alternate" hreflang="zh-CN" href="/zh/blog/user-guide/" />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <script src="/docs/controls.js?v=cf94acff2116"></script>
-    <link rel="stylesheet" href="/assets/home.css?v=07a477c647e7" />
+    <link rel="stylesheet" href="/assets/home.css?v=9ba9a799ccd7" />
     <link rel="stylesheet" href="/docs/controls.css?v=1673f96eca0b" />
     <link rel="stylesheet" href="/assets/blog.css?v=9eeb36e498a5" />
   </head>
@@ -50,7 +50,7 @@
 <p>如果你之前使用过 Codex 或 Claude Code，应该很容易上手 hi harness 的聊天功能。但要真正发挥它作为 Personal Agent 的价值，还需要了解一些新的使用方式。</p>
 <p>这篇文章会从首次配置开始，带你完整体验一次 hi harness 的主动工作过程。</p>
 <p>如果你想直接进入配置环节，请<a href="#setup">跳转至第三节</a>。</p>
-<h2>01. 和Codex的区别？</h2>
+<h2>01. 和 Codex 有什么区别？</h2>
 <p><strong>hi harness 可以理解为：构建在 Codex、Claude Code 等 Harness 之上的推进者。</strong></p>
 <p>它负责接收外部事件、判断何时需要行动，并驱动底层 Harness 围绕用户设定的目标持续工作。</p>
 <p><a href="/assets/blog/user-guide/harness-overview.webp"><img src="/assets/blog/user-guide/harness-overview.webp" alt="日常调用 Codex 和用 Goal 持续推进工作的流程" loading="lazy" decoding="async" /></a></p>
@@ -67,7 +67,7 @@
 </ul>
 <p><a href="/assets/blog/user-guide/conversations.webp"><img src="/assets/blog/user-guide/conversations.webp" alt="侧边栏上的主聊、旁聊与目标" loading="lazy" decoding="async" /></a></p>
 <p><em>① 主聊 ② 旁聊 ③ 目标</em></p>
-<h3>两种模型配置</h3>
+<h3>主聊和事件处理</h3>
 <ul>
 <li><p><strong>主聊模型（Main Chat Model）：</strong> 负责与你交流和执行实际任务，可以直接复用你已有的 Codex 等 Harness。</p>
 </li>
@@ -81,15 +81,15 @@
 <h2>03. 安装与首次配置</h2>
 <p>首先，前往 GitHub 下载 hi harness。</p>
 <p><strong>下载地址：</strong><a href="https://github.com/hi-harness/hi-harness/releases">github.com/hi-harness/hi-harness/releases</a></p>
-<p>目前提供 macOS 和 Windows 版本。macOS 版本需要 Apple silicon 芯片及 macOS 14 或以上系统，Windows 目前提供 x64 自签名测试版。</p>
-<p>首次打开 hi harness，会进入初始化向导。你可以给自己的助手起一个名字，也可以直接保留默认设置。</p>
-<p>hi harness 不强制要求注册账号。</p>
-<p><a href="/assets/blog/user-guide/welcome.webp"><img src="/assets/blog/user-guide/welcome.webp" alt="初始化向导中的助手命名页" loading="lazy" decoding="async" /></a></p>
+<p>桌面版支持搭载 Apple 芯片的 macOS 14 及以上系统和 Windows 11 x64。Windows 安装包是自签名测试版。想在 <a href="/docs/zh/install.html#android">Android</a>、<a href="/docs/zh/install.html#ios">iPhone</a> 或<a href="/docs/zh/install.html#web">浏览器</a>上接着聊，请先<a href="/docs/zh/multi-device.html">配对设备</a>，并让电脑保持联网、避免休眠。</p>
+<p>首次打开 hi harness，告诉小嗨怎么称呼你。</p>
+<p>只在这台电脑上试用，填昵称就可以。需要配对其他设备时，请用邮箱登录或注册。</p>
+<p><a href="/assets/blog/user-guide/welcome.webp"><img src="/assets/blog/user-guide/welcome.webp" alt="首次打开时，小嗨会问怎么称呼你。" loading="lazy" decoding="async" /></a></p>
 <h3>接入你的 Harness</h3>
 <p>如果你的电脑上已经安装并登录了 Codex，hi harness 会自动检测到它。<strong>直接选择 Codex，即可复用已有的登录状态。</strong></p>
-<p>1.2.0 还支持 Claude Code、OpenCode、OpenClaw、Pi、Antigravity 和 DeepSeek Harness。选你常用的一个就行，具体步骤见<a href="/docs/zh/runtime-model.html">运行时和模型设置指南</a>。</p>
-<p><a href="/assets/blog/user-guide/harness-setup.webp"><img src="/assets/blog/user-guide/harness-setup.webp" alt="初始化向导列出的本地 Harness" loading="lazy" decoding="async" /></a></p>
-<p>接下来的权限、连接器配置可以暂时跳过。在模型配置中保留可用的主聊模型，然后点击「保存并进入」。</p>
+<p>你也可以选择 Claude Code、OpenClaw、OpenCode、Pi CLI、Google Antigravity CLI、DeepSeek Harness 或 Gemini CLI。具体步骤见<a href="/docs/zh/runtime-model.html">运行时和模型设置指南</a>。</p>
+<p><a href="/assets/harnesses.webp"><img src="/assets/harnesses.webp" alt="主聊支持的八种 Harness" loading="lazy" decoding="async" /></a></p>
+<p>权限和连接器可以暂时跳过。在「模型配置」中选好「主聊模型」，点「保存并进入」。</p>
 <p>现在，你可以尝试和小嗨聊几句，确认模型能够正常回复。</p>
 <p><a href="/assets/blog/user-guide/first-chat.webp"><img src="/assets/blog/user-guide/first-chat.webp" alt="小嗨在主聊中回复第一条消息" loading="lazy" decoding="async" /></a></p>
 <p>到这里，最基础的配置就完成了。暂时不需要连接其他应用，也不需要额外配置决策模型。</p>
@@ -99,7 +99,6 @@
 <p>这个用法背后有一个教育心理学概念，叫作<strong>最近发展区</strong>（Zone of Proximal Development，简称 ZPD），由心理学家维果茨基提出。</p>
 <p>简单来说，有些知识你目前还无法独立理解，但只要有人适当地引导一下，你就能够掌握。这样的知识，恰好处在你现有认知的边界上。</p>
 <p><strong>能不能让 AI 每天主动带我们认识一点这样的知识？</strong></p>
-<p><a href="/assets/blog/user-guide/daily-reading.webp"><img src="/assets/blog/user-guide/daily-reading.webp" alt="每日拓展知识边界的目标和活动记录" loading="lazy" decoding="async" /></a></p>
 <h3>创建一个长期目标</h3>
 <p>在主聊中发送下面这段 Prompt：</p>
 <blockquote>
@@ -111,12 +110,8 @@
 <p>小嗨会为这件事创建一个 Goal，并设置相应的定时任务。</p>
 <p><a href="/assets/blog/user-guide/goal-prompt.webp"><img src="/assets/blog/user-guide/goal-prompt.webp" alt="通过主聊创建每日写文章的长期目标" loading="lazy" decoding="async" /></a></p>
 <p><em>在主聊中发送 Prompt</em></p>
-<p>进入目标详情，可以看到小嗨对这件事情的理解，以及它需要长期遵循的要求。</p>
-<p><a href="/assets/blog/user-guide/goal-details.webp"><img src="/assets/blog/user-guide/goal-details.webp" alt="每日拓展知识边界的目标详情" loading="lazy" decoding="async" /></a></p>
-<p><em>每天拓展知识边界的 Goal 详情</em></p>
-<p><a href="/assets/blog/user-guide/schedule.webp"><img src="/assets/blog/user-guide/schedule.webp" alt="每天早上九点执行的定时任务" loading="lazy" decoding="async" /></a></p>
-<p><em>每日定时任务配置</em></p>
-<p><strong>到了指定时间，小嗨会主动开始探索一个知识主题，完成文章，并将结果发送给你。</strong></p>
+<p>打开这个目标，在「跟进规则」中查看小嗨要长期遵循的要求。切换到「定时任务」，确认下次执行时间是早上 9 点，并核对时区。</p>
+<p>让电脑保持联网并避免休眠。到了约定时间，小嗨会按计划选题、写文章，完成后通知你。</p>
 <p><a href="/assets/blog/user-guide/first-article.webp"><img src="/assets/blog/user-guide/first-article.webp" alt="定时任务生成的第一篇文章" loading="lazy" decoding="async" /></a></p>
 <details>
 <summary>第一篇文章</summary><h3>为什么“弹孔最多的地方”反而不该先加装甲？</h3>
@@ -145,11 +140,9 @@
 <p>例如，GitHub 出现了一条新的 PR，或者邮箱里收到了一封与当前工作相关的邮件。</p>
 <p>这就需要使用 hi harness 的连接器。</p>
 <h3>连接外部应用</h3>
-<p>进入「设置 → 连接器」，点击添加连接。</p>
+<p>进入「设置 → 连接器 → 发现」，选择要连接的应用。</p>
 <p>hi harness 可以通过 Composio 接入 GitHub、Gmail 等外部应用。选择你需要的应用，按照浏览器中的提示完成授权。</p>
-<p><a href="/assets/blog/user-guide/connectors.webp"><img src="/assets/blog/user-guide/connectors.webp" alt="连接器设置里的 GitHub 连接入口" loading="lazy" decoding="async" /></a></p>
-<p>以 GitHub 为例，完成 Composio 项目和 GitHub 账号授权后，可以在连接器页面看到已连接的状态。</p>
-<p><a href="/assets/blog/user-guide/github-connected.webp"><img src="/assets/blog/user-guide/github-connected.webp" alt="GitHub 已连接的确认状态" loading="lazy" decoding="async" /></a></p>
+<p>以 GitHub 为例，完成 Composio 项目和 GitHub 账号授权后，在「我的连接」中查看连接状态。</p>
 <h3>订阅你关心的事件</h3>
 <p><strong>连接应用后，你还需要告诉小嗨，你希望它关注哪些变化。</strong></p>
 <p>直接在主聊中告诉小嗨：</p>
@@ -172,7 +165,7 @@
 <p><em>事件触发的执行记录</em></p>
 <p><strong>整个过程不需要我们再发起一轮对话。</strong></p>
 <h3>如何配置事件处理方式</h3>
-<p>进入「设置 → 模型设置 → 事件处理」，可以看到三种处理方式。</p>
+<p>进入「设置 → 模型设置」，在「事件处理」中打开「处理模型」，查看三种处理方式。</p>
 <p><a href="/assets/blog/user-guide/event-model.webp"><img src="/assets/blog/user-guide/event-model.webp" alt="三种事件处理方式" loading="lazy" decoding="async" /></a></p>
 <table>
 <thead>
@@ -194,7 +187,7 @@
 <td>暂时只接收和记录事件，不主动处理</td>
 </tr>
 </tbody></table>
-<p>默认情况下，hi harness 使用主聊模型定期整理收到的事件，演示环境中的处理周期为五分钟。</p>
+<p>在默认设置下，主聊模型可用时，小嗨每五分钟集中检查一次新事件。</p>
 <p>如果你的事件数量比较多，也可以单独配置一个成本较低、响应较快的模型来完成事件判断，再由 Codex 等 Harness 执行真正的任务。</p>
 <h2>06. 让小嗨逐渐了解你的工作习惯</h2>
 <p>当你开始使用多个 Goal 后，记忆和通知会变得越来越重要。</p>
@@ -238,15 +231,13 @@
 <p><strong>如果这里没有对应事件，优先检查连接器的授权和订阅范围。</strong></p>
 <p>如果事件显示待处理，可以等待下一轮事件整理。收到事件之后，系统还需要判断它是否值得触发任务。</p>
 <h3>执行记录：任务有没有执行？</h3>
-<p>进入对应的目标会话，点击顶部的助手头像，打开「执行记录」，切换到「全部」。</p>
+<p>打开对应目标，点「… → 执行记录」，查看这个目标的运行情况。</p>
 <p>这里可以看到系统主动触发的执行，以及每次执行的具体结果。</p>
-<p><a href="/assets/blog/user-guide/execution-history.webp"><img src="/assets/blog/user-guide/execution-history.webp" alt="目标的全部执行记录" loading="lazy" decoding="async" /></a></p>
 <p>如果某次任务执行失败，也可以展开对应记录查看失败原因。</p>
 <h3>Runtime：助手是否正常运行？</h3>
 <p>如果聊天、定时任务和事件处理都没有正常工作，可以进入「设置 → Runtime」，检查 Harness 的连接状态。</p>
-<p><a href="/assets/zh/runtime.webp"><img src="/assets/zh/runtime.webp" alt="1.2.0 的七种 Harness 设置示意图，这里选用 Codex 作为当前 Runtime。" loading="lazy" decoding="async" /></a></p>
-<p>另外需要注意，关闭 hi harness 的窗口后，后台服务仍然可以继续工作。但如果完全退出应用并停止内置 Runtime，或者电脑进入休眠状态，本地任务就无法正常按时执行。</p>
-<p>我们已经支持了runtime service和客户端分别部署，如果希望小嗨持续工作，需要保证 Runtime 所在设备处于可运行状态。</p>
+<p>在「主聊 Runtime」中选择要使用的 Harness，或点开详情，选择「设为主聊」。</p>
+<p>关闭窗口后，后台服务仍可继续工作。请让运行小嗨的电脑保持联网，避免休眠。如果你单独部署了 Runtime，请检查那台电脑上的服务是否还在运行。</p>
 <hr>
 <h2>写在最后</h2>
 <p>如果你是第一次使用 Personal Agent，不妨先找一件自己平时需要反复关注的事情，创建一个 Goal，让小嗨帮你持续跟进。</p>
@@ -256,7 +247,7 @@
 <p>官方网站：<a href="https://hi-harness.com/zh/">hi-harness.com</a></p>
 <p>项目仓库：<a href="https://github.com/hi-harness/hi-harness">hi-harness/hi-harness</a></p>
 <hr>
-<p><a href="/docs/assets/readme/hero-zh.webp"><img src="/docs/assets/readme/hero-zh.webp" alt="小嗨与七种可选的 Harness，包括 Codex、Claude Code、OpenCode、OpenClaw、Pi、Antigravity 和 DeepSeek Harness。" loading="lazy" decoding="async" /></a></p>
+<p><a href="/docs/assets/readme/hero-zh.webp"><img src="/docs/assets/readme/hero-zh.webp" alt="小嗨和可用于主聊的 Harness。" loading="lazy" decoding="async" /></a></p>
 </div></article></main>
   </body>
 </html>

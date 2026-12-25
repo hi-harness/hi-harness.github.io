@@ -49,18 +49,38 @@
       </div>
     </header>
     <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">下载和安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="multi-device.html">多端连接：Direct 和 Relay Hub</a><a href="goals.html" aria-current="page">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details><summary>参考资料</summary><a href="runtimes.html">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">使用指南</p><h1>管理目标和任务</h1><div class="prose"><p>把预期结果、剩余工作和进展放在一起。例如，<strong>Friday release</strong> 是目标，「核对安装包校验值」是其中一项任务。</p>
+<p>助手创建任务后如果丢失回执，重试同一次调用会返回原任务和当前版本。例如，核对校验值的任务已经编辑过，重试仍会保留修改。新的调用可以创建同名任务。</p>
+<h2 id="create-a-goal-or-start-from-an-idea">新建目标或从点子开始</h2>
+<p>在<strong>目标</strong>中选择<strong>新建目标</strong>，填写想达成的结果和需要的协助，点击<strong>创建目标</strong>。保存后会直接打开该目标。</p>
+<p>也可以在<strong>点子</strong>中选择一条建议。关闭预览不会发送消息。点击<strong>立即开始</strong>会将预览中的文字发送到主聊，并保留原有草稿。主聊忙碌时，等当前请求结束后再试。发送结果不确定时，请先到主聊查看。连接应用的快捷入口会直接打开<strong>连接器</strong>。</p>
 <h2 id="inspect-or-add-a-task">查看或添加任务</h2>
-<p>打开 <strong>Goals</strong>，选中目标，在详情菜单里选择 <strong>View rules, tasks, and schedules</strong>。展开 <strong>Tasks</strong> 下的任务，查看描述和完成条件。需要记录另一项行动时，选择 <strong>Add task</strong>。</p>
+<p>在 <strong>目标</strong> 中打开一个目标，选择 <strong>事项</strong>。展开事项可查看描述和完成条件，点 <strong>添加事项</strong> 可记录下一步要做的事。你可以在同一页切换到 <strong>会话</strong>、<strong>跟进规则</strong> 或 <strong>定时任务</strong>。<strong>进展</strong> 显示在右侧，窗口较窄时会变成页签。</p>
+<p><img src="../assets/guides/goal-progress-zh.webp" alt="在读书会的目标会话里讨论筹备工作，右侧同时显示场地预订和报名进展。"></p>
 <p>助手进行中的任务会在标题下显示当前进度。例如，报名任务可注明模板编号还在等原文核实。收到原文后，助手在同一任务上用已核实的编号替换等待说明。</p>
-<p><img src="../assets/goals/example.png" alt="任务区显示添加任务按钮，以及尚待完成的安装包校验任务。"></p>
-<p><em>展开任务行可以查看细节。需要单独跟踪的行动可以另建任务。</em></p>
+<p>在目标行的 <strong>…</strong> 菜单选择<strong>编辑目标</strong>，可一起修改名称、说明和跟进规则。名称最多 120 个字符。如果提示保存成功但送达尚未确认，先查看目标会话，避免重复提交。</p>
+<p><img src="../assets/goals/example.png" alt="事项区显示添加事项按钮，以及尚待完成的安装包校验任务。"></p>
+<p><em>点击事项查看完成条件。需要单独跟踪其他工作时，选择添加事项。</em></p>
+<p>要集中处理多个目标的事项，在主导航打开<strong>事项</strong>。在<strong>需我处理</strong>中，<strong>待我确认</strong>和<strong>待办</strong>按组连续显示。滚动查看全部事项，或点击状态直接定位到对应分组。将指针移到确认请求上或用键盘聚焦即可看到操作按钮。触屏上会直接显示。再次选择同一行可以关闭详情。</p>
+<p>在<strong>目标</strong>或<strong>事项</strong>中打开事项详情，<strong>相关进展</strong>会按时间从新到旧排列。点击标题或图片可查看全文。自己负责的待办可以请助手协助，先在目标会话里检查草稿再发送。做完后选择<strong>标记完成</strong>。如果不再需要做，把状态改为<strong>已关闭</strong>并保存，记录会保留，也可以改回待办。要移除记录，选择<strong>编辑</strong>，然后选择<strong>删除</strong>并确认。</p>
+<p>在目标内打开待确认事项，右上角可以<strong>要求调整</strong>或<strong>确认方案</strong>。从<strong>事项</strong>列表打开时，操作固定在详情底部，列表仍显示建议方案和确认后的操作。需要补充信息时，在底部输入答案。点击列表或详情中的目标名称可直接进入目标。选择<strong>返回事项</strong>可回到原来的阅读位置。</p>
+<p>要修改方案，点击<strong>要求调整</strong>，写下意见后点击<strong>提交调整意见</strong>。如果请求需要补充信息，请先填写必填项，再选择调整或确认。确认方案时不会附带未提交的调整意见。</p>
+<p>重启前已答复的确认请求会在原会话中接续。例如，某个目标的会话暂时没有响应时，其他目标仍可接收各自已保存的答复。</p>
+<h2 id="work-in-a-goal-conversation">在目标里继续会话</h2>
+<p>选中目标后，在<strong>事项</strong>中查看待办，在<strong>会话</strong>中查看讨论。两个页签共用底部输入框。从<strong>事项</strong>发送消息后，会自动切到该目标的<strong>会话</strong>。切换目标后再回来，可以接着写原来的草稿。</p>
+<p>宽窗口下，再次点击主导航的<strong>目标</strong>可以收起或展开列表。收起右栏后，<strong>进展</strong>会移到页签栏，窄窗口默认使用这个页签。进展按日期分组，风险和洞察标在时间下方。点击关联事项的名称可打开事项，点击进展标题可阅读全文。</p>
+<p>在目标右上角选择 <strong>… → 执行记录</strong>。默认显示<strong>全部</strong>，包括系统发起的执行。选择<strong>我发起的</strong>可只看自己的请求。展开单条记录可阅读会话中该次执行的最新回复，点击<strong>执行详情</strong>可查看执行过程。点击返回按钮或按 Esc 回到原来的页签。</p>
+<p>在<strong>进展</strong>页签中拉宽窗口，当前进展会保持打开。点击<strong>展开进展</strong>可将它放回右栏。进展全文底部会显示所属目标和关联事项，长文可在弹窗内滚动阅读。</p>
+<p>从主导航的<strong>进展</strong>页点击目标名或事项名，都会进入对应的目标页。点击标题、摘要或缩略图打开进展详情。点击详情里的图片可以放大查看，按 Esc 返回详情。</p>
+<p>从主导航进入<strong>目标</strong>，选中目标后点击<strong>会话</strong>即可继续讨论。即使还没有已发布的进展，也能在右栏和页签之间切换进展视图。</p>
 <h2 id="give-the-assistant-an-update">告诉助手最新结果</h2>
 <p>在目标会话中说明发生了什么，以及要记录什么。例如：「我已对照发布记录核实校验值。请将这项任务标为完成，并发布进展，列出剩余检查。」分别核对任务状态和进展记录。单项任务完成后，目标可以继续跟进。</p>
 <h2 id="let-a-goal-prepare-the-next-step">让目标备好下一步</h2>
 <p>已启用的消息跟进目标收到已连接来源的新消息时，可以接着推进你交代的事。比如你说等报告签字后再回复，目标可以核实签字消息、查回你的约定，把回复草稿和报告链接保存到目标进展。它会核对先前的依据是否适用于这次的事项，并沿用你现有的提醒约定。你可以查看草稿，自己决定是否发送。</p>
+<p>助手将目标标为已达成前，会检查是否还有待办、进行中或待确认的任务。它需要在最后一次目标或任务变更后发布说明完成依据的进展。删除任务也会改变进展对应的任务范围。重试旧的发布请求只会返回原回执。删除任务后，或旧进展未记录目标或任务版本时，需要重新发布进展。单独的风险报告不能结束目标。请对照验收条件核实进展内容。</p>
 <h2 id="pause-or-finish-tracking">暂停或结束跟进</h2>
-<p>在目标行打开 <strong>…</strong>。如果以后还要继续，选择 <strong>Pause tracking</strong>。暂停会停止后续跟进，已经在执行的动作可能仍会结束。确定要结束时选 <strong>End goal</strong>。要看已发布的进展，打开 <strong>Tasks → Updates</strong>，也可参考<a href="first-goal.html">第一个目标的图文示例</a>。</p>
-</div><nav class="pager" aria-label="相邻文章"><a href="multi-device.html"><small>上一篇</small>多端连接：Direct 和 Relay Hub</a><a href="schedules.html"><small>下一篇</small>安排定时跟进</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#inspect-or-add-a-task">查看或添加任务</a><a href="#give-the-assistant-an-update">告诉助手最新结果</a><a href="#let-a-goal-prepare-the-next-step">让目标备好下一步</a><a href="#pause-or-finish-tracking">暂停或结束跟进</a></nav></aside></main></div>
+<p>打开目标的 <strong>…</strong> 菜单。选 <strong>暂停关注</strong> 可以暂时停止跟进，已经开始的任务可能仍会完成。确定要结束时选 <strong>结束目标</strong>。已发布的内容可以在 <strong>进展</strong> 中查看，详见<a href="first-goal.html">第一个目标</a>。</p>
+<p>助手将目标标为已达成时，宿主会重新打开最新进展中的本地附件和封面，核对内容是否与发布时一致。如果文件缺失、内容有变或旧进展没有保存文件指纹，请恢复原文件或重新发布进展。核验不会访问外部链接，也无法判断交付质量。</p>
+</div><nav class="pager" aria-label="相邻文章"><a href="multi-device.html"><small>上一篇</small>多端连接：Direct 和 Relay Hub</a><a href="schedules.html"><small>下一篇</small>安排定时跟进</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#create-a-goal-or-start-from-an-idea">新建目标或从点子开始</a><a href="#inspect-or-add-a-task">查看或添加任务</a><a href="#work-in-a-goal-conversation">在目标里继续会话</a><a href="#give-the-assistant-an-update">告诉助手最新结果</a><a href="#let-a-goal-prepare-the-next-step">让目标备好下一步</a><a href="#pause-or-finish-tracking">暂停或结束跟进</a></nav></aside></main></div>
     <dialog aria-label="查找文档页面">
       <div class="search-head">
         <svg aria-hidden="true" class="" viewBox="0 0 24 24">
