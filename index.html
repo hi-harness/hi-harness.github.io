@@ -10,7 +10,7 @@
     <link rel="alternate" hreflang="zh-CN" href="/zh/" />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <script src="/docs/controls.js?v=cf94acff2116"></script>
-    <link rel="stylesheet" href="/assets/home.css?v=07a477c647e7" />
+    <link rel="stylesheet" href="/assets/home.css?v=9ba9a799ccd7" />
     <link rel="stylesheet" href="/docs/controls.css?v=1673f96eca0b" />
     <link rel="stylesheet" href="/assets/community.css?v=d8e8710a8cb6" />
   </head>
@@ -493,20 +493,20 @@
                 class="enlarge"
                 type="button"
                 aria-haspopup="dialog"
-                aria-label="Enlarge Harness settings"
+                aria-label="Enlarge the list of supported harnesses"
               >
                 <img
                   width="1200"
                   height="696"
                   loading="lazy"
                   decoding="async"
-                  alt="The settings screen shows seven Harness options, including Codex and Claude Code."
-                  src="/assets/runtime.webp"
+                  alt="Codex, Claude Code, OpenClaw, OpenCode, Pi CLI, Google Antigravity CLI, DeepSeek Harness, and Gemini CLI."
+                  src="/assets/harnesses.webp"
                 />
               </button>
             </div>
             <h3>Connect your Harness.</h3>
-            <p>hi harness 1.2.0 supports Codex, Claude Code, OpenCode, OpenClaw, Pi, Antigravity and DeepSeek Harness.</p>
+            <p>Main Chat supports eight harnesses, including Gemini CLI. In a side chat, you can ask Codex to analyze a problem and switch to Claude Code for the next message.</p>
           </article>
           <article class="feature" id="companion">
             <div class="feature-art">
@@ -546,7 +546,7 @@
               </button>
             </div>
             <h3>Your desktop companion.</h3>
-            <p>Check progress at a glance or pause updates for a quiet hour.</p>
+            <p>Click hi bot to chat without opening the main window. Click the bell to check unread messages and to-dos.</p>
           </article>
         </div>
       </section>
@@ -573,7 +573,7 @@
           <div class="faq-list">
             <details>
               <summary>Do I need to install Codex first?</summary>
-              <p>Only if you choose Codex. Install it and sign in before connecting it to hi harness. You can also choose another supported Harness.</p>
+              <p>No. Choose a harness you already use. On a local desktop, an administrator can also install Codex or Claude Code in the app. Sign in when prompted.</p>
             </details>
             <details>
               <summary>Where does hi harness store my data?</summary>
@@ -589,7 +589,7 @@
             </details>
             <details>
               <summary>When will hi harness notify me?</summary>
-              <p>Delivery risks and decisions can trigger an immediate alert. Routine updates can wait for a digest. You choose what matters and when to hear about it.</p>
+              <p>Choose which updates need an immediate alert and which can wait for a digest. A paired iPhone can alert you to unread messages from hi bot, goal updates, and new to-dos. Regular chat replies stay in the app.</p>
             </details>
             <details>
               <summary>Can I close the main window?</summary>
@@ -640,15 +640,20 @@
                   data-os="android"
                   href="https://github.com/hi-harness/hi-harness/releases/latest/download/hi-harness-android.apk"
                   data-label="Download APK"
-                  data-hint="Android 7.0+, ARM64 or ARMv7"
+                  data-hint="Android 7.0+, ARM64, ARMv7, or x86_64. Pair with your computer."
                 >
                   <svg class="os-glyph" aria-hidden="true"><use href="#os-android"></use></svg>
                   <strong>Android</strong><span>Download APK</span>
                   <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
                 </a>
-                <a data-os="ios" href="/docs/install.html#ios" data-hint="TestFlight not open yet">
+                <a
+                  data-os="ios"
+                  href="https://testflight.apple.com/join/NKF5XE3n"
+                  data-label="Join TestFlight"
+                  data-hint="iPhone beta. Install TestFlight and pair with your computer."
+                >
                   <svg class="os-glyph" aria-hidden="true"><use href="#os-ios"></use></svg>
-                  <strong>iOS</strong><span>TestFlight not open yet</span>
+                  <strong>iOS</strong><span>Join TestFlight</span>
                   <svg class="icon" aria-hidden="true"><use href="#os-open"></use></svg>
                 </a>
                 <a data-os="web" href="https://web.hi-harness.com/">

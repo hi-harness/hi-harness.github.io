@@ -52,25 +52,31 @@
 <p><img src="../assets/multi-device/routes-zh.svg" alt="Direct 通过内网或公网地址直连电脑，Relay Hub 在设备和电脑之间转发加密消息。"></p>
 <p>小嗨仍在电脑上运行。请保持电脑联网，不要休眠或退出小嗨。</p>
 <p>在电脑上打开 <strong>设置 → 多端连接</strong>。如果之前只填了昵称，先点 <strong>注册或登录账号</strong>。想保留本机的对话，且这个邮箱在本机还没有数据时，可以勾选 <strong>将本机未登录数据转入此邮箱</strong>。</p>
+<p>在 macOS 桌面端，添加设备、切换通道或打开通道配置时，系统会要求验证身份。验证后 5 分钟内无需重复操作，锁屏、屏幕休眠或退出应用会清除授权。查看、重命名和撤销设备无需验证。</p>
 <h2 id="direct">Direct</h2>
-<p>在电脑上打开 <strong>Direct 加密直连</strong>，等状态变成 <strong>已监听</strong>。按手机能访问的地址配对，两台设备无需连同一个 Wi-Fi。</p>
+<p>在 <strong>局域网直连（Direct）</strong> 一行打开开关，等状态变成 <strong>已监听</strong>。点击顶部 <strong>添加新设备</strong>，选择 <strong>同局域网（直连）</strong>。两条通道都未就绪时，<strong>添加新设备</strong> 不可用。请先开启直连或 Hub，等其中一条通道就绪。</p>
 <ul>
-<li><strong>内网直连</strong>。公网地址留空。在 <strong>扫码连接地址</strong> 中选手机能访问的电脑内网地址。</li>
-<li><strong>公网直连</strong>。如果小嗨已有公网 HTTPS 地址，用手机流量也能直连。展开 <strong>公网地址、端口与证书</strong>，填入该地址，确认所选证书与地址匹配，点 <strong>保存 Direct 设置</strong>。在 <strong>扫码连接地址</strong> 中选刚保存的公网地址。</li>
+<li><strong>内网直连</strong>。公网地址留空。如果有多个地址，在配对码下方的 <strong>扫码连接地址</strong> 中选手机能访问的地址。</li>
+<li><strong>公网直连</strong>。在直连行点 <strong>配置</strong>，填写公网 HTTPS 地址并确认所选证书与地址匹配，点 <strong>保存 Direct 设置</strong>。再从 <strong>添加新设备</strong> 选择公网地址。此时手机可以通过移动网络直连。</li>
 </ul>
-<p>选好地址后点 <strong>显示二维码</strong>。打开手机上的小嗨，点 <strong>扫码登录</strong>，扫描 Direct 配对码，再打开 <strong>主聊</strong> 查看对话。换地址后要重新生成配对码并扫码。</p>
-<p><img src="../assets/multi-device/direct-zh.png" alt="Direct 已开启，示例选用内网地址。下方可展开「公网地址、端口与证书」。"></p>
-<p><em>Android 通常只需扫配对码。「安装自签根证书」里的二维码只用于下载证书。</em></p>
+<p>打开手机上的小嗨，点 <strong>扫码登录</strong>，扫描配对码。桌面显示 <strong>设备已连接</strong> 和设备名后点 <strong>完成</strong>。换地址会自动生成新码。</p>
+<p><img src="../assets/multi-device/direct-zh.png" alt="已开启直连，顶部的添加新设备按钮打开配对窗口。"></p>
+<p><em>Android 通常只需扫配对码。直连配置中「安装自签根证书」的二维码只用于下载证书。</em></p>
 <h2 id="relay-hub">Relay Hub</h2>
 <p>如果家里的电脑只有内网地址，出门后可以让 Hub 转发加密消息，无需改动路由器设置。</p>
 <ol>
 <li><a href="https://apply.hi-harness.com/zh/">申请官方 Hub</a>，留下邮箱。审核通过后，管理员会把 <strong>Host Token</strong> 发给你。已有令牌可直接进行下一步。</li>
-<li>在电脑的 <strong>Hub 中继</strong> 下展开 <strong>Hub 地址与 Host Token</strong>。官方地址填 <code>https://hub.hi-harness.com</code>，再粘贴完整令牌。使用<a href="https://github.com/hi-harness/hi-harness/blob/main/apps/hub/README.zh-CN.md">自建 Hub</a> 时，填管理员提供的地址和令牌。</li>
-<li>点 <strong>保存 Hub 设置</strong>，打开 <strong>Hub 加密中继</strong>。等状态变为 <strong>已连接</strong>，点这一行的 <strong>显示二维码</strong>。</li>
+<li>在电脑的 <strong>Hub 远程中继</strong> 一行点 <strong>配置</strong>。官方地址填 <code>https://hub.hi-harness.com</code>，再粘贴完整令牌。使用<a href="https://github.com/hi-harness/hi-harness/blob/main/apps/hub/README.zh-CN.md">自建 Hub</a> 时，填管理员提供的地址和令牌。</li>
+<li>首次配置时点 <strong>保存并启用</strong>。等状态变为 <strong>已连接</strong>，点 <strong>添加新设备</strong>，选择 <strong>异地远程（Hub）</strong>。从添加窗口进入配置时，保存并启用后会自动返回配对窗口。</li>
 <li>手机上点 <strong>扫码登录</strong>，扫描 Hub 配对码。想试试出门后能否连接，可以切到移动网络，再打开主聊。</li>
 </ol>
-<p><img src="../assets/multi-device/hub-zh.png" alt="Hub 中继设置展开后，上方填写 Hub 地址，下方填写 Host Token。"></p>
+<p><img src="../assets/multi-device/hub-zh.png" alt="在 Hub 配置窗口中填写地址与 Host Token，然后保存并启用。"></p>
 <p><em>Host Token 只填在电脑上。请勿分享令牌、配对码或配对链接。</em></p>
+<h2 id="iphone-notifications">iPhone 通知</h2>
+<p><a href="install.html#ios">安装测试版</a>后，通过加密的 Direct 或 Relay Hub 连接配对 iPhone，并在 iOS 中允许通知。在手机上打开 <strong>设置 → 通知管理</strong>，选择要接收的提醒。如果用的是 Mac，还可以在 <strong>设置 → 多端连接</strong> 中查看 <strong>移动端通知提醒</strong> 总开关和这台 iPhone 旁的铃铛开关。</p>
+<p>小嗨主动发来的未读消息、目标进展和新分配给你的待办都可以触发提醒。点通知可打开对应的会话、进展或待办。普通聊天回复不会触发系统推送。</p>
+<p>Mac 版已配置推送服务。如果你单独部署了 Runtime，请先<a href="source-dev.html#set-up-iphone-notifications">配置 iPhone 通知</a>。</p>
+<p><img src="../assets/guides/iphone-progress-zh.webp" alt="读书会满员后，轻点 iPhone 上的提醒即可查看候补人数和小嗨的建议。"></p>
 <h2 id="web">Web</h2>
 <p>在浏览器中打开<a href="https://web.hi-harness.com/">小嗨网页版</a>。配对前请确认地址是 <code>https://web.hi-harness.com/</code>。</p>
 <ol>
@@ -80,15 +86,16 @@
 <p><img src="../assets/multi-device/web-zh.png" alt="Web 客户端的扫码配对按钮、配对链接输入框和连接按钮。"></p>
 <h2 id="connection-help">常见问题</h2>
 <ul>
-<li><strong>扫不了码？</strong> 在电脑上点 <strong>复制配对链接</strong>，在手机上点 <strong>粘贴配对链接</strong>。每个码只能用一次，生成新码会让旧码失效。</li>
+<li><strong>扫不了码？</strong> 在电脑上点 <strong>复制配对链接</strong>，在手机上点 <strong>粘贴配对链接</strong>。每个码只能用一次，点刷新图标换码会让旧码失效。</li>
+<li><strong>想收起配对码？</strong> 右上角的 <strong>×</strong> 仅关闭窗口。要立即作废当前码，点复制按钮旁的垃圾桶图标。</li>
 <li><strong>换网络就断开？</strong> 原来的直连地址可能在新网络上无法访问。用可访问的公网地址重新配对，或改用 Hub。已配对过 Hub 时，直连失败后可点 <strong>切换到 Hub</strong>。</li>
 <li><strong>Hub 一直重连？</strong> 核对地址和令牌。地址末尾不要带 <code>/admin</code>，改过地址后要重新填令牌。</li>
 <li><strong>手机能直连，浏览器连不上？</strong> 请管理员确认浏览器信任证书，并把 <code>https://web.hi-harness.com</code> 加入 <code>gateway.allowedOrigins</code>。</li>
-<li><strong>手机丢了或浏览器不用了？</strong> 在电脑的 <strong>设置 → 多端连接 → 已授权设备</strong> 中找到这台设备，点 <strong>撤销</strong> 并确认。配对过多次时，逐一撤销相关授权。</li>
+<li><strong>手机丢了或浏览器不用了？</strong> 在电脑的 <strong>设置 → 多端连接 → 已连接设备</strong> 中找到这台设备，点该行的垃圾桶图标，核对名称后点 <strong>确认撤销</strong>。配对过多次时，逐一撤销相关授权。</li>
 </ul>
 <h2 id="advanced-settings">高级设置</h2>
 <p>需要<a href="source-dev.html#pair-a-device-with-direct-or-hub">通过公网直连</a>时，只开放 Direct 端口，切勿转发管理端口。iPhone 提示证书不受信任时，先<a href="source-dev.html#trust-an-automatic-direct-certificate-on-iphone">核对证书指纹</a>。无法核实或指纹不符时，请勿安装。</p>
-</div><nav class="pager" aria-label="相邻文章"><a href="first-goal.html"><small>上一篇</small>跟进第一个目标</a><a href="goals.html"><small>下一篇</small>管理目标和任务</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#direct">Direct</a><a href="#relay-hub">Relay Hub</a><a href="#web">Web</a><a href="#connection-help">常见问题</a><a href="#advanced-settings">高级设置</a></nav></aside></main></div>
+</div><nav class="pager" aria-label="相邻文章"><a href="first-goal.html"><small>上一篇</small>跟进第一个目标</a><a href="goals.html"><small>下一篇</small>管理目标和任务</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="本页内容"><b>本页内容</b><a href="#direct">Direct</a><a href="#relay-hub">Relay Hub</a><a href="#iphone-notifications">iPhone 通知</a><a href="#web">Web</a><a href="#connection-help">常见问题</a><a href="#advanced-settings">高级设置</a></nav></aside></main></div>
     <dialog aria-label="查找文档页面">
       <div class="search-head">
         <svg aria-hidden="true" class="" viewBox="0 0 24 24">

@@ -54,12 +54,66 @@
 <p>Use <code>createDeviceClient(transport)</code> from a host-authorized client signed in with a registered or external account. With Direct HTTPS enabled, call <code>createPairing({ transport: &#39;direct-e2ee&#39; })</code>. With Hub configured, call <code>createPairing({ transport: &#39;hub&#39; })</code>. The original <code>createPairing()</code> keeps Direct TLS behavior. Each new invitation invalidates the previous one for that account.</p>
 <p>After connecting over an encrypted route, call <code>session()</code> for the Runtime, account and available encrypted routes. Store profiles by Runtime and account. Keep verifying the same host key across routes. Revoking the device ends access through both.</p>
 <h2 id="manage-a-gemini-api-key-on-the-runtime-host">Manage a Gemini API key on the Runtime host</h2>
-<p>These key management endpoints are available in development builds from <code>main</code>. The v1.2.0 release uses the existing Antigravity CLI sign-in and does not include Gemini CLI.</p>
+<p>In v1.3.0, the following endpoints manage separate Gemini API keys for Antigravity and Gemini CLI. Both can also use an existing CLI sign-in.</p>
 <p>For <code>antigravity</code> and <code>gemini</code>, the Client SDK reads settings with <code>GET /v1/harness-installations/{kind}/setup</code> and saves or clears a key with <code>POST /v1/harness-installations/{kind}/configure</code>. Both requests require host management access. On a desktop that owns the Runtime, the bridge verifies the signed-in account before using the device credential. OpenCode and OpenClaw <code>/connect</code> requests keep the account credential.</p>
 <p>If <code>savedCredentialUnreadable</code> is true, the CLI can use its native sign-in. Ask the administrator to reset the saved key with <code>{ &quot;clear&quot;: true }</code> before replacing it.</p>
+<h2 id="check-a-sidechat-input-after-a-timeout">Check a sidechat input after a timeout</h2>
+<p>When a sidechat times out preparing a user message before dispatch, the Runtime keeps the original turn at the front of the queue. It rechecks authorization and retries preparation once. A slow retry waits for completion, cancellation or service restart. For example, “Continue” queues behind the original question. When the snapshot includes <code>retryingPreparationTurnId</code>, show progress and use <code>cancelTurn(conversationId, retryingPreparationTurnId)</code> to stop only that turn. Do not resend the question.</p>
+<p>Earlier versions could close a turn before dispatch. Only those failed inputs show <code>preparationTimedOut: true</code> on the message. They require manual resubmission if still needed. Neither flag authorizes replay when delivery is uncertain.</p>
+<h2 id="send-images-with-a-chat-message">Send images with a chat message</h2>
+<p>The first message in a new desktop sidechat can contain just an image. With no caption, the Runtime uses the first attachment’s filename for the title. Retrying the same submission reuses both the draft and message IDs and preserves a title you set manually.</p>
+<p>The Gateway resolves uploaded attachment IDs on the Runtime host. The conversation queue selects attachments from the current user message and any held user messages being sent for the first time. Restoring history, quoting a message or recovering a missing reply keeps the text without reopening earlier attachments. For example, after a restart you can ask about a previous answer even if an old screenshot was deleted. Attach the image again if you want the model to inspect its pixels.</p>
+<p>For runtimes that accept image blocks or image links, a turn can include up to eight distinct images of up to 20 MiB each. Inline images have a combined limit of 40 MiB before Base64 encoding. If preparation rejects a new image, correct the attachment and send again. When delivery is uncertain, retrying the same message ID checks the original execution without replaying it.</p>
+<h2 id="format-an-assistant-reply">Format an assistant reply</h2>
+<p>Desktop, Web and mobile render Markdown in assistant replies. They preserve line breaks in prose and support six heading levels, bold, italics, strikethrough, quotes, horizontal rules, nested lists, read-only task lists, aligned tables, HTTP(S) links and inline or fenced code. On mobile, link labels support inline formatting, and an escaped pipe in a table code span displays as a single pipe. User messages keep their original formatting characters. Raw HTML does not run.</p>
+<p>For example, send this as the assistant reply to check numbering and task states. The first item starts at 3. The last item shows both the number 4 and an unchecked box. The nested items show a checked and an unchecked box. The link opens the guide, and the inline code keeps its asterisks and both spaces.</p>
+<pre><code class="language-md">3. Review **changes**
+   - [x] Read the [guide][docs]
+
+   - [ ] Check `**literal  text**`
+
+4. [ ] Publish
+
+[docs]: https://example.org/guide
+</code></pre>
 <h2 id="read-a-local-image-in-an-assistant-reply">Read a local image in an assistant reply</h2>
-<p>An assistant can place <code>![Diagram](&lt;architecture diagram.png&gt;)</code> between two paragraphs. The Runtime stores the original Markdown. Mobile and Web receive a reference such as <code>/v1/chat/conversations/c1/messages/m1/inline-images/0</code>. Desktop keeps its local image handling. An inline illustration does not create an attachment or an artifact.</p>
+<p>On desktop, select a file link such as <code>[Report](weekly.md)</code> in a reply to preview the current file in the side panel. Relative paths start in the working directory of the original run. Absolute paths and local <code>file://</code> links must also stay within that directory. Windows drive paths accept both forward slashes and backslashes. No artifact registration is needed. For imported conversations, the host must verify the working directory before it can preview a file. In Main, Goals and sidechats, opening a file, revealing it, downloading it or adding it to a draft uses the original working directory, even after a fork. Links in run details use that run’s directory. History previews also support standalone links such as <code>&lt;file:///project/report.md&gt;</code>. They recheck whether the reply is visible. For locally saved sidechat files, access through a message, artifact or run requires the same principal and delegation as the original run. For an uploaded file in a user message, the desktop checks the attachment ID within the current workspace when you open it or show it in its folder. Leaving the conversation closes the preview. HTTP(S) links open in a sandboxed preview with scripts disabled. Choose <strong>Open original link</strong> for sites that require sign-in or block embedding.</p>
+<p>An assistant can place <code>![Diagram](&lt;architecture diagram.png&gt;)</code> between two paragraphs. The Runtime stores the original Markdown. Mobile and Web receive a reference such as <code>/v1/chat/conversations/c1/messages/m1/inline-images/0</code>. An inline illustration does not create an attachment or an artifact.</p>
+<p>Desktop keeps the original Markdown. For an assistant image such as <code>![Diagram](file:///work/diagram.png)</code> or <code>![Diagram](/work/diagram.png)</code>, the Gateway includes the target and its original index in <code>inlineFileImages</code>. Desktop requests the image by conversation ID, message ID and index. For phone uploads and desktop attachments, including drafts, Desktop uses <code>/v1/chat/attachments/{attachmentId}/content</code>. A local attachment link and its matching ID render once. Both routes require authentication. The preview reuses the loaded image without opening a file path.</p>
 <p>Use the Client SDK&#39;s <code>splitChatInlineImages</code> with the conversation and message IDs. For a visible image, pass its returned path and the authenticated binary transport to <code>readChatInlineImage</code>. The Gateway resolves the zero-based index from the original reply and checks the account, conversation and file location on each read. The client cannot supply a filesystem path. Supported images are PNG, JPEG, GIF and WebP up to 10 MiB. If the original file moves or disappears, the image may be unavailable when the conversation reopens.</p>
+<p>For an inherited reply in a copied or forked side chat, use the new chat and message IDs. The Runtime resolves the image using the original reply’s workspace and native session. The branch does not duplicate the image file.</p>
+<h2 id="track-a-worker-dispatched-from-main-chat">Track a worker dispatched from Main Chat</h2>
+<p>Main Chat can call <code>sidechat_dispatch</code> with a task such as <code>{&quot;harness&quot;:&quot;codex&quot;,&quot;title&quot;:&quot;Check the build&quot;,&quot;prompt&quot;:&quot;Run the release checks.&quot;}</code>. The Runtime saves the title and queues the prompt before returning <code>conversationId</code>, <code>title</code>, <code>harness</code> and <code>status</code>. If the requested harness is missing, the first configured sidechat profile handles the task. Compare <code>requestedHarness</code> with <code>harness</code> to detect that fallback.</p>
+<p>The first turn and its automatic continuations use the permission of the Main Chat run that dispatched the worker. Check the returned <code>permission</code>. If the worker cannot apply the requested mode, it falls back to <code>ask</code> and returns <code>permissionFallback: &quot;ask&quot;</code>. If that fallback is unavailable, dispatch stops before the task enters the queue.</p>
+<p>Find the same <code>conversationId</code> in <code>GET /v1/chat/sidechats</code>. The managed row has <code>sidechatOrigin: &quot;hh&quot;</code>, a <code>runtimeKind</code> and a display <code>sourceLabel</code>. Its status is <code>running</code> from queue acceptance through execution, <code>attention</code> for a pending approval, failure or unknown outcome, and <code>review</code> for 24 hours after success. Older successes, cancelled turns and idle drafts show <code>done</code>. Opening a returned thread clears its sidebar badge without changing the Runtime status.</p>
+<p>For a dispatched sidechat, <code>handoff</code> tracks the turn that Main Chat requested. Later questions in the same sidechat do not replace that result.</p>
+<table>
+<thead>
+<tr>
+<th><code>handoff.status</code></th>
+<th>What is recorded</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pending</code></td>
+<td>No result from this sidechat is saved in Main Chat.</td>
+</tr>
+<tr>
+<td><code>received</code></td>
+<td>The result of <code>turnId</code> is saved in Main Chat. No report of it is recorded.</td>
+</tr>
+<tr>
+<td><code>reported</code></td>
+<td>Main Chat also wrote an output that reports the result of <code>turnId</code>.</td>
+</tr>
+</tbody></table>
+<p>For a received result, <code>sidechat_list</code> returns the exact citation as <code>resultRef</code>. Main Chat reports a result by citing <code>sidechat-result:&lt;turnId&gt;</code> in the <code>evidenceRefs</code> of <code>request_output</code>. Without that reference the status remains <code>received</code>, even if the output mentions the title or comes from the turn that received the result. The sidechat settles automatically once its latest turn is reported. <code>sidechat_list</code> returns the same <code>handoff</code>, and later turns in the sidechat receive its status without Main Chat content. None of these states shows that a desktop notification was delivered or that the user read the report.</p>
+<p>The sidechat list excludes native Codex sessions outside hi harness. Opening the list does not scan the Codex history directory.</p>
+<h2 id="preview-an-idea">Preview an idea</h2>
+<p>For a prompt, the desktop can request a preview with the same locale and validated selection used for starting the idea. For example, a built-in idea that takes no parameters accepts this call.</p>
+<pre><code class="language-ts">const { draft } = await client.previewIdea(idea, crypto.randomUUID(), {}, &#39;en&#39;);
+</code></pre>
+<p>This sets <code>previewOnly: true</code> on the idea start request. The host returns the prepared text without sending a chat message, creating follow-up records or consuming a memory suggestion. The desktop sends the displayed text only on an explicit send action. Navigation shortcuts use their registered destinations. A plugin with a selector keeps its own selection flow.</p>
 <h2 id="create-and-identify-a-goal">Create and identify a goal</h2>
 <p>The client SDK’s <code>followGoal</code> sends <code>POST /v1/goals</code>. Send the user’s goal definition. The gateway binds the account and assistant from the authenticated request.</p>
 <pre><code class="language-json">{
@@ -69,6 +123,17 @@
 }
 </code></pre>
 <p>The response is a <code>Goal</code>. Retain its <code>goalId</code> for goal queries and its <code>revision</code> for guarded edits. <code>goalSessionId</code> identifies the goal’s execution context; <code>homeConversationId</code> identifies the home conversation. Let the service assign both.</p>
+<h2 id="save-a-manual-goal-edit">Save a manual goal edit</h2>
+<p>Goal titles are limited to 120 characters. For an active or paused goal, read <code>GET /v1/goals/{goalId}</code> when opening the editor. Send the complete form to <code>POST /v1/goals/{goalId}/edit</code> with the revision you read. Use an empty array to clear the rules. Pause, resume and end remain separate actions.</p>
+<pre><code class="language-json">{
+  &quot;title&quot;: &quot;Friday release&quot;,
+  &quot;description&quot;: &quot;Review the remaining checks and flag any release risk.&quot;,
+  &quot;rules&quot;: [&quot;Wait for test results before approving the release.&quot;],
+  &quot;expectedRevision&quot;: 3
+}
+</code></pre>
+<p>A changed form advances the revision once. On HTTP 409, keep the draft and fetch the latest goal before reconciling changes. A rejected or unchanged form sends no edit event.</p>
+<p>The service delivers the changes as platform context to Main and the owning goal conversation with <code>wake: next</code>. Saving does not start a run. A successful response with a nonempty <code>notificationUnconfirmed</code> lists the destinations whose delivery is uncertain. Keep the saved revision and avoid resubmitting the edit.</p>
 <h2 id="know-which-record-to-read">Know which record to read</h2>
 <table>
 <thead>
@@ -98,11 +163,20 @@
 <ol>
 <li>Read open work through <code>GET /v1/goals/{goalId}/tasks</code>. Use each task’s own revision when editing it.</li>
 <li>The goal conversation can ask its executor to read those tasks and publish progress. A normal chat reply and a saved progress record are distinct results.</li>
-<li>Read <code>GET /v1/goals/{goalId}/progress</code> and match <code>subject.id</code> to the goal. The Updates view projects those records into display entries, including the goal title when available.</li>
+<li>Read <code>GET /v1/goals/{goalId}/progress</code> and match <code>subject.id</code> to the goal. Progress groups records by day and shows goal and task names when available. Select either name to open the corresponding entry in Goals.</li>
 </ol>
+<p>Tasks opens on work that needs your attention. Each status group loads its own pages in a single scrolling list. Select a status to scroll to the group. The selected status follows the list as you scroll. Select a row to open its details and select it again to return to the list. Confirm a proposal or request changes from either view. Requesting changes from the list opens both the task details and the feedback field. Escape closes the field first. Both send the original confirmation ID and expected task revision to <code>POST /v1/tasks/{taskId}/confirm</code>. If delivery is uncertain, retry the same reply. For other tasks in active or paused goals, Edit uses the same revision-checked task endpoint as Goals. Tasks and rules in achieved or cancelled goals are read-only. A new reply returns a conflict and leaves the task unchanged.</p>
+<p>Send task fields and the full list of completion criteria together to <code>POST /v1/goals/{goalId}/tasks</code>. For example, use <code>{&quot;action&quot;:&quot;update&quot;,&quot;taskId&quot;:&quot;task-1&quot;,&quot;expectedRevision&quot;:3,&quot;patch&quot;:{&quot;description&quot;:&quot;Check release notes&quot;,&quot;doneWhen&quot;:{&quot;set&quot;:[&quot;Record the result&quot;]}}}</code>. An empty array clears the criteria. A successful change advances the revision once. A version conflict leaves every field unchanged.</p>
+<p>To change a task’s state, send <code>{&quot;state&quot;:&quot;done&quot;,&quot;expectedRevision&quot;:3}</code> to <code>POST /v1/tasks/{taskId}/state</code>. For a goal task, Main and the owning goal conversation receive the change. A task with a <code>conversationId</code> sends it only to that conversation. Both paths use <code>wake: next</code>. A delivery warning in <code>notificationWarnings</code> means the state is already saved. Check the conversation before taking further action.</p>
 <p>For an executable example of the last two steps, see <code>tests/goals/goal-execution-progress.e2e.test.mjs</code>. It uses a controlled model response. The record definitions are in <code>packages/contracts/src/goal.ts</code> and <code>task.ts</code>; the client calls are in <code>packages/client-sdk/src/chat.ts</code>.</p>
+<h3 id="review-scheduled-runs">Review scheduled runs</h3>
+<p>When filtering schedules by <code>goalId</code>, both the desktop and <code>schedules_list</code> use the target goal session. Only legacy schedules without a target use <code>source.goalId</code>.</p>
+<p>To review a goal schedule, call <code>GET /v1/schedules/{scheduleId}/runs</code>. A page includes up to ten occurrences from the currently targeted goal conversation, newest first. URL-encode the returned <code>nextCursor</code> as <code>cursor</code> for the same schedule. Each occurrence shows its original input and recorded execution state. A trigger without a confirmed result does not count as success. This read never dispatches a run.</p>
+<p>In the desktop goal workspace, open <strong>Schedules</strong> and expand an execution to see its recorded timing and instruction summary. Choose <strong>Original instructions</strong> for the exact input, including any scheduler context. Earlier runs load automatically as you scroll.</p>
 <h3 id="read-progress-by-scope">Read progress by scope</h3>
+<p>With <code>goalId</code>, the first history page returns <code>totalCount</code> for all goal and task reports visible to the caller under that goal, independent of page size and day limits. The desktop workspace loads at most 20 reports across two active days per page by default. Scrolling, retrying and switching tabs leave the count unchanged. Each new report increases it once.</p>
 <ul>
+<li>Add <code>goalId</code> to filter before pagination. For example, <code>client.goalUpdatesFeedV2({ goalId, limit: 30 })</code> returns only that goal’s updates. Keep the same filter for older pages and incremental requests. Reset both cursor and sequence when switching goals.</li>
 <li>Use <code>GET /v1/goals/{goalId}/progress?scope=goal_only&amp;limit=20</code> for overall updates. Only display the page as goal-wide when <code>scopeApplied</code> is <code>goal_only</code>. Older runtimes can ignore the filter. Omitting the scope returns mixed history. If <code>hasLegacy</code> is true, request <code>scope=legacy_only</code> separately for the read-only archive.</li>
 <li>Use <code>GET /v1/tasks/{taskId}/progress?goalId={goalId}&amp;limit=20</code> for a single task. Keep filters fixed and return the opaque <code>nextCursor</code> unchanged as <code>cursor</code>. Sort formal updates by descending recording time, then by descending sequence for ties.</li>
 <li>For the global feed, start with <code>GET /v1/goal-updates/v2/feed?tz=Asia%2FShanghai&amp;days=2&amp;limit=30</code>. Use <code>afterSeq</code> with the last processed <code>latestSeq</code> for new writes, including backdated entries. Deliver each successful batch to open timelines even if a later request fails. History pagination must not move this watermark.</li>
@@ -118,7 +192,28 @@
 }
 </code></pre>
 <p>Use authorized workspace files. References depend on the original files remaining available. Read details from <code>GET /v1/goal-updates/v2/items/{progressId}</code> and use the returned attachment reference for <code>GET /v1/goal-updates/v2/items/{progressId}/attachments/{ref}/preview</code>. The daily count in the receipt is informational. A routine check with no useful change does not require a publication.</p>
-</div><nav class="pager" aria-label="Adjacent pages"><a href="source-dev.html"><small>Previous</small>Run from source</a><a href="plugin.html"><small>Next</small>Build your first plugin</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#follow-a-remote-request-to-the-same-gateway">Follow a remote request to the same Gateway</a><a href="#manage-a-gemini-api-key-on-the-runtime-host">Manage a Gemini API key on the Runtime host</a><a href="#read-a-local-image-in-an-assistant-reply">Read a local image in an assistant reply</a><a href="#create-and-identify-a-goal">Create and identify a goal</a><a href="#know-which-record-to-read">Know which record to read</a><a href="#trace-the-read-back-to-the-ui">Trace the read back to the UI</a><a href="#read-progress-by-scope">Read progress by scope</a><a href="#publish-and-open-an-update">Publish and open an update</a></nav></aside></main></div>
+<h3 id="edit-a-goal-schedule">Edit a goal schedule</h3>
+<p>Send <code>POST /v1/schedules/{scheduleId}/edit</code> with the stored version, for example <code>{&quot;expectedVersion&quot;:1,&quot;patch&quot;:{&quot;state&quot;:&quot;paused&quot;}}</code>. The patch accepts <code>instruction</code>, <code>rule</code>, <code>timezone</code> and <code>state</code> (active or paused). Saving preserves the destination and does not trigger a run. Check for notification warnings before retrying.</p>
+<p>A change to the time zone alone also notifies Main and the owning goal conversation. Previews, unchanged values and rejected edits send no notification.</p>
+<p>To preview daily runs at 11:30 and 18:15 in Shanghai, send the following body to the same endpoint.</p>
+<pre><code class="language-json">{
+  &quot;expectedVersion&quot;: 1,
+  &quot;preview&quot;: {
+    &quot;rule&quot;: {
+      &quot;kind&quot;: &quot;cron&quot;,
+      &quot;expression&quot;: &quot;30 11 * * *&quot;,
+      &quot;additionalExpressions&quot;: [&quot;15 18 * * *&quot;]
+    },
+    &quot;timezone&quot;: &quot;Asia/Shanghai&quot;
+  }
+}
+</code></pre>
+<p>The response contains <code>upcoming</code> with up to three UTC timestamps. A preview changes neither the schedule nor its conversations. Replace <code>preview</code> with <code>patch</code> to save. The two fields are mutually exclusive. The optional <code>additionalExpressions</code> array accepts up to 59 more cron expressions. Matching instants trigger only once.</p>
+<h2 id="switch-a-sidechat-runtime">Switch a sidechat Runtime</h2>
+<p>For an idle sidechat, choose a profile from <code>ChatSnapshot.sidechatRuntimeIds</code> and send <code>POST /v1/chat/conversations/{conversationId}/runtime</code> with a body such as <code>{&quot;profileId&quot;:&quot;pi&quot;,&quot;model&quot;:{&quot;id&quot;:&quot;example&quot;}}</code>. If the list is absent, keep the current profile. A pending turn blocks a switch.</p>
+<p>The thread and its saved messages stay together. When the latest native session belongs to another profile or driver, the next turn starts a fresh session with up to 36,000 characters of recent saved chat. For longer histories, the Runtime also supplies a read-only snapshot under its data directory, limited to the latest 1,000,000 characters. Returning to a previously used profile after a turn elsewhere starts another fresh session.</p>
+<p>Native copy and fork actions are unavailable when the saved thread spans multiple Runtimes. A single native session cannot verify the full timeline.</p>
+</div><nav class="pager" aria-label="Adjacent pages"><a href="source-dev.html"><small>Previous</small>Run from source</a><a href="plugin.html"><small>Next</small>Build your first plugin</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#follow-a-remote-request-to-the-same-gateway">Follow a remote request to the same Gateway</a><a href="#manage-a-gemini-api-key-on-the-runtime-host">Manage a Gemini API key on the Runtime host</a><a href="#check-a-sidechat-input-after-a-timeout">Check a sidechat input after a timeout</a><a href="#send-images-with-a-chat-message">Send images with a chat message</a><a href="#format-an-assistant-reply">Format an assistant reply</a><a href="#read-a-local-image-in-an-assistant-reply">Read a local image in an assistant reply</a><a href="#track-a-worker-dispatched-from-main-chat">Track a worker dispatched from Main Chat</a><a href="#preview-an-idea">Preview an idea</a><a href="#create-and-identify-a-goal">Create and identify a goal</a><a href="#save-a-manual-goal-edit">Save a manual goal edit</a><a href="#know-which-record-to-read">Know which record to read</a><a href="#trace-the-read-back-to-the-ui">Trace the read back to the UI</a><a href="#review-scheduled-runs">Review scheduled runs</a><a href="#read-progress-by-scope">Read progress by scope</a><a href="#publish-and-open-an-update">Publish and open an update</a><a href="#edit-a-goal-schedule">Edit a goal schedule</a><a href="#switch-a-sidechat-runtime">Switch a sidechat Runtime</a></nav></aside></main></div>
     <dialog aria-label="Find a documentation page">
       <div class="search-head">
         <svg aria-hidden="true" class="" viewBox="0 0 24 24">

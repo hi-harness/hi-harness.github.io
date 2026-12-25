@@ -48,10 +48,10 @@
     </details></div>
       </div>
     </header>
-    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">下载和安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="multi-device.html">多端连接：Direct 和 Relay Hub</a><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details open><summary>参考资料</summary><a href="runtimes.html" aria-current="page">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">参考资料</p><h1>运行时支持</h1><div class="prose"><p>hi harness 1.2.0 支持七种 Harness。完成配置后，任选一种就能开始主聊。</p>
-<p><img src="../assets/readme/hero-zh.webp" alt="Codex、Claude Code、OpenCode、OpenClaw、Pi、Antigravity 和 DeepSeek Harness。"></p>
+    <div class="shell"><nav class="sidebar" id="navigation" aria-label="文档"><div class="side-inner"><a href="index.html">概览</a><details open><summary>入门</summary><a href="install.html">下载和安装</a><a href="runtime-model.html">选择运行时和模型</a><a href="first-goal.html">跟进第一个目标</a></details><details open><summary>使用指南</summary><a href="multi-device.html">多端连接：Direct 和 Relay Hub</a><a href="goals.html">管理目标和任务</a><a href="schedules.html">安排定时跟进</a><a href="sources.html">连接消息来源</a><a href="approvals.html">确认操作与授权</a><a href="memory.html">查找记忆和历史记录</a></details><details open><summary>开发者指南</summary><a href="source-dev.html">从源码运行</a><a href="request.html">跟踪一次请求</a><a href="plugin.html">编写第一个插件</a><a href="adapter.html">使用 Harness Adapter</a><a href="file-layout.html">工程文件结构</a><a href="contribute.html">提交改动</a></details><details open><summary>参考资料</summary><a href="runtimes.html" aria-current="page">运行时支持</a><a href="config.html">配置与数据</a><a href="sdk.html">SDK 与协议</a></details><details><summary>故障排查</summary><a href="no-reply.html">助手没有回复</a><a href="no-event.html">目标没有响应事件</a><a href="startup.html">服务无法启动</a></details></div></nav><main id="content" class="article-wrap"><article><p class="crumb">参考资料</p><h1>运行时支持</h1><div class="prose"><p>hi harness v1.3.0 随包提供八种 Harness 驱动。OpenCode 1.x 和 2.x 共用一个驱动。配置好其中任意一种，就能开始主聊。</p>
+<p><img src="../assets/readme/hero-zh.webp" alt="小嗨和可用于主聊的 Harness。"></p>
 <h2 id="desktop-choices">桌面端选择</h2>
-<p>打开 <strong>设置 → Runtime</strong>，选择已就绪的执行器，点 <strong>设为 Runtime</strong>。第一次使用时，请按<a href="runtime-model.html#pick-a-starting-point">运行时和模型设置指南</a>检查安装、登录和模型。</p>
+<p>打开 <strong>设置 → Runtime</strong>，从 <strong>主聊 Runtime</strong> 中选择可用的 Harness。也可以打开对应条目的详情，点 <strong>设为主聊</strong>。安装、登录和选择模型的步骤见<a href="runtime-model.html">运行时和模型设置指南</a>。</p>
 <h2 id="available-actions">可用操作</h2>
 <p>不同 Harness 支持的操作有所不同。开发集成时，请先查询当前运行时返回的能力，确认会话支持你需要的操作。</p>
 <h2 id="bundled-drivers">随包提供的驱动</h2>
@@ -65,17 +65,17 @@
 </thead>
 <tbody><tr>
 <td>Codex</td>
-<td>可复用本机已安装并登录的 Codex。</td>
+<td>Runtime 主机上已登录的 Codex CLI。可以沿用已有安装，也可以在小嗨中安装。</td>
 <td><code>packages/harness-driver-codex</code></td>
 </tr>
 <tr>
 <td>Claude Code</td>
-<td>已安装的 <code>claude</code> CLI 和有效的登录或 API 凭据。</td>
+<td>有效的登录或 API 凭据。主机管理员可在小嗨中安装 CLI。</td>
 <td><code>packages/harness-driver-claude-code</code></td>
 </tr>
 <tr>
 <td>OpenCode</td>
-<td>兼容的 OpenCode 1.x CLI，或已配置的 HTTP 服务地址。</td>
+<td>通过 ACP 连接本机 OpenCode 2.x，或通过 HTTP 连接 OpenCode 1.x。</td>
 <td><code>packages/harness-driver-opencode</code></td>
 </tr>
 <tr>
@@ -89,8 +89,8 @@
 <td><code>packages/harness-driver-pi</code></td>
 </tr>
 <tr>
-<td>Antigravity</td>
-<td>已安装的 Antigravity CLI（<code>agy</code>）和有效的 CLI 登录。</td>
+<td>Google Antigravity CLI</td>
+<td><code>agy</code> 和已有的 CLI 登录或 Gemini API 密钥。</td>
 <td><code>packages/harness-driver-antigravity</code></td>
 </tr>
 <tr>
@@ -98,10 +98,15 @@
 <td>已安装的 <code>dsh</code> CLI，以及已配置的模型提供方和凭据。</td>
 <td><code>packages/harness-driver-dsh</code></td>
 </tr>
+<tr>
+<td>Gemini CLI</td>
+<td><code>gemini</code> 和已有的 CLI 登录或 Gemini API 密钥。</td>
+<td><code>packages/harness-driver-gemini</code></td>
+</tr>
 </tbody></table>
-<p>见 <a href="https://github.com/hi-harness/hi-harness/blob/v1.2.0/distributions/public/harness.build.json">v1.2.0 发行版驱动清单</a>。自行构建时，请核对所用版本的 <code>distributions/public/harness.build.json</code>。</p>
+<p>见 <a href="https://github.com/hi-harness/hi-harness/blob/v1.3.0/distributions/public/harness.build.json">v1.3.0 发行版驱动清单</a>。自行构建时，请核对所用版本的 <code>distributions/public/harness.build.json</code>。</p>
 <h2 id="antigravity-and-gemini-cli-credentials">Antigravity 和 Gemini CLI 凭证</h2>
-<p><strong>开发版</strong>（<code>main</code> 分支）新增 Gemini CLI 驱动（<code>packages/harness-driver-gemini</code>），并支持为 Antigravity 和 Gemini CLI 单独保存密钥。v1.2.0 中的 Antigravity 沿用 CLI 登录。</p>
+<p>Antigravity 和 Gemini CLI 可以分别使用自己的 CLI 登录或 Gemini API 密钥。</p>
 <p>管理员可以在<strong>设置 → Runtime</strong> 中分别为两个 CLI 保存 Gemini API Key。运行服务会先用新密钥查询 Gemini 模型目录，验证失败时保留原密钥。要确认模型能否回复，请使用对应的 Runtime 发送一条消息。</p>
 <p>Antigravity 在临时目录中验证密钥，聊天时沿用主机上的权限规则和会话记录。验证和使用密钥都不会更改主机保存的 CLI 登录方式。Gemini CLI 在使用已保存的密钥时采用独立的设置和会话目录。如需自定义模型目录的请求地址，请为 Antigravity 设置 <code>GOOGLE_GEMINI_BASE_URL</code>，为 Gemini CLI 设置 <code>GEMINI_API_BASE_URL</code>。</p>
 <p>保存、更换或清除密钥后，该 CLI 的新连接都会使用更新后的凭证，包括指定了可执行文件路径的配置。清除密钥会恢复原来的 CLI 环境，另一个 CLI 不受影响。没有保存密钥也可以沿用已有的 CLI 登录。设置页无法确认时会显示“CLI 登录状态未验证”。</p>

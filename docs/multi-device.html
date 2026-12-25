@@ -52,25 +52,30 @@
 <p><img src="assets/multi-device/routes-en.svg" alt="Direct connects to your computer at a local or public address. Relay Hub forwards encrypted messages between devices."></p>
 <p>Your computer still runs the assistant. Keep it awake and online with hi harness running.</p>
 <p>On your computer, open <strong>Settings → Multi-device</strong>. If you started with just a nickname, click <strong>Sign in or create account</strong>. To keep your chats, select <strong>Move guest data on this device to this email account</strong> if that email has no data on this computer yet.</p>
+<p>On macOS, the desktop app asks you to authenticate when adding a device, switching a connection on or off, or opening its settings. Authentication lasts five minutes and ends when the screen locks or sleeps, or when the app quits. You can view, rename and revoke devices without this check.</p>
 <h2 id="direct">Direct</h2>
-<p>On your computer, turn on <strong>Encrypted Direct</strong> and wait for <strong>Listening</strong>. Choose an address your phone can reach. The devices don’t have to share a Wi-Fi network.</p>
+<p>Turn on <strong>Local network (Direct)</strong> and wait for <strong>Listening</strong>. Click <strong>Add new device</strong> at the top and select <strong>Local network (Direct)</strong>. The button stays disabled until Direct or Hub is ready to issue a code.</p>
 <ul>
-<li><strong>Local network</strong> — Leave the public URL blank and choose your computer’s local address under <strong>Pairing address</strong>.</li>
-<li><strong>Public HTTPS address</strong> — If your Runtime already has one, Direct also works over mobile data. Expand <strong>Public URL, port and certificate</strong>, enter the public URL, check that the certificate matches, and click <strong>Save Direct settings</strong>. Select that URL under <strong>Pairing address</strong>.</li>
+<li><strong>Local network</strong> — Leave the public URL blank. If several addresses are available, choose one your phone can reach under <strong>Pairing address</strong> below the code.</li>
+<li><strong>Public HTTPS address</strong> — Click <strong>Configure</strong> beside Direct, enter the public URL, check that the certificate matches, and click <strong>Save Direct settings</strong>. Choose the public address in <strong>Add new device</strong>. This lets you connect over mobile data.</li>
 </ul>
-<p>Click <strong>Show QR code</strong>. Open hi harness on your phone, tap <strong>Scan to sign in</strong>, and scan the Direct code. Open <strong>Main chat</strong> to see your conversation. If you change the address, generate and scan a new code.</p>
-<p><img src="assets/multi-device/direct-en.png" alt="Encrypted Direct shows a local pairing address, with public URL and certificate settings below."></p>
-<p><em>On Android, the pairing code is usually all you need. The QR code under Install self-signed root certificate only downloads a certificate.</em></p>
+<p>Open hi harness on your phone, tap <strong>Scan to sign in</strong>, and scan the code. When the desktop shows <strong>Device connected</strong> and your device name, click <strong>Done</strong>. Changing the address generates a new code.</p>
+<p><img src="assets/multi-device/direct-en.png" alt="Direct is on. Add new device opens the pairing dialog."></p>
+<p><em>On Android, the pairing code is usually all you need. The QR code under Install self-signed root certificate in Direct settings only downloads a certificate.</em></p>
 <h2 id="relay-hub">Relay Hub</h2>
 <p>If your home computer only has a local address, the Hub can forward encrypted messages while you’re away. You can leave your router settings as they are.</p>
 <ol>
 <li><a href="https://apply.hi-harness.com/">Request official Hub access</a> with your email address. An administrator will send you a <strong>Host Token</strong> if approved. Skip this step if you already have one.</li>
-<li>Under <strong>Hub relay</strong> on your computer, expand <strong>Hub URL and Host Token</strong>. Enter <code>https://hub.hi-harness.com</code> for the official Hub and paste the full token. For a <a href="https://github.com/hi-harness/hi-harness/blob/main/apps/hub/README.md">self-hosted Hub</a>, use the URL and token from its operator.</li>
-<li>Click <strong>Save Hub settings</strong> and turn on <strong>Encrypted Hub relay</strong>. Wait for <strong>Connected</strong>, then click <strong>Show QR code</strong> on that row.</li>
+<li>Click <strong>Configure</strong> beside <strong>Remote relay (Hub)</strong>. Enter <code>https://hub.hi-harness.com</code> for the official Hub and paste the full token. For a <a href="https://github.com/hi-harness/hi-harness/blob/main/apps/hub/README.md">self-hosted Hub</a>, use the URL and token from its operator.</li>
+<li>For the first setup, click <strong>Save and enable</strong>. Wait for <strong>Connected</strong>, click <strong>Add new device</strong> and choose <strong>Remote (Hub)</strong>. If you opened settings from the pairing dialog, it reopens automatically.</li>
 <li>On your phone, tap <strong>Scan to sign in</strong> and scan the Hub code. To check that it works away from home, switch to mobile data and open Main chat.</li>
 </ol>
-<p><img src="assets/multi-device/hub-en.png" alt="The expanded Hub relay settings show the Hub URL field above the Host Token field."></p>
+<p><img src="assets/multi-device/hub-en.png" alt="Hub settings show the URL, Host Token and Save and enable button."></p>
 <p><em>Enter the Host Token only on your computer. Keep the token, pairing codes, and pairing links private.</em></p>
+<h2 id="iphone-notifications">iPhone notifications</h2>
+<p>After <a href="install.html#ios">installing the beta</a>, pair your iPhone over an encrypted Direct or Relay Hub connection. Allow notifications in iOS. On your iPhone, open <strong>Settings → Notifications</strong> to choose which alerts to receive. On a Mac, check <strong>Settings → Multi-device → Mobile notifications</strong> and the bell next to your iPhone.</p>
+<p>You can get alerts for unread messages initiated by hi bot, goal updates, and new to-dos assigned to you. Tap an alert to open the conversation, update, or task. Regular chat replies do not trigger push notifications.</p>
+<p>The Mac app comes with push notifications configured. If you run the Runtime Service separately, <a href="source-dev.html#set-up-iphone-notifications">set up iPhone notifications</a> first.</p>
 <h2 id="web">Web</h2>
 <p>Open <a href="https://web.hi-harness.com/">hi harness Web</a>. Check that the address is <code>https://web.hi-harness.com/</code> before pairing.</p>
 <ol>
@@ -80,15 +85,16 @@
 <p><img src="assets/multi-device/web-en.png" alt="The Web client shows Scan QR code, a Pairing link field, and Pair &amp; Connect."></p>
 <h2 id="connection-help">Connection help</h2>
 <ul>
-<li><strong>Can’t scan?</strong> Click <strong>Copy pairing link</strong> on your computer and tap <strong>Paste link</strong> on your phone. Each code works once. Generating a new one invalidates the previous code.</li>
+<li><strong>Can’t scan?</strong> Click <strong>Copy pairing link</strong> on your computer and tap <strong>Paste link</strong> on your phone. Each code works once. Clicking the refresh icon replaces the current code.</li>
+<li><strong>Want to hide the code?</strong> The <strong>×</strong> closes the dialog. To invalidate the code immediately, click the trash icon next to the copy button.</li>
 <li><strong>Disconnected after switching networks?</strong> Your saved address may be unreachable. Pair again with a reachable public address or use Hub. If you’ve already paired with Hub, tap <strong>Switch to Hub</strong> when Direct fails.</li>
 <li><strong>Hub keeps reconnecting?</strong> Check the URL and token. Leave off <code>/admin</code> and re-enter the token after changing the URL.</li>
 <li><strong>Direct works on your phone but fails in a browser?</strong> Ask the administrator to check that the browser trusts the certificate and add <code>https://web.hi-harness.com</code> to <code>gateway.allowedOrigins</code>.</li>
-<li><strong>Lost a phone or stopped using a browser?</strong> On your computer, open <strong>Settings → Multi-device → Authorized devices</strong>. Click <strong>Revoke</strong> and confirm for each entry belonging to that device.</li>
+<li><strong>Lost a phone or stopped using a browser?</strong> On your computer, open <strong>Settings → Multi-device → Connected devices</strong>. Click the trash icon on the device row, check its name and click <strong>Revoke access</strong> for each matching entry.</li>
 </ul>
 <h2 id="advanced-settings">Advanced settings</h2>
 <p>For <a href="source-dev.html#pair-a-device-with-direct-or-hub">public Direct access</a>, expose only the Direct port. Never forward the management port. If an iPhone reports an untrusted certificate, <a href="source-dev.html#trust-an-automatic-direct-certificate-on-iphone">check the fingerprint</a>. Stop if it differs or you cannot verify it.</p>
-</div><nav class="pager" aria-label="Adjacent pages"><a href="first-goal.html"><small>Previous</small>Track your first goal</a><a href="goals.html"><small>Next</small>Manage goals and tasks</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#direct">Direct</a><a href="#relay-hub">Relay Hub</a><a href="#web">Web</a><a href="#connection-help">Connection help</a><a href="#advanced-settings">Advanced settings</a></nav></aside></main></div>
+</div><nav class="pager" aria-label="Adjacent pages"><a href="first-goal.html"><small>Previous</small>Track your first goal</a><a href="goals.html"><small>Next</small>Manage goals and tasks</a></nav></article><aside class="toc"><nav class="toc-in" aria-label="On this page"><b>On this page</b><a href="#direct">Direct</a><a href="#relay-hub">Relay Hub</a><a href="#iphone-notifications">iPhone notifications</a><a href="#web">Web</a><a href="#connection-help">Connection help</a><a href="#advanced-settings">Advanced settings</a></nav></aside></main></div>
     <dialog aria-label="Find a documentation page">
       <div class="search-head">
         <svg aria-hidden="true" class="" viewBox="0 0 24 24">
